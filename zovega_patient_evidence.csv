@@ -1,0 +1,33 @@
+ID,dose_BID,record_type,ISSVA_dx,investor_dx,PROS_subtype,mutation,prior,baseline_L,W12,W24,W36,April_best,April_BOR,postcut_note,P_W12,P_ever,P_confirmed,W12_responder_observed
+P01,100,observed waterfall column,LM,LM,–,NK,S,0.4000,6.3000,,,6.3000,SD,,0.0000,0.0000,0.0000,False
+P02,100,observed waterfall column,PROS,PROS,KTS,NK,AS,5.4000,-2.5000,3.5000,8.9000,-2.5000,SD,,0.0000,0.0000,0.0000,False
+P03,400,observed waterfall column,VeM,PROS,–,NK,S,0.5000,-3.5000,,,-3.5000,SD,,0.0000,0.0000,0.0000,False
+P04,400,observed waterfall column,PROS,PROS,FAO,NK,–,0.9000,-6.4000,,,-6.4000,SD,,0.0000,0.0000,0.0000,False
+P05,400,observed waterfall column,PROS,PROS,KTS,Unk,AS,1.2000,-15.9000,,,-15.9000,SD,,0.0000,0.6524,0.3069,False
+P06,100,observed waterfall column,PROS,PROS,FAO,K,–,0.4000,-18.2000,,,-18.2000,SD,,0.0000,0.7727,0.4600,False
+P07,100,observed waterfall column,PROS,PROS,FAVA,Unk,AS,0.8000,-1.4000,-19.5000,,-19.5000,SD,,0.0000,0.8008,0.4630,False
+P08,100,observed waterfall column,PROS,PROS,KTS,NK,–,18.0000,-12.7000,-19.8000,,-19.8000,SD,Later uVR; depth/date unknown,0.0000,1.0000,0.8087,False
+P09,300,observed waterfall column,PROS,PROS,CLOVES,NK,S,3.4000,-20.7000,,,-20.7000,uVR,,1.0000,1.0000,0.7693,True
+P10,100,observed waterfall column,PROS,PROS,CLOVES,K,A,0.9000,-21.8000,,,-21.8000,uVR,,1.0000,1.0000,0.7698,True
+P11,300,observed waterfall column,LM,PROS,–,NK,AS,0.2000,-31.4000,,,-31.4000,uVR,,1.0000,1.0000,0.8992,True
+P12,400,observed waterfall column,PROS,VeM,KTS,Unk,–,2.7000,-36.7000,,,-36.7000,uVR,,1.0000,1.0000,0.8991,True
+P13,100,observed waterfall column,PROS,LM,KTS,K,–,0.4000,-38.1000,,,-38.1000,uVR,,1.0000,1.0000,0.8980,True
+P14,300,observed waterfall column,PROS,PROS,KTS,NK,–,1.0000,-41.0000,,,-41.0000,uVR,,1.0000,1.0000,0.8985,True
+P15,400,observed waterfall column,PROS,PROS,CLOVES,K,AS,1.2000,-53.7000,,,-53.7000,uVR,,1.0000,1.0000,0.9016,True
+P16,400,observed waterfall column,PROS,PROS,FAVA,NK,AS,0.1000,-44.1000,-54.2000,,-54.2000,cVR,,1.0000,1.0000,1.0000,True
+P17,300,observed waterfall column,PROS,PROS,CLOVES,NK,AS,0.2000,-49.0000,-55.5000,,-55.5000,cVR,,1.0000,1.0000,1.0000,True
+P18,400,observed waterfall column,PROS,PROS,KTS,NK,S,0.3000,-50.7000,-54.4000,-61.2000,-61.2000,cVR,,1.0000,1.0000,1.0000,True
+P19,300,observed waterfall column,LM,LM,–,K,–,0.1000,-69.3000,,,-69.3000,uVR,,1.0000,1.0000,0.9021,True
+P20,300,observed waterfall column,LM,LM,–,Unk,S,0.1000,-70.9000,-75.6000,-85.0000,-85.0000,cVR,,1.0000,1.0000,1.0000,True
+P21,100,dose known; MRI undisclosed,,,,,,,,,,,,,0.3818,0.5110,0.3266,
+P22,100,dose known; MRI undisclosed,,,,,,,,,,,,,0.3806,0.5068,0.3213,
+P23,100,dose known; MRI undisclosed,,,,,,,,,,,,,0.3826,0.5078,0.3249,
+P24,100,dose known; MRI undisclosed,,,,,,,,,,,,,0.3800,0.5038,0.3209,
+P25,300,dose known; MRI undisclosed,,,,,,,,,,,,,0.8665,0.8931,0.6470,
+P26,300,dose known; MRI undisclosed,,,,,,,,,,,,,0.8660,0.8918,0.6423,
+P27,300,dose known; MRI undisclosed,,,,,,,,,,,,,0.8645,0.8911,0.6414,
+P28,300,dose known; MRI undisclosed,,,,,,,,,,,,,0.8650,0.8889,0.6410,
+P29,300,dose known; MRI undisclosed,,,,,,,,,,,,,0.8665,0.8919,0.6407,
+P30,400,dose known; MRI undisclosed,,,,,,,,,,,,,0.5828,0.6562,0.4616,
+P31,400,dose known; MRI undisclosed,,,,,,,,,,,,,0.5768,0.6537,0.4582,
+P32,400,dose known; MRI undisclosed,,,,,,,,,,,,,0.5799,0.6537,0.4588,
