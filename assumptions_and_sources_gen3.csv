@@ -1,0 +1,23 @@
+item,value used,source
+"Patient concentrations (fed, day 15)","Means and SDs at 7 time points, 3 arms","Relay investor deck 19 May 2026, slide 11; digitized from the SEC 8-K image and Relay's PDF (agree within 1%)"
+IC80 / IC50,"2,980 / 745 ng/mL","Same slide; ESMO TAT 2026 slide 5 draws IC80 at about 3,030"
+Older IC80 benchmark (sensitivity),"4,100 ng/mL","AACR 2023, Varkaris et al., slide 9 ('predicted from mouse PK/PD')"
+Dosing with food in Part 1,Yes,"Relay webinar March 2026, slide 26: 'BID fed dosing'"
+Single-dose curve shape,"15 mean points, 600 mg fasted, 8 healthy men","ACCP 2026 poster 704, Figure 4; digitized for Model A"
+Half-life and time of peak,23.6 h and 4 h,"ACCP 2026 poster 704, Table 3"
+"Linear, time-invariant PK (fed)",400 mg QD = half the daily exposure of 400 mg BID,"Assumption; fed arm averages are dose-proportional (exponent about 1.0, Section 2a)"
+Fasted cancer-patient levels,"10 cohorts, 1-7 patients each","AACR 2023, Varkaris et al., slide 9; read by eye"
+Fed vs fasted exposure distributions,"AUCtau quartiles, 600 mg fasted (44) and 400 mg fed (13)","ESMO TAT 2026, Varkaris et al., slide 5"
+Food effect at 400 mg,1.5x (1.4x and 1.7x as sensitivities),Between two estimates: ESMO 2026 fed vs fasted (1.4); AACR 2023 fasted vs ESMO 2026 fed at 400 mg (1.7) (Section 2b)
+Between-patient variability,30% CV (40% as sensitivity),ReInspire error bars (24-34%); ESMO 2026 quartiles (21-30%)
+400 mg BID delivered dose,77% of nominal (used if that version predicts held-out patients best),ISSVA 2026: median relative dose intensity 77%
+Patient MRI data,"20 patients, weeks 12/24/36","ISSVA 2026 slide 7, PeDRA 2026 poster; cutoff 15 Apr 2026"
+P06 post-cutoff response,Responder at week 24; depth unknown,"Relay investor deck 19 May 2026: arrow on slide 12, asterisk on slide 13"
+P08 week-24 value,"-19.8%, no reported conversion","Relay investor deck 19 May 2026, slide 18 (case study)"
+P11 week-24 value,-53%,"Relay investor deck 19 May 2026, slide 20 (case study); scan after cutoff"
+Response definition,20% or greater volume reduction by BICR,ISSVA 2026 slides
+Borrowing weight for new patients,3 patients' worth from all 20,Model B's setting
+Own-history weight for later scans,0.5,Assumption; spread between patients and within a patient are about equal in the 3 patients with 3 scans
+Persistence of shrinkage,0.75 then 0.5 (base),Assumption between Model A (1.0) and Model B (0.5 then 0.25)
+Data-cut window,22 to 30 weeks after 15 Apr 2026 (base),"Assumption; ASH oral is 14 Dec 2026, management guided to all 32 being evaluable"
+Chance a scheduled scan is done,95%,Assumption

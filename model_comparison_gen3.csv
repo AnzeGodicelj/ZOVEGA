@@ -1,0 +1,17 @@
+output,Second generation,Third generation,main reason for any change
+IC80 (ng/mL),"2,780 (Model B's reading)","2,980 (read directly)",Direct reading of slide 11
+Food effect at 400 mg,1.5,1.5 (estimates 1.4 and 1.7),Now checked against cancer patients
+Spread between patients (CV),40%,30%,Measured in cancer patients
+"400 mg QD fed, average level (ng/mL)","3,337 to 3,606","3,364 to 3,591",Direct readings of slide 11
+"400 mg QD fed, trough (ng/mL)","2,377 to 2,979","2,397 to 2,929",Direct readings of slide 11
+"Hours/day above IC80, 400 mg QD fed, average-exposure patient",18.5 to 24.0,16.2 to 22.8,Higher IC80
+"Same, median patient",15.8 to 23.9,14.3 to 22.1,"Higher IC80, narrower spread"
+400 mg QD fed: patients above IC80 all day / never (%),40 / 19,32 / 14,"Higher IC80, narrower spread"
+"Hours/day above IC80, 400 mg QD fasted, average-exposure patient",0 to 2.2,0.0 to 0.5,Higher IC80
+400 mg QD fasted: patients never above IC80 (%),57,62,"Higher IC80, narrower spread"
+"Week-12 response chance, 400 mg QD fed (%)",71 (61-80),70 (61-80),
+"Week-12 response chance, 400 mg QD fasted (%)",60 (47-73),59 (45-72),
+"Responders if 10 QD patients are evaluable, fed / fasted",7 / 6,7 / 6,
+"Part 1: responders at the first scan, of 32",19.6 (17-22),19.6 (17-22),Unchanged method
+"Part 1: ever responded by the update, of 32",26.4 (24-29),26.4 (24-29),P06 / P08 corrected
+"Part 1: confirmed by the update, of 32",22.7 (20-26),22.8 (20-26),P06 / P08 corrected
