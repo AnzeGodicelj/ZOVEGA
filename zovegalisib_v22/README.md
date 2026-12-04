@@ -2,11 +2,14 @@
 
 Everything for version 22 is in this folder.
 
-**To run the code, download `zovegalisib_v22_run.zip`** (4 MB): click it in the file list, then the download button
-(*Download raw file*) at the top right. It holds the notebook, the same code as a `.py`, `requirements.txt`, `fonts/`,
-`sources/` and `HOW_TO_RUN.md` with the Windows steps. All the data are typed into the notebook, so nothing else is
-needed. The notebook in the zip has its outputs cleared; running it recreates every chart and table. To read the results
-without running anything, download the `.html` file below.
+**To run the code, download `zovegalisib_v22_run.zip`** (23 MB): click it in the file list, then the download button
+(*Download raw file*) at the top right. It holds the notebook (saved with all its charts and tables, so it can be read
+without running anything), the same code as a `.py`, `requirements.txt`, `fonts/`, `sources/` and `HOW_TO_RUN.md` with
+the Mac and Windows steps. All the data are typed into the notebook, so nothing else is needed. The `.html` file below
+shows the same notebook in any browser.
+
+If Positron shows *Error rendering markdown*, the notebook has opened in Positron's new notebook editor, which is still
+being tested: in Settings, untick `positron.notebook.enabled` and reopen the notebook.
 
 | File or folder | What it is |
 |---|---|
