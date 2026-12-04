@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="476.39952pt" height="208.19952pt" viewBox="0 0 476.39952 208.19952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T11:37:06.265422</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.19952 
+L 476.39952 208.19952 
+L 476.39952 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 38.264043 94.023532 
+L 82.751231 94.023532 
+Q 86.251231 94.023532 86.251231 90.523532 
+L 86.251231 68.112321 
+Q 86.251231 64.612321 82.751231 64.612321 
+L 38.264043 64.612321 
+Q 34.764043 64.612321 34.764043 68.112321 
+L 34.764043 90.523532 
+Q 34.764043 94.023532 38.264043 94.023532 
+z
+" style="fill: #f2edf0; stroke: #442142; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(38.264043 73.536637)">Measured blood</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(43.708184 80.88527)">levels, twice</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(40.154043 88.599215)">daily (3 doses)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(45.025059 156.092665)">Relay slide,</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(45.468574 163.513485)">day 15, fed</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 96.27078 79.317926 
+Q 104.933812 79.317926 113.037827 79.317926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+    <path d="M 110.237827 77.917926 
+L 113.037827 79.317926 
+L 110.237827 80.717926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_4">
+     <path d="M 129.890417 93.840876 
+L 168.81698 93.840876 
+Q 172.31698 93.840876 172.31698 90.340876 
+L 172.31698 68.294977 
+Q 172.31698 64.794977 168.81698 64.794977 
+L 129.890417 64.794977 
+Q 126.390417 64.794977 126.390417 68.294977 
+L 126.390417 90.340876 
+Q 126.390417 93.840876 129.890417 93.840876 
+z
+" style="fill: #f2edf0; stroke: #442142; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(129.890417 73.719294)">Rebuilt day on</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(131.493308 81.067926)">400 mg once</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(142.875964 88.416559)">daily</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(127.81448 156.092665)">Volunteer curve</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(125.687136 163.513485)">for the late hours</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 185.116841 79.317926 
+Q 193.779873 79.317926 201.883888 79.317926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+    <path d="M 199.083888 77.917926 
+L 201.883888 79.317926 
+L 199.083888 80.717926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_6">
+     <path d="M 220.101479 94.023532 
+L 256.298041 94.023532 
+Q 259.798041 94.023532 259.798041 90.523532 
+L 259.798041 68.112321 
+Q 259.798041 64.612321 256.298041 64.612321 
+L 220.101479 64.612321 
+Q 216.601479 64.612321 216.601479 68.112321 
+L 216.601479 90.523532 
+Q 216.601479 94.023532 220.101479 94.023532 
+z
+" style="fill: #f2edf0; stroke: #442142; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(221.13726 73.536637)">1,000 virtual</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(226.989916 80.88527)">patients</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(220.101479 88.599215)">(30% spread)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(217.892651 156.128759)">Spread seen in</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(216.874369 163.477392)">cancer patients</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 273.962903 79.317926 
+Q 282.625935 79.317926 290.72995 79.317926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+    <path d="M 287.92995 77.917926 
+L 290.72995 79.317926 
+L 287.92995 80.717926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_8">
+     <path d="M 302.259259 94.206188 
+L 351.832384 94.206188 
+Q 355.332384 94.206188 355.332384 90.706188 
+L 355.332384 67.929665 
+Q 355.332384 64.429665 351.832384 64.429665 
+L 302.259259 64.429665 
+Q 298.759259 64.429665 298.759259 67.929665 
+L 298.759259 90.706188 
+Q 298.759259 94.206188 302.259259 94.206188 
+z
+" style="fill: #f2edf0; stroke: #442142; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(303.841915 73.353981)">Yes/no response</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(313.115822 81.067926)">model (20</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(302.259259 88.781872)">scanned patients)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(308.067072 156.164853)">MRI waterfall,</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(310.974259 163.513485)">ISSVA 2026</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 362.808964 79.317926 
+Q 371.471996 79.317926 379.576011 79.317926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+    <path d="M 376.776011 77.917926 
+L 379.576011 79.317926 
+L 376.776011 80.717926 
+" style="fill: none; stroke: #585858; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <g id="patch_10">
+     <path d="M 386.537274 93.876969 
+L 445.246492 93.876969 
+Q 448.746492 93.876969 448.746492 90.376969 
+L 448.746492 68.258883 
+Q 448.746492 64.758883 445.246492 64.758883 
+L 386.537274 64.758883 
+Q 383.037274 64.758883 383.037274 68.258883 
+L 383.037274 90.376969 
+Q 383.037274 93.876969 386.537274 93.876969 
+z
+" style="fill: #f2edf0; stroke: #442142; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(401.474071 73.6832)">Forecasts:</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(391.587117 81.031833)">once daily, Part 1,</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'" transform="translate(386.537274 88.452653)">side effects, alpelisib</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(390.770633 156.128759)">FDA review, IQVIA,</text>
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; fill: #585858" transform="translate(392.831258 163.477392)">Relay transcripts</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 900; font-size: 9px; font-family: 'Merriweather'; text-anchor: start; fill: #442142" x="7.2" y="16.056" transform="rotate(-0 7.2 16.056)">The model as a chain: each block feeds the next</text>
+   </g>
+  </g>
+ </g>
+</svg>

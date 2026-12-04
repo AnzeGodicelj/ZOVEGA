@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="476.39952pt" height="314.75952pt" viewBox="0 0 476.39952 314.75952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T11:40:13.945107</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 314.75952 
+L 476.39952 314.75952 
+L 476.39952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 156.462969 281.14202 
+L 464.016786 281.14202 
+L 464.016786 22.056 
+L 156.462969 22.056 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 156.462969 281.14202 
+L 156.462969 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mcf46351485" d="M 0 0 
+L 0 3.5 
+" style="stroke: #8f8f8f; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcf46351485" x="156.462969" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="156.462969" y="293.39202" transform="rotate(-0 156.462969 293.39202)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 217.973732 281.14202 
+L 217.973732 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mcf46351485" x="217.973732" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="217.973732" y="293.39202" transform="rotate(-0 217.973732 293.39202)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 279.484496 281.14202 
+L 279.484496 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mcf46351485" x="279.484496" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="279.484496" y="293.39202" transform="rotate(-0 279.484496 293.39202)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 340.995259 281.14202 
+L 340.995259 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mcf46351485" x="340.995259" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="340.995259" y="293.39202" transform="rotate(-0 340.995259 293.39202)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 402.506022 281.14202 
+L 402.506022 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mcf46351485" x="402.506022" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="402.506022" y="293.39202" transform="rotate(-0 402.506022 293.39202)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 464.016786 281.14202 
+L 464.016786 22.056 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #dddedf; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mcf46351485" x="464.016786" y="281.14202" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="464.016786" y="293.39202" transform="rotate(-0 464.016786 293.39202)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 8px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: middle; fill: #8f8f8f" x="310.239877" y="305.55952" transform="rotate(-0 310.239877 305.55952)">Volumetric response rate (%), bar = average, line = 80% range</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="m671082ce1e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #8f8f8f; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="44.538671" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="47.346327" transform="rotate(-0 149.462969 47.346327)">Alpelisib 125 mg, week 16 (EPIK-P2)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="80.225451" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="83.033107" transform="rotate(-0 149.462969 83.033107)">Alpelisib 125 mg, week 48 (EPIK-P2)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="115.91223" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="118.719887" transform="rotate(-0 149.462969 118.719887)">Alpelisib 250 mg, week 24, confirmed (P1)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="151.59901" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="154.406666" transform="rotate(-0 149.462969 154.406666)">Alpelisib 250 mg, week 24, unconfirmed (P1)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="187.28579" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="189.91079" transform="rotate(-0 149.462969 189.91079)">Alpelisib, real-world dose mix</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="222.972569" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="225.780225" transform="rotate(-0 149.462969 225.780225)">Zovegalisib, week 12, observed (all doses)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m671082ce1e" x="156.462969" y="258.659349" style="fill: #8f8f8f; stroke: #8f8f8f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: end; fill: #8f8f8f" x="149.462969" y="261.467005" transform="rotate(-0 149.462969 261.467005)">Zovegalisib 400 mg QD fed, week 12 (forecast, 12+)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 156.462969 55.244705 
+L 194.625925 55.244705 
+L 194.625925 33.832637 
+L 156.462969 33.832637 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #b4a87d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 156.462969 90.931485 
+L 212.09573 90.931485 
+L 212.09573 69.519417 
+L 156.462969 69.519417 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #b4a87d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 156.462969 126.618264 
+L 251.134261 126.618264 
+L 251.134261 105.206197 
+L 156.462969 105.206197 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #b4a87d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 156.462969 162.305044 
+L 324.253676 162.305044 
+L 324.253676 140.892976 
+L 156.462969 140.892976 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #b4a87d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 156.462969 197.991823 
+L 253.257696 197.991823 
+L 253.257696 176.579756 
+L 156.462969 176.579756 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #5e4f32; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 156.462969 233.678603 
+L 348.537185 233.678603 
+L 348.537185 212.266535 
+L 156.462969 212.266535 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #442142; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 156.462969 269.365383 
+L 352.86517 269.365383 
+L 352.86517 247.953315 
+L 156.462969 247.953315 
+z
+" clip-path="url(#p7f4d93462a)" style="fill: #442142; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 178.492143 44.538671 
+L 212.631476 44.538671 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 193.248727 80.225451 
+L 232.48829 80.225451 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 203.979949 115.91223 
+L 302.697504 115.91223 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 265.731233 151.59901 
+L 382.182222 151.59901 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 228.854437 187.28579 
+L 277.383482 187.28579 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 300.4124 222.972569 
+L 395.039061 222.972569 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+    <path d="M 310.850637 258.659349 
+L 392.246436 258.659349 
+" clip-path="url(#p7f4d93462a)" style="fill: none; stroke: #000000; stroke-width: 0.75"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 156.462969 281.14202 
+L 156.462969 22.056 
+" style="fill: none; stroke: #bfbfbf; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 156.462969 281.14202 
+L 464.016786 281.14202 
+" style="fill: none; stroke: #bfbfbf; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="217.244783" y="46.288671" transform="rotate(-0 217.244783 46.288671)">12%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="237.101597" y="81.975451" transform="rotate(-0 237.101597 81.975451)">18%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="307.310812" y="117.66223" transform="rotate(-0 307.310812 117.66223)">31%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="386.795529" y="153.34901" transform="rotate(-0 386.795529 153.34901)">55%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="281.996789" y="189.03579" transform="rotate(-0 281.996789 189.03579)">31%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="399.652369" y="224.722569" transform="rotate(-0 399.652369 224.722569)">62%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Roboto Condensed', 'DejaVu Sans'; text-anchor: start" x="396.859743" y="260.409349" transform="rotate(-0 396.859743 260.409349)">64%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 900; font-size: 9px; font-family: 'Merriweather'; text-anchor: start; fill: #442142" x="156.462969" y="16.056" transform="rotate(-0 156.462969 16.056)">Adults: about 3 in 10 respond to alpelisib as dosed</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7f4d93462a">
+   <rect x="156.462969" y="22.056" width="307.553817" height="259.08602"/>
+  </clipPath>
+ </defs>
+</svg>
