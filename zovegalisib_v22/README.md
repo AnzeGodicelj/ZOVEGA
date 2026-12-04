@@ -2,8 +2,15 @@
 
 Everything for version 22 is in this folder.
 
+**To run the code, download `zovegalisib_v22_run.zip`** (4 MB): click it in the file list, then the download button
+(*Download raw file*) at the top right. It holds the notebook, the same code as a `.py`, `requirements.txt`, `fonts/`,
+`sources/` and `HOW_TO_RUN.md` with the Windows steps. All the data are typed into the notebook, so nothing else is
+needed. The notebook in the zip has its outputs cleared; running it recreates every chart and table. To read the results
+without running anything, download the `.html` file below.
+
 | File or folder | What it is |
 |---|---|
+| `zovegalisib_v22_run.zip` | Everything needed to run the code, in one download (see above) |
 | `zovegalisib_pkpd_model_v22.ipynb` | The notebook: main report (Sections 0 to 8), then the appendix (Sections A0 to A12) |
 | `zovegalisib_pkpd_model_v22.html` | The same notebook as a web page, with all outputs and the brand fonts; opens in any browser |
 | `zovegalisib_pkpd_model_v22.py` | The same code as a plain Python file |
@@ -16,8 +23,9 @@ Everything for version 22 is in this folder.
 ## Running it on Windows
 
 1. Install Python 3.11 or later from python.org (tick *Add python.exe to PATH* in the installer).
-2. Download this folder and keep `fonts/` and `sources/` next to the notebook.
-3. Open a terminal in the folder (File Explorer: right-click the folder, *Open in Terminal*) and run
+2. Download `zovegalisib_v22_run.zip` and unzip it (right-click, *Extract All...*). Keep `fonts/` and `sources/` next to
+   the notebook.
+3. Open a terminal in the unzipped folder (File Explorer: right-click the folder, *Open in Terminal*) and run
    `py -m pip install -r requirements.txt`.
 4. Open the notebook in Positron, VS Code or JupyterLab (`py -m jupyter lab`) and run all cells. A full run takes about
    four minutes and rewrites `figures/` and the tables.
