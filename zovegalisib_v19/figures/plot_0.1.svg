@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="584.39952pt" height="251.39952pt" viewBox="0 0 584.39952 251.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T10:04:10.291824</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 251.39952 
+L 584.39952 251.39952 
+L 584.39952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 37.086597 114.023863 
+L 108.851754 114.023863 
+Q 113.351754 114.023863 113.351754 109.523863 
+L 113.351754 77.11648 
+Q 113.351754 72.61648 108.851754 72.61648 
+L 37.086597 72.61648 
+Q 32.586597 72.61648 32.586597 77.11648 
+L 32.586597 109.523863 
+Q 32.586597 114.023863 37.086597 114.023863 
+z
+" style="fill: #eaf2fc; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(37.086597 84.855953)">Measured blood</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(45.125425 95.658414)">levels, twice</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(39.88855 106.460875)">daily (3 doses)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(50.12855 188.225329)">Relay slide,</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(50.29855 197.827516)">day 15, fed</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 116.62368 93.320171 
+Q 127.775752 93.320171 137.809789 93.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+    <path d="M 133.809789 91.320171 
+L 137.809789 93.320171 
+L 133.809789 95.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_4">
+     <path d="M 150.173921 114.023511 
+L 214.995015 114.023511 
+Q 219.495015 114.023511 219.495015 109.523511 
+L 219.495015 77.116832 
+Q 219.495015 72.616832 214.995015 72.616832 
+L 150.173921 72.616832 
+Q 145.673921 72.616832 145.673921 77.116832 
+L 145.673921 109.523511 
+Q 145.673921 114.023511 150.173921 114.023511 
+z
+" style="fill: #eaf2fc; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(150.173921 84.856304)">Rebuilt day on</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(153.046186 95.658062)">400 mg once</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(171.806265 106.460523)">daily</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(150.916343 188.225329)">Volunteer curve</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(147.868843 197.827516)">for the late hours</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 226.238972 93.320171 
+Q 237.391044 93.320171 247.425082 93.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+    <path d="M 243.425082 91.320171 
+L 247.425082 93.320171 
+L 243.425082 95.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_6">
+     <path d="M 261.921088 114.023863 
+L 322.478432 114.023863 
+Q 326.978432 114.023863 326.978432 109.523863 
+L 326.978432 77.11648 
+Q 326.978432 72.61648 322.478432 72.61648 
+L 261.921088 72.61648 
+Q 257.421088 72.61648 257.421088 77.11648 
+L 257.421088 109.523863 
+Q 257.421088 114.023863 261.921088 114.023863 
+z
+" style="fill: #eaf2fc; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(263.499604 84.855953)">1,000 virtual</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(273.841869 95.658414)">patients</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(261.921088 106.460875)">(30% spread)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(262.382885 188.225329)">Spread seen in</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(261.11976 197.827516)">cancer patients</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 335.854264 93.320171 
+Q 347.006336 93.320171 357.040374 93.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+    <path d="M 353.040374 91.320171 
+L 357.040374 93.320171 
+L 353.040374 95.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_8">
+     <path d="M 361.365677 114.023511 
+L 442.264427 114.023511 
+Q 446.764427 114.023511 446.764427 109.523511 
+L 446.764427 77.116832 
+Q 446.764427 72.616832 442.264427 72.616832 
+L 361.365677 72.616832 
+Q 356.865677 72.616832 356.865677 77.116832 
+L 356.865677 109.523511 
+Q 356.865677 114.023511 361.365677 114.023511 
+z
+" style="fill: #eaf2fc; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(365.560521 84.855601)">Yes/no response</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(378.890365 95.658062)">model (20</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(361.365677 106.460523)">scanned patients)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(374.383802 188.225641)">MRI waterfall,</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(378.888177 197.827204)">ISSVA 2026</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 445.469557 93.320171 
+Q 456.621628 93.320171 466.655666 93.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+    <path d="M 462.655666 91.320171 
+L 466.655666 93.320171 
+L 462.655666 95.320171 
+" style="fill: none; stroke: #666666; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <g id="patch_10">
+     <path d="M 464.114251 114.023511 
+L 558.746438 114.023511 
+Q 563.246438 114.023511 563.246438 109.523511 
+L 563.246438 77.116832 
+Q 563.246438 72.616832 558.746438 72.616832 
+L 464.114251 72.616832 
+Q 459.614251 72.616832 459.614251 77.116832 
+L 459.614251 109.523511 
+Q 459.614251 114.023511 464.114251 114.023511 
+z
+" style="fill: #eaf2fc; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(488.52886 84.855601)">Forecasts:</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(470.906438 95.658062)">once daily, Part 1,</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(464.114251 106.460523)">side effects, alpelisib</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(474.08847 188.225329)">FDA review, IQVIA,</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(477.739095 197.827516)">Relay transcripts</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="7.2" y="16.318125" transform="rotate(-0 7.2 16.318125)">The model as a chain: each block feeds the next</text>
+   </g>
+  </g>
+ </g>
+</svg>
