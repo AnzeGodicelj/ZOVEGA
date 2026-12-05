@@ -17,6 +17,8 @@ read without running anything), the same code as `.py` files, `requirements.txt`
 | File or folder | What it is |
 |---|---|
 | `zovegalisib_ash_preview_v26.pdf`, `.html` | The report without code: the argument, the figures and the sources |
+| `zovegalisib_full_report_v26.pdf`, `.html` | The whole main notebook as a report without code (118 pages): every section's text, chart, table and printed result, the source screenshots where they are used, clickable links to the primary sources, and a list of every linked reference at the end |
+| `zovegalisib_appendix_report_v26.pdf`, `.html` | The same for the appendix notebook (179 pages) |
 | `zovegalisib_v26_run.zip` | Everything needed to run the code, in one download (see above) |
 | `zovegalisib_pkpd_model_v26.ipynb` | The main report: summary of the findings, then Sections 0 to 8 |
 | `zovegalisib_pkpd_appendix_v26.ipynb` | The appendix: Sections A0 to A12 (version 10 in full, behind the frozen forecast) and A13 (the main report's curve with and without the 300 mg arm) |
@@ -71,3 +73,8 @@ those worlds.
   zovegalisib's was -27% at week 12, and its lesions kept shrinking (-38% to -54% for the 8 with two scans). So the
   week-12 against week-24 comparison does not flatter zovegalisib.
 - **Glossary**: "simulated world" and a clearer "frozen forecast".
+- **Full reports without code**: `zovegalisib_full_report_v26` and `zovegalisib_appendix_report_v26` (PDF and HTML)
+  turn the executed notebooks into reports in the style of the ASH preview, with the equations of Section 0d set as
+  formulas. Private sources (broker notes, conference transcripts) appear only as screenshots; public ones also as links.
+- **Fix**: in versions 25 and earlier, the "What changed" note at the top of the main notebook ran into the first cell of
+  Section 0 (a missing line break in the code that builds the notebook). Fixed.

@@ -145,7 +145,8 @@ FROZEN_FORECAST                                                               # 
 # (Plot 5.6a), a size-for-size comparison with alpelisib's adults, and week 12 against week 24 for both drugs (Plot
 # 6.7a). No forecast number changes. Version 25 made the
 # once-daily forecast more conservative (45%, leaving the 300 mg arm's 6 of 6 out of the response curve); the history of
-# all versions is in Section 8e.# %% [markdown]
+# all versions is in Section 8e.
+# %% [markdown]
 # ## 0. Setup
 #
 # **What this section is for.** Section 0 prepares what the later sections use: the libraries and every number that the
