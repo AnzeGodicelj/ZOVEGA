@@ -1,0 +1,59 @@
+item,value used,evidence class,source,link
+Patient MRI data,"20 patients, weeks 12/24/36",Digitized,"ISSVA 2026 late-breaking slides (abstract 488), slide 7; PeDRA 2026 poster; investor deck 19 May 2026, slides 12-13",https://relaytx.com/wp-content/uploads/2026/05/488_Sisk-ISSVA-2026-zovega-LBA_FINAL-FOR-UPLOAD_19may2026.pdf
+"Arm totals for diagnosis, mutation class, prior treatment",32 patients by arm,Reported,"ISSVA 2026 slides, slide 6",https://relaytx.com/wp-content/uploads/2026/05/488_Sisk-ISSVA-2026-zovega-LBA_FINAL-FOR-UPLOAD_19may2026.pdf
+Remaining 12 patients' mix,By subtraction from arm totals,Derived,Section A1b,
+P06 post-cutoff response,Responder at week 24; depth simulated,Reported,"Investor deck 19 May 2026: footnote and arrow on slide 12, asterisk on slide 13; Form 8-K of the same date",https://www.sec.gov/Archives/edgar/data/0001812364/000119312526229770/rlay-20260519.htm
+P08 week-24 value,-19.8%,Reported,"Investor deck 19 May 2026, slide 18 (case study)",https://ir.relaytx.com/static-files/65babc82-a848-4a79-9245-4117a9faaa4d
+P11 week-24 value,-53%; counted as confirmed with 95% chance,"Reported (case study, central review not stated)","Investor deck 19 May 2026, slide 20",https://ir.relaytx.com/static-files/65babc82-a848-4a79-9245-4117a9faaa4d
+Response definition,20% or greater volume reduction by central review,Reported,"ISSVA 2026 slides, slide 5",https://relaytx.com/wp-content/uploads/2026/05/488_Sisk-ISSVA-2026-zovega-LBA_FINAL-FOR-UPLOAD_19may2026.pdf
+"Patient concentrations (fed, day 15)","Means and SDs at 7 time points, 3 arms",Digitized (two copies agree within 1%),"Investor deck 19 May 2026, slide 11 (image in the SEC 8-K exhibit and in Relay's PDF)",https://ir.relaytx.com/static-files/befbc4dd-7b8f-4586-a415-a44aa7860389
+"IC80 / IC50, base reading","2,980 / 745 ng/mL",Digitized,"Same slide; ESMO TAT 2026 slide 5 draws IC80 at about 3,030",https://relaytx.com/wp-content/uploads/2026/03/Pres-90O_Varkaris-ESMO-TAT-2026_12mar2026_FINALr.pdf
+"IC80, 2023 reading","4,100 ng/mL (IC50 about 900)",Digitized,"AACR 2023, Varkaris et al., slide 9 ('predicted from mouse PK/PD models')",https://relaytx.com/wp-content/uploads/2023/04/Varkaris-AACR-2023-RLY-2608_vPRESENT_17april2023.pdf
+Human ex vivo inhibition curve,"Maximum 88.8%, half-maximal level 711 ng/mL (direct curve fit)","Digitized, then fitted","AACR 2023, slide 10",https://relaytx.com/wp-content/uploads/2023/04/Varkaris-AACR-2023-RLY-2608_vPRESENT_17april2023.pdf
+"IC80, absolute reading","6,474 ng/mL; plausibly 5,460 to 8,502",Derived (soft),Section A1f; range from about 90 data points scattered by 8 points (both judged by eye),
+Meaning of the 2026 IC80 (80% of maximum),Inferred from the 4:1 ratio and the human curve,Derived (not confirmed by Relay),Section A1f,
+Dosing with food in Part 1,Yes,Reported,"Relay webinar March 2026, slide 26: 'BID fed dosing'",https://ir.relaytx.com/static-files/abd69036-e24e-414e-b314-89a89470bb92
+Single-dose curve shape,"15 mean points, 600 mg fasted, 8 healthy men",Digitized,"ACCP 2026 poster 704 (Shen et al.), Figure 4",https://relaytx.com/wp-content/uploads/2026/09/ACCP-2026_Shen_Zovega-Poster_FINAL_22sept2026.pdf
+Half-life and time of peak,23.6 h (CV 20%) and 4 h,Reported,"ACCP 2026 poster 704, Table 3",https://relaytx.com/wp-content/uploads/2026/09/ACCP-2026_Shen_Zovega-Poster_FINAL_22sept2026.pdf
+Fasted cancer-patient levels,"10 cohorts, 1-7 patients each",Digitized by eye,"AACR 2023, slide 9",https://relaytx.com/wp-content/uploads/2023/04/Varkaris-AACR-2023-RLY-2608_vPRESENT_17april2023.pdf
+"Fed and fasted cancer patients, individual values",37 of 44 fasted and 12-13 of 13 fed,Digitized by image analysis,"ESMO TAT 2026 (Varkaris et al.), slide 5",https://relaytx.com/wp-content/uploads/2026/03/Pres-90O_Varkaris-ESMO-TAT-2026_12mar2026_FINALr.pdf
+Food effect at 400 mg,"1.5 (primary (1.3, 1.8), stress (1.0, 2.0))",Derived,"Three estimates in Section A2c: 1.37, 1.53, 1.71",
+Between-patient spread,"30% (primary (0.2, 0.4), stress (0.2, 0.5))",Derived,Section A2c,
+Exposure proportional to dose and time (fed),400 mg QD = half the daily exposure of 400 mg BID,Assumption,Fed arm averages are dose-proportional (exponent about 1.0); 10-20% conversion error added in Section A3d,
+Shared and arm-specific level errors,10% / 25% shared; about 12% per arm,Assumption / Derived,Section A3d,
+400 mg BID exposure for efficacy,Equal mix of delivered (77%) and nominal dose,Reported / Assumption,"ISSVA 2026 slides, slide 10: median relative dose intensity 77%",https://relaytx.com/wp-content/uploads/2026/05/488_Sisk-ISSVA-2026-zovega-LBA_FINAL-FOR-UPLOAD_19may2026.pdf
+Regression prior,Mean shrinkage 0.25 held loosely; slopes zero with the weight of one patient,Assumption,Section A4a (as in the companion notebook),
+Recalibration,Response bar raised until the model expects 12 of 20,Assumption,Section A4d,
+Yes/no model prior,Slopes near zero preferred (spread 1.5 in scaled units); grid of 41 values per coefficient,Assumption,Section A4d,
+Mix of models for the once-daily forecast,"10 views, equal weight; PK/PD regressions drawn from the PK worlds",Assumption,Section A4i (MIX_WEIGHTS in Section A0),
+Borrowing weight for new patients,3 patients' worth from all 20,Assumption,Section A5,
+Case-mix sensitivities,"Same category counts x 3; mutation class, diagnosis and prior treatment, one at a time",Assumption,Section A5,
+Own-history weight for later scans,0.5,Assumption,Section A6b,
+Persistence of shrinkage (empirical model),0.75 then 0.5 (base),Assumption,"Section A6b; the two shrinking patients with a third scan did not slow, the third kept growing",
+Plateau rates,Six rates read from week-12 and week-24 scans,Derived,Section A6b,
+Donor weighting for later scans,"One ticket per donor patient, split between that patient's changes",Assumption,"Section A6b; sensitivities: by scan, and same-status donors x 3",
+Stop-or-go model: chance of a permanent stop,20%,Derived / Assumption,1 of 8 patients with a second scan did not shrink further; rule of succession (Section A6b),
+Weights of the three later-scan models,Equal,Assumption,Section A6d (LATER_SCAN_WEIGHTS in Section A0),
+MRI measurement error,"0% in the base case; 3%, 5%, 10% as sensitivities",Assumption (illustrative),"No reproducibility figure for the trial's central read is public. A study of venous-malformation volumetry reports inter-observer agreement (ICC) of 0.87-0.99, which does not translate directly into a percentage error",https://doi.org/10.1007/s00330-013-3066-9
+Treatment status at the cutoff,All 32 patients on treatment; no discontinuations for any reason,Reported,ISSVA 2026 slides (safety slide); Form 8-K of 19 May 2026,https://www.sec.gov/Archives/edgar/data/0001812364/000119312526229770/rlay-20260519.htm
+Chance of stopping treatment for good,"3% per 12 weeks (sensitivity: 10%, and 20% in the 400 mg arm)",Derived / Assumption,0 stops in 31 completed 12-week intervals; rule of succession (Section A6b),
+Data-cut window,22 to 30 weeks after 15 Apr 2026 (base),Assumption,ASH oral presentation is on 14 Dec 2026,
+Chance a scheduled scan is done,95%,Assumption,,
+Trial registration,NCT06789913,Reported,"ISSVA 2026 slides, slide 12",https://clinicaltrials.gov/study/NCT06789913
+Share of dose taken in the 100 and 300 mg BID arms,"Medians of 100% and 99%, treated as full dose (setting DOSE_TAKEN)",Reported,"Investor deck 19 May 2026, slide 16",https://ir.relaytx.com/static-files/65babc82-a848-4a79-9245-4117a9faaa4d
+Share of dose taken on 400 mg once daily,100% (setting DOSE_TAKEN_QD),Assumption,Section A3f,
+Treatment-related side effects by arm and worst grade; dose reductions for a side effect,"11, 11 and 10 patients; events in at least 15% of patients",Reported,"Investor deck 19 May 2026, slide 16 (data as of 15 April 2026)",https://ir.relaytx.com/static-files/65babc82-a848-4a79-9245-4117a9faaa4d
+"Pre-diabetic at baseline, by arm","1 of 11, 6 of 11, 1 of 10",Reported,"Investor deck 19 May 2026, slide 10",https://ir.relaytx.com/static-files/65babc82-a848-4a79-9245-4117a9faaa4d
+Side effects against exposure,Yes/no model on the log of the arm's average level; the 400 mg arm at full dose,Assumption,Section A4j,
+Net-benefit index,"Chance of a response minus the chance of a side-effect outcome, equal weight (setting NET_BENEFIT_WEIGHT)",Assumption,Section A4k,
+Meaning of IC80,"80% of the maximum inhibition, about 71% absolute",Derived,IC80 / IC50 = 4.0 on Relay's slides; human curve maximum 88.8% (Sections A1f and A3e),
+Alpelisib (EPIK-P1): response and lesion volume by age group,"Four age groups: patients, responders, median and range of starting volume and of change",Reported,FDA multi-discipline review of NDA 215039: clinical pharmacology Table 7; efficacy Table 21,https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/215039Orig1s000TOC.cfm
+Alpelisib response counts,"12 of 32 (unconfirmed, scanned patients); 10 of 37 (confirmed, FDA label)",Reported,"Canaud et al., Genet Med 2023;25:100969; Singh et al., Clin Cancer Res 2024;30:23-28",https://doi.org/10.1016/j.gim.2023.100969
+"Alpelisib patient list: mutation, diagnosis, adult or child, confirmed response","37 patients, typed in as 29 groups",Reported,"Singh et al., Clin Cancer Res 2024;30:23-28, supplementary table 1",https://doi.org/10.1158/1078-0432.CCR-23-1270
+Alpelisib real-world evidence beyond EPIK-P1,26 of 55 with a 20% reduction across 17 reports (not used in the calculations),Reported,"Pellegrino et al., Cells 2026;15:788",https://doi.org/10.3390/cells15090788
+Alpelisib benchmarks on Relay's slides,"27% (EPIK-P1 label) and 16.7% (EPIK-P2, adults started on 125 mg)",Reported (by Relay),"ISSVA 2026 slides, slide 3; investor deck 19 May 2026",https://relaytx.com/wp-content/uploads/2026/05/488_Sisk-ISSVA-2026-zovega-LBA_FINAL-FOR-UPLOAD_19may2026.pdf
+Zovegalisib responders by age,"9 of 14 adults, 3 of 6 aged 12-17",Derived,Relay's subgroup slide gives 64% and 50%; the only whole numbers that fit,
+"Alpelisib age groups rebuilt from lowest, median and highest lesion volume",Evenly spaced on a log scale,Assumption,Section A7a,
+Zovegalisib's lesion-size curve applied to another trial's patients,Sizes under 0.1 L treated as 0.1 L,Assumption,Section A7c,
+Alpelisib exposure,"AUC 33,224 ng.h/mL per day on 300 mg, dose-proportional; children on 50 mg below a third of adult exposure",Reported,SOLAR-1 population PK as quoted in a Novartis protocol; FDA review of NDA 215039,https://cdn.clinicaltrials.gov/large-docs/55/NCT03056755/Prot_000.pdf
+Alpelisib IC50 anchors,74 nM in cells (89% protein bound); 100 ng/mL in a tumour-growth model,Reported / Derived,"Novartis protocol (cell IC50); DrugBank (protein binding); De Buck et al., Br J Clin Pharmacol 2014;78:543",https://pmc.ncbi.nlm.nih.gov/articles/PMC4243905

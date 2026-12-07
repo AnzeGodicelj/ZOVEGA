@@ -1,0 +1,10 @@
+output,Third generation,Fourth generation,Fifth generation (this notebook)
+"400 mg QD fed, trough (ng/mL)","2,397 to 2,929","2,397 to 2,929; 2,115 to 3,414 with PK inputs varied together","2,397 to 2,929; 2,115 to 3,414 with PK inputs varied together"
+"Hours/day above IC80, 400 mg QD fed, average patient","16 to 23 (IC80 2,980)","16 to 23 at 2,980; 0 to 5 at 4,100; 0 at 6,547","16 to 23 at 2,980; 0 to 5 at 4,100; 0 at 6,474"
+"Week-12 response chance, 400 mg QD fed (%)",70 (61-80),64 (52-76),64 (50-77)
+"Week-12 response chance, 400 mg QD fasted (%)",59 (45-72),"54 (39-69), PK/PD models only","60 (42-75), same ten views as fed"
+Food benefit if exposure drives response (points),11,8 to 14 across drivers,11 (2-21)
+Responders if 10 QD patients are evaluable (fed),7 (5-9),6.4 (4-9),6.4 (4-9)
+"Part 1: responders at the first scan, of 32",19.6 (17-22),19.6 (17-22),19.6 (17-22)
+"Part 1: ever responded by the update, of 32",26.4 (24-29),empirical 26.7 (24-29); plateau 23.2 (21-26); both 25.0 (22-28),empirical 26.8 (24-29); stop-or-go 25.5 (23-28); plateau 23.2 (21-26); working 25.1 (22-28)
+"Part 1: confirmed by the update, of 32",22.8 (20-26),empirical 22.9 (20-26); plateau 21.9 (19-24); both 22.4 (20-25),empirical 22.5 (20-25); stop-or-go 21.9 (19-25); plateau 21.3 (19-24); working 21.9 (19-25)
