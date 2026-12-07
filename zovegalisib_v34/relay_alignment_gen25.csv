@@ -1,0 +1,18 @@
+topic,Relay or the notes say,source,this model,verdict
+Once-daily PK,400 mg QD gives the same PK as 200 mg BID,"Goldman, Jun 2026; ISSVA call",Equivalent to 212 mg BID by average level,Agrees
+What drives efficacy,Efficacy is driven by AUC (total daily exposure),Relay management (as relayed to us; not in the transcripts in hand),Response is modelled on the daily average = AUC / 24; refitted on AUC it is identical (45% once daily fed),"Agrees (2g, 3e-3g)"
+Food effect,600 mg fasted translates to 400 mg fed,"Barclays, Mar 2026",FOOD_EFFECT = 1.5 (600 / 400),Agrees
+Once daily and IC80,400 mg QD lies right on top of the 80% inhibition line,ISSVA call,Average 1.20 x IC80; 16 h a day above it,Agrees (just above)
+Inhibition by dose,About 60% / over 80% / about 90% at 100 / 300 / 400 mg BID,ISSVA call,69% / 85% / 90% of the maximum,"Agrees, except model higher at 100 mg"
+100 mg BID and IC80,Above IC50 but below IC80,"broker note, 19 May 2026",Average 0.58 x IC80,Agrees (the 'above IC80' remark of 27 Apr / 27 Oct is about the breast-cancer triplet)
+400 mg BID intensity,Dose interruptions cut intensity; some missed a first-scan response,ISSVA call,77% of the dose taken,Agrees
+100 mg BID response,"43% (3 of 7), counting a responder after the data cut",ISSVA call,Week-12 input 2 of 7; later conversions in Section 4b,Agrees (different time points)
+Lesion size,No significant difference between large and small lesions,ISSVA call,"Odds x 0.66 per doubling, not significant; forecast moves +0.6 points without it",Agrees
+Pre-diabetes,"8 of 32 pre-diabetic, 6 of them at 300 mg BID","broker note, 19 May 2026; ISSVA call","{100: 1, 300: 6, 400: 1}",Agrees ('5 of 11' in the Jefferies Nov 2026 Q&A is a slip)
+Once-daily patients at ASH,"Majority of expansion on 400 mg QD, mostly one scan, about 10 evaluable","investor conf., Nov 2026; broker note, 27 Oct 2026",10 evaluable: 4.5 responders,Agrees
+Part 1 bar,Can the rate stay 'in and around 60%' from 20 to 32? That would be 'very reassuring'; a broker's floor 55% of 32 confirmed,"Jefferies, Nov 2026 (p. 5); broker note, 27 Oct 2026",17.8 of 32 at the first scan (56%); 20.4 confirmed; chance of 18 or more confirmed 88%,"Agrees (4a, 4b)"
+300 mg arm's 6 of 6,'That won't stay at 100% as you get more patients',"investor conf., Nov 2026 (p. 12)",Left out of the response curve; the curve expects 3.6 of 6 at 300 mg,Agrees (3b)
+Efficacy bar for once daily,'Just incrementally better than alpelisib'; the bar is 'around safety and tolerability',"Jefferies, Nov 2026 (p. 5); investor conf., Nov 2026 (p. 12)",Once daily 45% (80% range 28% to 62%) against alpelisib's 27% to 38%,"Agrees (3c, 6a)"
+Alpelisib benchmark,Alpelisib responds in the 'high 20s' (20 to 30%),"investor conf., Nov 2026; Wells Fargo, 2026",Label count: 10 of 37 (27%),Agrees
+Alpelisib dose in practice,50 and 125 mg tablets are about 90% of Vijoice fills (IQVIA),"broker note, 12 Mar 2026",250 mg = 12% of fills; about 37% of adults on the full dose,"Added (6c, 6d)"
+Alpelisib time on drug,Novartis: median 42 months; IQVIA: flat fills; Relay: patients cycle on and off,"broker initiation, Sep 2025; broker note, 12 Mar 2026; investor conf., Nov 2026",About 4 months per episode in practice,"Added (6e, 6f)"
