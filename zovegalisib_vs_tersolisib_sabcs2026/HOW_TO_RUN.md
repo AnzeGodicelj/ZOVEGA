@@ -15,13 +15,15 @@ You need Python 3.9 or later.
    jupyter notebook zovegalisib_vs_tersolisib_sabcs2026.ipynb
    ```
 
-   and choose Run All, or run the script:
+   and choose Run All (each chart appears under its cell, after its source screenshots), or run the script:
 
    ```
    python zovegalisib_vs_tersolisib_sabcs2026.py
    ```
 
-Both read `screenshots/` and `fonts/` and rewrite the eight charts in `figures_main/` at 600 dpi; the script prints each chart's caption and source line. It takes well under a minute.
+Both read `screenshots/` and `fonts/` and rewrite the nine charts in `figures_main/` at 600 dpi; the script prints each chart's caption and source line. It takes well under a minute.
+
+The notebook already holds its outputs, so you can read it, charts included, without running anything.
 
 The first lines print "figure helpers not loaded (normal outside Claude Science)". That is expected: it only skips an automatic layout check that runs inside Claude Science. The charts are drawn the same way.
 

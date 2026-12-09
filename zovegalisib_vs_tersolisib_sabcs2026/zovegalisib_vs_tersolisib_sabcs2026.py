@@ -10,7 +10,7 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # ==============================================================================
 
 # ==============================================================================
-# *96 of the 114 cells that ran are not in this notebook (3 failed).*
+# *121 of the 141 cells that ran are not in this notebook (3 failed).*
 # ==============================================================================
 
 # ==============================================================================
@@ -24,10 +24,10 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # ## RLAY highlights
 #
 # Lilly paid up to $2.5 billion in cash for tersolisib. On 13 January 2025 it agreed to buy
-# Scorpion Therapeutics for its PI3Kα program STX-478, paying an upfront sum plus regulatory and
-# sales milestones. The split was not disclosed. Lilly booked $1.57 billion of acquired IPR&D
-# charges in Q1 2025, primarily for this deal, and Scorpion's other programs were spun out into a
-# new company. On the data so far, Relay's zovegalisib compares well.
+# Scorpion Therapeutics for its PI3Kα program STX-478, paying an undisclosed upfront sum plus
+# regulatory and sales milestones. The deal closed in March 2025, and Lilly's filings record a
+# $1.41 billion acquired IPR&D charge for it. Scorpion's other programs were spun out into a new
+# company. On the data so far, Relay's zovegalisib compares well.
 #
 # In a more heavily pretreated population (95% prior CDK4/6 inhibitor vs 63%, 58% prior
 # fulvestrant or SERD vs 35%, 29% prior chemotherapy vs 8%, median 2 prior lines vs 1, and 16%
@@ -50,7 +50,8 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # - **21% vs 24% to 32%.** The 21% is tersolisib's *confirmed-only* rate at 60 mg (15/70).
 # Counting all responses, as every earlier data cut did, the same 70 patients are at 26%, and the
 # triplet has sat between 24% and 32% at every cut (Figure 4). The rate did not fall; the counting
-# rule changed.
+# rule changed. Confirmed-only, it is 21% at 60 mg and 26% at all doses, against 38% for
+# zovegalisib (Figure 4b); earlier cuts give no usable confirmed rate.
 # - **Patients.** Relay's patients were later-line: more prior CDK4/6 inhibitor, SERD,
 # chemotherapy, PI3K/AKT inhibitor, and 21% had 3+ prior lines (tersolisib's trials allowed at
 # most 2).
@@ -70,6 +71,8 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # earlier draft said it had not.
 # - Zovegalisib **doublet** hyperglycemia is 43% (8% grade 3) at the Phase 3 dose; the 'clean on
 # hyperglycemia' point holds for the triplets only (23%, 0% grade 3).
+# - The deal's accounting charge is the Scorpion-specific **$1.41 billion** from Lilly's filings,
+# not the $1.57 billion total of all Q1 2025 acquired IPR&D charges.
 # - The charts no longer show 80% intervals (see 'How to read the charts').
 #
 # ## Sources and how the numbers were checked
@@ -81,34 +84,37 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 #
 # - Deal: Lilly press release 'Lilly to acquire Scorpion Therapeutics' mutant-selective PI3Kα
 # inhibitor program', 13 Jan 2025 (up to $2.5 billion in cash, upfront plus regulatory and sales
-# milestones; spin-out of Scorpion's other assets); Lilly Q1 2025 results release, 1 May 2025
-# ($1.57 billion acquired IPR&D charges, primarily for STX-478).
+# milestones; spin-out of Scorpion's other assets); Lilly Form 10-Q for Q3 2025, Note 3 (asset
+# acquisitions: Scorpion, STX-478, acquired March 2025, Phase 1, acquired IPR&D $1,412.0 million).
 # - Relay triplet: press release and investor deck, 27 Apr 2026 (slides 14, 16, 18, 20). The
-# deck's site blocks automated downloads, so its slides are cited by their text and the screenshot
-# shows the press release.
+# deck's site blocks automated downloads, so its slides are cited by their text and the
+# screenshots show the matching sections of the press release.
 # - Zovegalisib + fulvestrant: Varkaris et al., ESMO Targeted Anticancer Therapies 2026 (slides 6,
 # 8, 10); Relay press release, ASCO 2025.
 # - Tersolisib: Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026); PIKALO-1 abstracts
 # at Miami Breast Cancer Conference 2026 (abstract 98) and ASCO 2026 (abstract 1072).
 #
-# A screenshot of the relevant source sits directly above every chart.
+# A screenshot of the relevant source sits directly above every chart. To keep the notebook light
+# enough to open on GitHub, screenshots are shown at up to 1600 px wide; the full-resolution files
+# are in `screenshots/`.
 #
 # ## How to read the charts
 #
 # Dots are the reported response rates; responders / evaluable patients are in each label. In
-# Figures 1, 2, 4 and 8 the line through each dot is its exact 95% confidence interval (Clopper-
-# Pearson), the standard interval for a response rate: the same method gives Relay's own reported
-# 26.3% to 60.6% for 15/35, which Figure 1's cell checks. No other intervals are drawn. Filled
-# dots count confirmed responses only; open dots also count unconfirmed ones. Plum is zovegalisib,
-# gold is tersolisib, crimson marks a highlight. Each chart is saved at 600 dpi in
+# Figures 1, 2, 4, 4b and 8 the line through each dot is its exact 95% confidence interval
+# (Clopper-Pearson), the standard interval for a response rate: the same method gives Relay's own
+# reported 26.3% to 60.6% for 15/35, which Figure 1's cell checks. No other intervals are drawn.
+# Filled dots count confirmed responses only; open dots also count unconfirmed ones. Plum is
+# zovegalisib, gold is tersolisib, crimson marks a highlight. Each chart is saved at 600 dpi in
 # `figures_main/`, with its caption and source line printed under it.
 #
 # ## How to run
 #
-# `pip install -r requirements.txt`, then open this notebook in Jupyter, or run `python
-# zovegalisib_vs_tersolisib_sabcs2026.py` from this folder. It reads `screenshots/` and `fonts/`
-# and rewrites the eight charts in `figures_main/`. Outside Claude Science it prints 'figure
-# helpers not loaded': that only skips the automatic layout check.
+# `pip install -r requirements.txt`, then open this notebook in Jupyter and choose Run All (charts
+# appear under their cells), or run `python zovegalisib_vs_tersolisib_sabcs2026.py` from this
+# folder. Both read `screenshots/` and `fonts/` and rewrite the nine charts in `figures_main/`.
+# Outside Claude Science it prints 'figure helpers not loaded': that only skips the automatic
+# layout check.
 # ==============================================================================
 
 # ==============================================================================
@@ -145,6 +151,7 @@ COL = {"zov3": PLUM, "zov2": PLUM_MID, "ter3": GOLD_MID, "ter2": GOLD}          
 TXT = {"zov3": PLUM, "zov2": PLUM_MID, "ter3": GOLD_DARK, "ter2": GOLD_DARK}    # darker label colour, readable on white
 FIG_W, FIG_H = 6.5, 3.7                                              # project chart size, inches
 SAVE_DPI, SCREEN_DPI = 600, 200                                      # high resolution: chart files at 600 dpi, notebook at 200
+DISPLAY_PX = 1600                                                    # widest screenshot shown in the notebook (full files stay in screenshots/)
 FIG_DIR = pathlib.Path("figures_main"); FIG_DIR.mkdir(exist_ok=True) # one folder for this notebook's charts
 SHOTS = pathlib.Path("screenshots")                                  # source screenshots
 scratch = pathlib.Path(os.environ.get("CS_WORKDIR", ".")) / ".cache"; scratch.mkdir(exist_ok=True)  # working pictures for checks
@@ -162,8 +169,18 @@ def style():
         "axes.axisbelow": True, "figure.dpi": SCREEN_DPI, "savefig.dpi": SAVE_DPI,  # grid behind data; resolution
     })
 
+def show_inline(fig):
+    """In Jupyter, show the chart in the notebook before it is closed (elsewhere, do nothing)."""
+    try:
+        from IPython import get_ipython                              # present only under IPython / Jupyter
+        from IPython.display import display
+        if get_ipython() is not None:
+            display(fig)                                             # drawn at SCREEN_DPI
+    except ImportError:
+        pass                                                         # plain Python: the PNG file is the output
+
 def show_plot(fig, name, legend, source, final_w=FIG_W):
-    """Save a chart to figures_main/ at 600 dpi, run the layout check, and print its caption and source line."""
+    """Save a chart to figures_main/ at 600 dpi, run the layout check, show it, and print its caption and source line."""
     path = FIG_DIR / f"{name}.png"                                   # file name by figure number
     fig.savefig(path, dpi=SAVE_DPI)                                  # save at high resolution
     found = render_check(fig, final_width_in=final_w, min_pt=7)      # text overlaps, cut-offs, text under 7 pt
@@ -174,17 +191,29 @@ def show_plot(fig, name, legend, source, final_w=FIG_W):
         stale.unlink(missing_ok=True)                                # remove an earlier check picture
     im = Image.open(path); px = round(final_w * 100)                 # picture at its final width for a look
     im.resize((px, round(im.height * px / im.width))).save(scratch / "whole.png")
+    show_inline(fig)                                                 # the chart itself, in the notebook
     print(f"\n{legend}\n\nSource: {source}")                         # caption under the chart, as copyable text
 
 def show_source(name, source, width_in=7.0):
-    """Show one source screenshot at its own resolution (no up- or down-sampling), captioned 'Source. ...'."""
+    """Show one source screenshot, at most DISPLAY_PX wide (the full-resolution file stays in screenshots/), captioned 'Source. ...'."""
     im = Image.open(SHOTS / name).convert("RGB")                     # the saved screenshot
-    dpi = im.width / width_in                                        # one screen pixel per image pixel
-    fig = plt.figure(figsize=(width_in, im.height / dpi), dpi=dpi)   # figure exactly the image's size
+    w0, h0 = im.size                                                 # its full resolution
+    if w0 > DISPLAY_PX:                                              # lighter copy for the notebook only
+        im = im.resize((DISPLAY_PX, round(h0 * DISPLAY_PX / w0)), Image.LANCZOS)
+    dpi = im.width / width_in                                        # one screen pixel per shown pixel
+    fig = plt.figure(figsize=(width_in, im.height / dpi), dpi=dpi)   # figure exactly the shown image's size
     ax = fig.add_axes([0, 0, 1, 1]); ax.imshow(im, interpolation="none"); ax.axis("off")   # picture only
-    plt.rcParams["savefig.dpi"] = "figure"                           # the notebook copy keeps the native pixels
-    print(f"Source. {source}  [{im.width} x {im.height} px]")        # caption line with the file's resolution
-    return fig
+    plt.rcParams["savefig.dpi"] = "figure"                           # the notebook copy keeps those pixels
+    print(f"Source. {source}  [file {w0} x {h0} px; shown at {im.width} px wide]")
+
+def crop_once(src, box_frac, out):
+    """Cut a detail out of a screenshot (box as fractions of width/height), unless that file already exists."""
+    out_path = SHOTS / out
+    if not out_path.exists():                                        # the shipped crops are reused as they are
+        s = Image.open(SHOTS / src); w, h = s.size
+        x0, y0, x1, y1 = box_frac
+        s.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))).save(out_path)
+    return out
 
 def ci(x, n, level=0.95):
     """Exact (Clopper-Pearson) interval for x responders of n at the given level, in %."""
@@ -194,13 +223,17 @@ def ci(x, n, level=0.95):
     return 100 * lo, 100 * hi
 
 style()
-print("fonts in use:", sorted({f.name for f in font_manager.fontManager.ttflist if f.name in ("Roboto Condensed", "Merriweather Black", "Merriweather")}),
+print("working folder:", pathlib.Path.cwd().name, "| fonts in use:", sorted({f.name for f in font_manager.fontManager.ttflist if f.name in ("Roboto Condensed", "Merriweather Black", "Merriweather")}),
       "| matplotlib", matplotlib.__version__, "| chart files saved at", SAVE_DPI, "dpi")
 
 # ==============================================================================
 # ## Section 1. Every number, from its primary source
 #
 # Efficacy, kinase vs non-kinase, baseline and safety tables, with the Fisher exact tests.
+# ==============================================================================
+
+# ==============================================================================
+# *A separate Python from here: the variables above aren't in it.*
 # ==============================================================================
 
 import numpy as np, pandas as pd                                      # tables
@@ -327,12 +360,22 @@ print("\nTriplet side effects, % (zovegalisib related; tersolisib all-cause):");
 # ==============================================================================
 # ## Figure 1. Triplet response rates
 #
-# Sources first: Relay's triplet press release, and the tersolisib poster's response figure.
+# Sources first: the response section of Relay's triplet press release, and the tersolisib
+# poster's response figure.
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-show_source("relay_triplet_pr2.png", "Relay Therapeutics press release, 27 Apr 2026: triplet ORR 15/34 (the deck, slide 16, adds that 2 of the 15 were unconfirmed).", 5.5)
+crop_once("relay_triplet_pr2.png", (0, 0.70, 1, 0.985), "relay_triplet_pr_orr.png")   # the release's response section
+show_source("relay_triplet_pr_orr.png", "Relay Therapeutics press release, 27 Apr 2026, response section: triplet ORR 15/34 (the deck, slide 16, adds that 2 of the 15 were unconfirmed).", 6.5)
 show_source("terso_sabcs26_p11_orr.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4: ORR by cohort (confirmed + unconfirmed; unconfirmed counts in footnotes), cutoff 25 Sep 2026.", 8.0)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 1: triplet ORR (reported rates with exact 95% CI only; check against Relay's
@@ -398,9 +441,17 @@ plt.close(fig)
 # (tersolisib).
 # ==============================================================================
 
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
+
 plt.close("all")                                                     # start with no open pictures
 show_source("relay_esmo_tat_slide8_orr.png", "Varkaris et al., ESMO TAT 2026, slide 8: zovegalisib 400 mg BID fed + fulvestrant, confirmed ORR 15/35.")
 show_source("terso_miami2026_table.png", "PIKALO-1, Miami 2026 abstract 98, efficacy table: tersolisib + fulvestrant 7/25 (2 unconfirmed); the ASCO 2026 update (11/31) is cited from its abstract text.", 6.5)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 2: doublet ORR (reported rates with exact 95% CI only)`
@@ -450,11 +501,19 @@ plt.close(fig)
 # unconfirmed responses.
 # ==============================================================================
 
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
+
 plt.close("all")                                                     # start with no open pictures
-_p = Image.open(SHOTS / "terso_sabcs26_p11_orr.png"); _w, _h = _p.size  # full poster page
-_p.crop((0, int(0.15 * _h), _w, int(0.42 * _h))).save(SHOTS / "terso_sabcs26_p11_table.png")   # the table: ORR, DCR, median follow-up
+crop_once("terso_sabcs26_p11_orr.png", (0, 0.15, 1, 0.42), "terso_sabcs26_p11_table.png")      # table: ORR, DCR, median follow-up
+crop_once("terso_sabcs26_p11_orr.png", (0, 0.78, 1, 0.90), "terso_sabcs26_p11_footnote.png")   # footnote with the unconfirmed counts
 show_source("terso_sabcs26_p11_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table: ORR, DCR and median follow-up by cohort and dose.", 8.0)
 show_source("terso_sabcs26_p11_footnote.png", "Same poster, Figure 4 footnote: ORR counts unconfirmed responses; unconfirmed counts per cohort (superscripts); data cutoff 25 Sep 2026.", 8.0)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 3: ORR against median follow-up`
@@ -501,12 +560,20 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 4. The 21% against 24% to 32%
 #
-# Sources first: the July 2025 data cut (Miami 2026) and the SABCS 2026 table.
+# Sources first: the July 2025 data cut (Miami 2026 table) and the SABCS 2026 table.
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-show_source("terso_miami2026.png", "PIKALO-1, Miami Breast Cancer Conference 2026, abstract 98 (cutoff 8 Jul 2025): triplet 4/17, all 4 unconfirmed (table); ASCO 2026 abstract 1072 (13/48) is cited from its text.", 6.0)
+show_source("terso_miami2026_table.png", "PIKALO-1, Miami Breast Cancer Conference 2026, abstract 98 (cutoff 8 Jul 2025), efficacy table: triplet 4/17, all 4 unconfirmed (footnote c); ASCO 2026 abstract 1072 (13/48) is cited from its text.", 6.5)
 show_source("terso_sabcs26_p11_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table (cutoff 25 Sep 2026): 60 mg 18/70 responders in all; 3 unconfirmed per the footnote, so 15/70 confirmed.", 8.0)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 4: tersolisib triplet ORR across data cuts (reported rates, 95% CI only),
@@ -564,16 +631,96 @@ show_plot(fig, "fig4_terso_orr_by_cut", legend,
 plt.close(fig)
 
 # ==============================================================================
-# ## Figure 5. Baseline: who was treated
+# ## Figure 4b. The same, counting confirmed responses only
 #
-# Sources first: tersolisib poster Table 1, Relay's triplet release (deck slide 14 cited by text)
-# and ESMO TAT 2026 slide 6.
+# Confirmed counts exist only at SABCS 2026: at the July 2025 cut all 4 tersolisib triplet
+# responses were still awaiting confirmation, and the ASCO 2026 abstract did not say how many of
+# its 13 were confirmed.
+#
+# Sources first: the Miami 2026 table with its footnote on unconfirmed responses, and the SABCS
+# 2026 poster's footnote.
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
+show_source("terso_miami2026_table.png", "PIKALO-1, Miami 2026 abstract 98 (cutoff 8 Jul 2025), efficacy table: triplet ORR 24% (4/17), footnote c: 'Includes 4 uPR (ongoing, pending confirmation)', so 0 confirmed at that cut.", 6.5)
+show_source("terso_sabcs26_p11_footnote.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 footnote (cutoff 25 Sep 2026): unconfirmed responses per cohort; 3 of 18 at 60 mg and 13 of 62 at all doses, so 15/70 and 49/191 confirmed.", 8.0)
+
+# ==============================================================================
+# #### `Figure 4b (final): y-axis starts just below 0 so the 0/17 point and its label clear the
+# axis line`
+# ==============================================================================
+
+# Chart: as Figure 4, counting confirmed responses only: reported rate per data cut with its exact 95% CI, and Relay's
+# confirmed rate as a dashed line. Why: the same comparison on the stricter counting rule.
+plt.close("all"); style()                                            # project style
+# Methods: fig4b_terso_confirmed_orr_by_cut.png
+# 1. Tersolisib triplet, confirmed responses only, at each data cut that published counts: Miami 2026 abstract (cutoff Jul 2025, all doses: 4/17 responders, all 4 pending confirmation, so 0/17 confirmed), ASCO 2026 abstract (13/48, confirmation not stated, so no confirmed rate), SABCS 2026 poster (cutoff 25 Sep 2026: responders minus the unconfirmed responses in its footnotes, 15/70 at 60 mg and 49/191 at all doses).
+# 2. Lines are exact (Clopper-Pearson) 95% confidence intervals.
+# 3. Dashed line: Relay's zovegalisib triplet, confirmed 13/34 (deck slide 16: 15/34 responders, 2 unconfirmed); p-values in the caption are two-sided Fisher exact tests against it.
+from scipy.stats import fisher_exact                                 # exact test for two response rates
+conf_cuts = [  # label, confirmed responders (None = not reported), evaluable patients, note
+    ("Miami 2026\n(cutoff Jul 2025)", 0, 17, "0/17 confirmed:\nall 4 responses still\npending confirmation"),
+    ("ASCO 2026", None, 48, "confirmed count\nnot reported\n(13/48 in all)"),
+    ("SABCS 2026\n60 mg", 15, 70, None),
+    ("SABCS 2026\nall doses", 49, 191, None),
+]
+REL_CONF = (13, 34)                                                  # Relay triplet, confirmed
+rel_pct = 100 * REL_CONF[0] / REL_CONF[1]
+fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))                       # project chart size
+for i, (lab, x, n, note) in enumerate(conf_cuts):
+    if x is None:                                                    # nothing to plot
+        ax.text(i, 3, note, fontsize=7, color=NOTE, ha="center", va="bottom", style="italic")
+        continue
+    pct = 100 * x / n; lo95, hi95 = ci(x, n, 0.95)                   # reported rate and its exact 95% CI
+    ax.plot([i, i], [lo95, hi95], color=COL["ter3"], lw=1.4)         # 95% CI
+    ax.plot(i, pct, "o", ms=7, mec=COL["ter3"], mfc=COL["ter3"], mew=1.6, zorder=3)   # confirmed ORR
+    ax.text(i - 0.08, pct, f"{pct:.0f}%  ({x}/{n})", fontsize=7, color=TXT["ter3"], va="center", ha="right")
+    if note:
+        ax.text(i + 0.1, hi95 + 1.0, note, fontsize=7, color=NOTE, ha="left", va="bottom", style="italic")
+ax.axhline(rel_pct, color=PLUM, lw=0.9, ls="--")                     # Relay, confirmed
+ax.text(-0.75, rel_pct + 0.8, f"Zovegalisib triplet, confirmed {rel_pct:.0f}% ({REL_CONF[0]}/{REL_CONF[1]})", fontsize=7, color=PLUM, ha="left", va="bottom")
+p60 = fisher_exact([[13, 21], [15, 55]])[1]; pall = fisher_exact([[13, 21], [49, 142]])[1]   # Relay vs tersolisib, confirmed
+ax.annotate(f"Confirmed: 21% at 60 mg (15/70)\nvs zovegalisib 38%, p = {p60:.3f}",
+            xy=(2, 100 * 15 / 70), xytext=(2.35, 6), fontsize=7, color=CRIMSON, fontweight="bold", ha="left", va="center",
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=CRIMSON, lw=0.9))   # the highlight
+ax.set_xticks(range(len(conf_cuts))); ax.set_xticklabels([c[0] for c in conf_cuts])
+ax.set_xlim(-0.8, 3.75); ax.set_ylim(-3, 60); ax.set_yticks(range(0, 61, 10))   # room below 0 for the 0/17 point
+ax.grid(axis="x", visible=False)                                     # horizontal gridlines only
+ax.set_ylabel("Tersolisib triplet ORR, confirmed only, %\n(line: exact 95% CI)")
+assert (round(100 * 15 / 70), round(100 * 49 / 191), round(rel_pct), round(p60, 3), round(pall, 3)) == (21, 26, 38, 0.098, 0.147)
+legend = ("**Figure 4b. Counting confirmed responses only, tersolisib's triplet is at 21% (60 mg) and 26% (all doses) at SABCS "
+          "2026, against 38% for the zovegalisib triplet (p = 0.098 and 0.147); earlier data cuts give no usable confirmed rate.** "
+          "Dots: reported objective response rate counting only confirmed responses; lines: exact 95% confidence intervals; "
+          "responders/evaluable patients in brackets. At the July 2025 cut (Miami 2026, all doses 20 to 100 mg) all 4 responses "
+          "were still awaiting confirmation, so 0/17 were confirmed; ASCO 2026 gave 13/48 responders without saying how many were "
+          "confirmed. SABCS 2026 confirmed counts are the poster's responders minus its footnoted unconfirmed responses. Dashed plum "
+          "line: zovegalisib + atirmociclib + fulvestrant, 13/34 confirmed (median follow-up 7.4 months). Tersolisib's most mature "
+          "cohort (PIKALO-1 with palbociclib, 60 mg, 9.3 months) is at 33% confirmed (7/21). p = two-sided Fisher exact test.")
+show_plot(fig, "fig4b_terso_confirmed_orr_by_cut", legend,
+          "PIKALO-1, Miami Breast Cancer Conference 2026 abstract 98 (Table and footnote c); PIKALO-1, ASCO 2026 abstract 1072; Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 and footnotes; Relay triplet deck, 27 Apr 2026, slide 16.")
+plt.close(fig)
+
+# ==============================================================================
+# ## Figure 5. Baseline: who was treated
+#
+# Sources first: tersolisib poster Table 1, the baseline paragraph of Relay's triplet release
+# (deck slide 14 cited by text) and ESMO TAT 2026 slide 6.
+# ==============================================================================
+
+plt.close("all")                                                     # start with no open pictures
+crop_once("relay_triplet_pr2.png", (0, 0.03, 1, 0.26), "relay_triplet_pr_baseline.png")   # the release's baseline paragraph
 show_source("terso_sabcs26_p6_baseline.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 1: tersolisib triplet baseline by CDK4/6 inhibitor partner.", 8.0)
-show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet baseline (the full table, deck slide 14, is cited from its text: prior CDK4/6i 95.2%, prior SERD 58.1%, prior chemo/ADC 29.0%, prior PI3K/AKT inhibitor 16.1%).", 5.5)
+show_source("relay_triplet_pr_baseline.png", "Relay press release, 27 Apr 2026, baseline paragraph (the full table, deck slide 14, is cited from its text: prior CDK4/6i 95.2%, prior SERD 58.1%, prior chemo/ADC 29.0%, prior PI3K/AKT inhibitor 16.1%).", 6.5)
 show_source("relay_esmo_tat_slide6_baseline.png", "Varkaris et al., ESMO TAT 2026, slide 6: zovegalisib + fulvestrant baseline (400 mg BID fed, n = 60).")
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 5: baseline characteristics (grouped bars), Relay triplet deck numbers`
@@ -628,13 +775,22 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 6. Triplet tolerability
 #
-# Sources first: the tersolisib poster's safety page and Relay's triplet release (deck slide 18
-# cited by text).
+# Sources first: the tersolisib poster's safety page and the safety section of Relay's triplet
+# release (deck slide 18 cited by text).
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
+crop_once("relay_triplet_pr2.png", (0, 0.32, 1, 0.70), "relay_triplet_pr_safety.png")     # the release's safety section
 show_source("terso_sabcs26_p9_safety.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text: tersolisib triplet side effects by partner (60 mg, N = 109).", 8.0)
-show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet safety (per-event rates, deck slide 18, are cited from its text).", 5.5)
+show_source("relay_triplet_pr_safety.png", "Relay press release, 27 Apr 2026, safety section (per-event rates, deck slide 18, are cited from its text).", 6.5)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 6: triplet tolerability, Relay vs tersolisib (grouped bars)`
@@ -689,10 +845,17 @@ plt.close(fig)
 # text).
 # ==============================================================================
 
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
+
 plt.close("all")                                                     # start with no open pictures
-_t = Image.open(SHOTS / "terso_sabcs26_p9_safety.png"); _w, _h = _t.size   # poster page 9
-_t.crop((0, int(0.12 * _h), int(0.77 * _w), int(0.86 * _h))).save(SHOTS / "terso_sabcs26_p9_table.png")   # Table 2 only
+crop_once("terso_sabcs26_p9_safety.png", (0, 0.12, 0.77, 0.86), "terso_sabcs26_p9_table.png")  # Table 2 only
 show_source("terso_sabcs26_p9_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2: side effects of any cause by CDK4/6 inhibitor partner (60 mg columns summed for Figure 7). Relay's per-event triplet rates (deck slide 18) are cited from its text.", 7.5)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 7: triplet side effects per event, zovegalisib vs tersolisib (any grade with grade
@@ -754,15 +917,22 @@ plt.close(fig)
 # disappears (8/18 vs 7/16, p = 1.0). Lilly's poster shows ctDNA falling in both mutation types
 # but gives no response rate or PFS by type.
 #
-# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and Relay's triplet release (deck slide
-# 16 cited by text).
+# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and the response section of Relay's
+# triplet release (deck slide 16 cited by text).
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-_s = Image.open(SHOTS / "relay_esmo_tat_slide8_orr.png"); _w, _h = _s.size   # slide 8 render
-_s.crop((int(0.03 * _w), int(0.70 * _h), int(0.80 * _w), int(0.87 * _h))).save(SHOTS / "relay_esmo_tat_slide8_rows.png")  # per-patient rows
+crop_once("relay_esmo_tat_slide8_orr.png", (0.03, 0.70, 0.80, 0.87), "relay_esmo_tat_slide8_rows.png")   # per-patient rows
 show_source("relay_esmo_tat_slide8_rows.png", "Varkaris et al., ESMO TAT 2026, slide 8 (detail): per-patient PIK3CA kinase (K) / non-kinase (NK) and best response (BOR); PRs: 12 of 19 K, 3 of 12 NK.", 8.0)
-show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet ORR 44% in both kinase and non-kinase patients (deck slide 16: 8/18 and 7/16).", 5.5)
+show_source("relay_triplet_pr_orr.png", "Relay press release, 27 Apr 2026, response section: triplet ORR 44% in both kinase and non-kinase patients (deck slide 16: 8/18 and 7/16).", 6.5)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 8: response by PIK3CA kinase vs non-kinase mutation (reported rates, 95% CI only)`
