@@ -10,7 +10,7 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # ==============================================================================
 
 # ==============================================================================
-# *121 of the 141 cells that ran are not in this notebook (3 failed).*
+# *132 of the 152 cells that ran are not in this notebook (3 failed).*
 # ==============================================================================
 
 # ==============================================================================
@@ -86,9 +86,9 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # inhibitor program', 13 Jan 2025 (up to $2.5 billion in cash, upfront plus regulatory and sales
 # milestones; spin-out of Scorpion's other assets); Lilly Form 10-Q for Q3 2025, Note 3 (asset
 # acquisitions: Scorpion, STX-478, acquired March 2025, Phase 1, acquired IPR&D $1,412.0 million).
-# - Relay triplet: press release and investor deck, 27 Apr 2026 (slides 14, 16, 18, 20). The
-# deck's site blocks automated downloads, so its slides are cited by their text and the
-# screenshots show the matching sections of the press release.
+# - Relay triplet: investor deck 'Zovegalisib Triplet Disclosure', 27 Apr 2026, as filed with the
+# SEC (Form 8-K, Exhibit 99.2, accession 0001193125-26-179404). The screenshots of slides 14, 15,
+# 16, 18 and 20 are of that SEC copy of Relay's slides.
 # - Zovegalisib + fulvestrant: Varkaris et al., ESMO Targeted Anticancer Therapies 2026 (slides 6,
 # 8, 10); Relay press release, ASCO 2025.
 # - Tersolisib: Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026); PIKALO-1 abstracts
@@ -194,12 +194,12 @@ def show_plot(fig, name, legend, source, final_w=FIG_W):
     show_inline(fig)                                                 # the chart itself, in the notebook
     print(f"\n{legend}\n\nSource: {source}")                         # caption under the chart, as copyable text
 
-def show_source(name, source, width_in=7.0):
-    """Show one source screenshot, at most DISPLAY_PX wide (the full-resolution file stays in screenshots/), captioned 'Source. ...'."""
+def show_source(name, source, width_in=7.0, max_px=DISPLAY_PX):
+    """Show one source screenshot, at most max_px wide (the full-resolution file stays in screenshots/), captioned 'Source. ...'."""
     im = Image.open(SHOTS / name).convert("RGB")                     # the saved screenshot
     w0, h0 = im.size                                                 # its full resolution
-    if w0 > DISPLAY_PX:                                              # lighter copy for the notebook only
-        im = im.resize((DISPLAY_PX, round(h0 * DISPLAY_PX / w0)), Image.LANCZOS)
+    if w0 > max_px:                                                  # lighter copy for the notebook only
+        im = im.resize((max_px, round(h0 * max_px / w0)), Image.LANCZOS)
     dpi = im.width / width_in                                        # one screen pixel per shown pixel
     fig = plt.figure(figsize=(width_in, im.height / dpi), dpi=dpi)   # figure exactly the shown image's size
     ax = fig.add_axes([0, 0, 1, 1]); ax.imshow(im, interpolation="none"); ax.axis("off")   # picture only
@@ -360,8 +360,8 @@ print("\nTriplet side effects, % (zovegalisib related; tersolisib all-cause):");
 # ==============================================================================
 # ## Figure 1. Triplet response rates
 #
-# Sources first: the response section of Relay's triplet press release, and the tersolisib
-# poster's response figure.
+# Sources first: Relay's deck slide 16 (triplet response, 15/34 with 2 unconfirmed) and the
+# tersolisib poster's response figure.
 # ==============================================================================
 
 # ==============================================================================
@@ -369,8 +369,7 @@ print("\nTriplet side effects, % (zovegalisib related; tersolisib all-cause):");
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-crop_once("relay_triplet_pr2.png", (0, 0.70, 1, 0.985), "relay_triplet_pr_orr.png")   # the release's response section
-show_source("relay_triplet_pr_orr.png", "Relay Therapeutics press release, 27 Apr 2026, response section: triplet ORR 15/34 (the deck, slide 16, adds that 2 of the 15 were unconfirmed).", 6.5)
+show_source("relay_deck_s16_orr.png", "Relay Therapeutics, triplet deck, 27 Apr 2026, slide 16 (SEC Form 8-K, Exhibit 99.2): ORR 15/34; footnote 'ORR includes 2 unconfirmed PR', so 13/34 confirmed.", 7.0)
 show_source("terso_sabcs26_p11_orr.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4: ORR by cohort (confirmed + unconfirmed; unconfirmed counts in footnotes), cutoff 25 Sep 2026.", 8.0)
 
 # ==============================================================================
@@ -442,7 +441,7 @@ plt.close(fig)
 # ==============================================================================
 
 # ==============================================================================
-# *Back in the earlier Python, with its variables.*
+# *A separate Python from here: the variables above aren't in it.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
@@ -497,8 +496,8 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 3. Response against follow-up
 #
-# Sources first: the poster's table with median follow-up per cohort, and its footnote with the
-# unconfirmed responses.
+# Sources first: the poster's table with median follow-up per cohort, its footnote with the
+# unconfirmed responses, and Relay's deck slide 20 (median follow-up 7.4 months).
 # ==============================================================================
 
 # ==============================================================================
@@ -510,6 +509,7 @@ crop_once("terso_sabcs26_p11_orr.png", (0, 0.15, 1, 0.42), "terso_sabcs26_p11_ta
 crop_once("terso_sabcs26_p11_orr.png", (0, 0.78, 1, 0.90), "terso_sabcs26_p11_footnote.png")   # footnote with the unconfirmed counts
 show_source("terso_sabcs26_p11_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table: ORR, DCR and median follow-up by cohort and dose.", 8.0)
 show_source("terso_sabcs26_p11_footnote.png", "Same poster, Figure 4 footnote: ORR counts unconfirmed responses; unconfirmed counts per cohort (superscripts); data cutoff 25 Sep 2026.", 8.0)
+show_source("relay_deck_s20_followup.png", "Relay triplet deck, 27 Apr 2026, slide 20 (SEC Form 8-K, Exhibit 99.2): median follow-up 7.4 months; 48/62 patients ongoing.", 6.0, max_px=1100)
 
 # ==============================================================================
 # *Back in the earlier Python, with its variables.*
@@ -637,8 +637,8 @@ plt.close(fig)
 # responses were still awaiting confirmation, and the ASCO 2026 abstract did not say how many of
 # its 13 were confirmed.
 #
-# Sources first: the Miami 2026 table with its footnote on unconfirmed responses, and the SABCS
-# 2026 poster's footnote.
+# Sources first: the Miami 2026 table with its footnote on unconfirmed responses, the SABCS 2026
+# poster's footnote, and the footnote of Relay's deck slide 16.
 # ==============================================================================
 
 # ==============================================================================
@@ -646,8 +646,14 @@ plt.close(fig)
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
+crop_once("relay_deck_s16_orr.png", (0.19, 0.93, 0.99, 0.985), "relay_deck_s16_footnote.png")    # 'ORR includes 2 unconfirmed PR'
 show_source("terso_miami2026_table.png", "PIKALO-1, Miami 2026 abstract 98 (cutoff 8 Jul 2025), efficacy table: triplet ORR 24% (4/17), footnote c: 'Includes 4 uPR (ongoing, pending confirmation)', so 0 confirmed at that cut.", 6.5)
 show_source("terso_sabcs26_p11_footnote.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 footnote (cutoff 25 Sep 2026): unconfirmed responses per cohort; 3 of 18 at 60 mg and 13 of 62 at all doses, so 15/70 and 49/191 confirmed.", 8.0)
+show_source("relay_deck_s16_footnote.png", "Relay triplet deck, 27 Apr 2026, slide 16 footnote: 'ORR includes 2 unconfirmed PR', so 13 of the 15 responses (38%) are confirmed.", 7.0)
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
+# ==============================================================================
 
 # ==============================================================================
 # #### `Figure 4b (final): y-axis starts just below 0 so the 0/17 point and its label clear the
@@ -708,14 +714,17 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 5. Baseline: who was treated
 #
-# Sources first: tersolisib poster Table 1, the baseline paragraph of Relay's triplet release
-# (deck slide 14 cited by text) and ESMO TAT 2026 slide 6.
+# Sources first: tersolisib poster Table 1, Relay's deck slide 14 (triplet demographics) and ESMO
+# TAT 2026 slide 6.
+# ==============================================================================
+
+# ==============================================================================
+# *Back in the earlier Python, with its variables.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-crop_once("relay_triplet_pr2.png", (0, 0.03, 1, 0.26), "relay_triplet_pr_baseline.png")   # the release's baseline paragraph
 show_source("terso_sabcs26_p6_baseline.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 1: tersolisib triplet baseline by CDK4/6 inhibitor partner.", 8.0)
-show_source("relay_triplet_pr_baseline.png", "Relay press release, 27 Apr 2026, baseline paragraph (the full table, deck slide 14, is cited from its text: prior CDK4/6i 95.2%, prior SERD 58.1%, prior chemo/ADC 29.0%, prior PI3K/AKT inhibitor 16.1%).", 6.5)
+show_source("relay_deck_s14_baseline.png", "Relay triplet deck, 27 Apr 2026, slide 14 (SEC Form 8-K, Exhibit 99.2): prior CDK4/6i 59 (95.2%), fulvestrant or SERD 36 (58.1%), chemo/ADC 18 (29.0%), PI3Ki/AKTi 10 (16.1%), median 2 prior lines, 3+ lines 13 (21.0%).", 7.0)
 show_source("relay_esmo_tat_slide6_baseline.png", "Varkaris et al., ESMO TAT 2026, slide 6: zovegalisib + fulvestrant baseline (400 mg BID fed, n = 60).")
 
 # ==============================================================================
@@ -775,8 +784,8 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 6. Triplet tolerability
 #
-# Sources first: the tersolisib poster's safety page and the safety section of Relay's triplet
-# release (deck slide 18 cited by text).
+# Sources first: the tersolisib poster's safety page and Relay's deck slide 18 (treatment-related
+# side effects, dose reductions and discontinuations).
 # ==============================================================================
 
 # ==============================================================================
@@ -784,9 +793,8 @@ plt.close(fig)
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-crop_once("relay_triplet_pr2.png", (0, 0.32, 1, 0.70), "relay_triplet_pr_safety.png")     # the release's safety section
 show_source("terso_sabcs26_p9_safety.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text: tersolisib triplet side effects by partner (60 mg, N = 109).", 8.0)
-show_source("relay_triplet_pr_safety.png", "Relay press release, 27 Apr 2026, safety section (per-event rates, deck slide 18, are cited from its text).", 6.5)
+show_source("relay_deck_s18_traes.png", "Relay triplet deck, 27 Apr 2026, slide 18 (SEC Form 8-K, Exhibit 99.2): 40% grade 3+ TRAEs; zovegalisib reduced in 6 (9.7%), stopped in 2 (3.2%); no grade 3+ hyperglycemia; ALT/AST not among TRAEs in 15% or more.", 7.0)
 
 # ==============================================================================
 # *Back in the earlier Python, with its variables.*
@@ -841,8 +849,10 @@ plt.close(fig)
 # ==============================================================================
 # ## Figure 7. Triplet side effects, event by event
 #
-# Source first: the tersolisib poster's Table 2 by CDK4/6 partner (Relay's slide 18 is cited by
-# text).
+# Sources first: the tersolisib poster's Table 2 by CDK4/6 partner, the table on Relay's deck
+# slide 18 (every treatment-related side effect in 15% or more of patients; ALT/AST increase and
+# stomatitis are not on it, so each was below 15%), and slide 15 (about 2.5-fold higher
+# zovegalisib exposure with atirmociclib).
 # ==============================================================================
 
 # ==============================================================================
@@ -851,7 +861,10 @@ plt.close(fig)
 
 plt.close("all")                                                     # start with no open pictures
 crop_once("terso_sabcs26_p9_safety.png", (0, 0.12, 0.77, 0.86), "terso_sabcs26_p9_table.png")  # Table 2 only
-show_source("terso_sabcs26_p9_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2: side effects of any cause by CDK4/6 inhibitor partner (60 mg columns summed for Figure 7). Relay's per-event triplet rates (deck slide 18) are cited from its text.", 7.5)
+crop_once("relay_deck_s18_traes.png", (0, 0, 0.70, 1.0), "relay_deck_s18_table.png")             # the TRAE table with its title and notes
+show_source("terso_sabcs26_p9_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2: side effects of any cause by CDK4/6 inhibitor partner (60 mg columns summed for Figure 7).", 7.5)
+show_source("relay_deck_s18_table.png", "Relay triplet deck, 27 Apr 2026, slide 18: every treatment-related side effect seen in 15% or more of 62 patients; ALT/AST increase and stomatitis are not on the list, so each was below 15%.", 6.0)
+show_source("relay_deck_s15_pk.png", "Relay triplet deck, 27 Apr 2026, slide 15: about 2.5-fold higher zovegalisib exposure with atirmociclib.", 6.0, max_px=1100)
 
 # ==============================================================================
 # *Back in the earlier Python, with its variables.*
@@ -917,8 +930,8 @@ plt.close(fig)
 # disappears (8/18 vs 7/16, p = 1.0). Lilly's poster shows ctDNA falling in both mutation types
 # but gives no response rate or PFS by type.
 #
-# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and the response section of Relay's
-# triplet release (deck slide 16 cited by text).
+# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and the mutation rows of Relay's deck
+# slide 16.
 # ==============================================================================
 
 # ==============================================================================
@@ -927,8 +940,9 @@ plt.close(fig)
 
 plt.close("all")                                                     # start with no open pictures
 crop_once("relay_esmo_tat_slide8_orr.png", (0.03, 0.70, 0.80, 0.87), "relay_esmo_tat_slide8_rows.png")   # per-patient rows
+crop_once("relay_deck_s16_orr.png", (0, 0.54, 1, 0.94), "relay_deck_s16_mutation_rows.png")              # mutation box and per-patient rows
 show_source("relay_esmo_tat_slide8_rows.png", "Varkaris et al., ESMO TAT 2026, slide 8 (detail): per-patient PIK3CA kinase (K) / non-kinase (NK) and best response (BOR); PRs: 12 of 19 K, 3 of 12 NK.", 8.0)
-show_source("relay_triplet_pr_orr.png", "Relay press release, 27 Apr 2026, response section: triplet ORR 44% in both kinase and non-kinase patients (deck slide 16: 8/18 and 7/16).", 6.5)
+show_source("relay_deck_s16_mutation_rows.png", "Relay triplet deck, 27 Apr 2026, slide 16 (detail): responses across mutation types, kinase 44% (8/18), non-kinase 44% (7/16), with per-patient PIK3CA mutation and best response.", 7.0)
 
 # ==============================================================================
 # *Back in the earlier Python, with its variables.*
