@@ -1,57 +1,49 @@
-# Zovegalisib vs tersolisib after SABCS 2026: efficacy, baseline and safety
+# Zovegalisib (Relay) vs tersolisib (Lilly) after SABCS 2026
 
-This folder compares Relay's zovegalisib with Lilly's tersolisib (LY4064809/STX-478, from Scorpion Therapeutics) in PIK3CA-mutant
-HR+/HER2- advanced breast cancer. It uses Lilly's SABCS 2026 triplet poster (P5-10-15, data cutoff 25 September 2026). It
-checks a broker email, which is not reproduced here, that claimed three things: that Relay's triplet has almost twice
-tersolisib's confirmed response rate (38% vs 21%; 44% vs 26% counting unconfirmed), that tersolisib's response rate "got a lot
-worse", and that Lilly has no safety advantage anywhere.
+A cross-trial comparison of the two PI3Kα mutant-selective inhibitors in PIK3CA-mutant HR+/HER2- breast cancer: response rates, the 21% vs 24% to 32% question, baseline characteristics, safety, and kinase vs non-kinase PIK3CA mutations. Every number is taken from a primary source (company deck or release, conference poster or abstract), and a screenshot of that source sits directly above each chart in the notebook.
 
-## Findings
+## RLAY highlights
 
-- **Efficacy.** The 21% / 26% are tersolisib at 60 mg, pooled over four cohorts: 15 confirmed and 18 total responders of 70.
-  - Against Relay's 13/34 confirmed (15/34 total), the gap is 17 to 18 points (Fisher p = 0.098 and 0.074).
-  - Across all tersolisib doses (n = 191), the gap is about 12 points (p = 0.15 and 0.24).
-- **Follow-up.** Cohorts followed for 3 to 4 months pull tersolisib's pooled rate down. Its most mature cohort (PIKALO-1 with
-  palbociclib, 9.3 months) has 33% confirmed and 38% total, within about 5 points of Relay's triplet at 7.4 months.
-- **"Got worse".** Counting all responses, the tersolisib triplet has stayed at 24% to 32% across three data cuts. The 21% is
-  simply the first confirmed-only figure.
-- **Doublets with fulvestrant.** Zovegalisib 43% (15/35 confirmed) vs tersolisib 35% (11/31).
-- **Baseline.** Relay's triplet patients were more pretreated:
-  - prior CDK4/6 inhibitor 100% vs 63%;
-  - prior chemotherapy 29% vs 8%;
-  - median 2 vs 1 prior lines.
+In a more heavily pretreated population (95% prior CDK4/6 inhibitor vs 63%, 58% prior fulvestrant or SERD vs 35%, 29% prior chemotherapy vs 8%, median 2 prior lines vs 1, and 16% already given a PI3K or AKT inhibitor), Relay's zovegalisib + atirmociclib + fulvestrant triplet reached a 44% response rate (38% confirmed; 15/34 and 13/34), against 26% (21% confirmed; 18/70 and 15/70) for Lilly's tersolisib 60 mg triplets. It did so with fewer grade 3+ drug-related side effects (40% vs 63%), half the grade 3+ neutropenia (26% vs 53%), no grade 3+ hyperglycemia, no liver-enzyme rise in 15% or more of patients (tersolisib 18% any cause, 5% grade 3+ ALT), and only 3% stopping zovegalisib. Its responses were equal in kinase and non-kinase PIK3CA tumours (44% and 44%); Lilly has published no such split. With fulvestrant alone at the Phase 3 dose, zovegalisib reached 43% confirmed (15/35) against 35% for tersolisib + fulvestrant (11/31).
 
-  Against that, atirmociclib is new to these patients, whereas Lilly mostly gave palbociclib again. Atirmociclib also raises
-  zovegalisib exposure about 2.5-fold.
-- **Safety is mixed.**
-  - In the triplets, grade 3+ related side effects were 40% (zovegalisib) vs 63% (tersolisib), mostly neutropenia.
-  - Neither triplet had grade 3+ hyperglycemia.
-  - Tersolisib had grade 3+ ALT increases in 5%; Relay has not published liver enzymes for its triplet.
-  - Tersolisib has less hyperglycemia than zovegalisib's Phase 3 doublet (19% vs 43%; grade 3+ 0% vs 8%).
+## What cuts the other way
 
-All comparisons are across trials, between small single-arm cohorts with different populations, CDK partners, doses and
-follow-up.
+- No response comparison reaches p < 0.05 (Fisher exact p 0.074 to 0.24), and tersolisib's most mature cohort (PIKALO-1 with palbociclib, 9.3 months' follow-up) is at 38% all / 33% confirmed.
+- The 21% is tersolisib's confirmed-only rate; counting all responses, its triplet has held at 24% to 32% at every data cut (Figure 4).
+- The zovegalisib triplet has more rash (34% vs 9%), diarrhea and fatigue. Relay reports drug-related events, Lilly all-cause events.
+- All comparisons are across trials: small single-arm cohorts with different follow-up, CDK4/6 partners and side-effect attribution.
 
-## Files
+## Contents
 
 | File or folder | What it is |
 |---|---|
-| `zovegalisib_vs_tersolisib_sabcs2026.ipynb` | The notebook, saved with its outputs: summary, source numbers (with Fisher tests), source screenshots, 7 charts with captions and source lines, and points for pushback |
-| `zovegalisib_vs_tersolisib_sabcs2026.py` | The same code and text as a plain Python file |
-| `figures_main/` | The 7 charts as PNG at 600 dpi, in the project's brand style (plum = zovegalisib, gold = tersolisib, Roboto Condensed) |
-| `screenshots/` | Screenshots of the sources shown in the notebook: Lilly's SABCS 2026 listing and poster pages, Relay's triplet release and ESMO TAT 2026 slides, and the PIKALO-1 Miami 2026 abstract |
-| `fonts/` | Roboto Condensed, Roboto and Merriweather (SIL Open Font License; licence texts included) |
-| `requirements.txt` | Python libraries needed |
+| `zovegalisib_vs_tersolisib_sabcs2026.ipynb` | The notebook, with outputs: highlights, source tables, a source screenshot before every chart, the eight charts with captions |
+| `zovegalisib_vs_tersolisib_sabcs2026.py` | The same code as one script |
+| `figures_main/` | The eight charts, PNG at 600 dpi |
+| `screenshots/` | Source screenshots shown in the notebook |
+| `fonts/` | Roboto Condensed and the other project fonts (SIL Open Font License, licences included) |
+| `requirements.txt` | Python packages |
+| `HOW_TO_RUN.md` | Two-step instructions |
+
+## Charts
+
+1. Triplet response rates, confirmed and all responses, with Fisher exact p-values
+2. Doublets: each drug with fulvestrant alone
+3. Response rate against median follow-up, by cohort
+4. Tersolisib's 21% (confirmed only) against 24% to 32% (all responses) across data cuts
+5. Baseline characteristics
+6. Triplet tolerability: grade 3+ side effects, dose reductions, discontinuations
+7. Triplet side effects, event by event
+8. Response by kinase vs non-kinase PIK3CA mutation
+
+Dots are reported rates; the line through a dot is the standard exact 95% confidence interval (Clopper-Pearson), the method that reproduces Relay's own reported 26.3% to 60.6% for 15/35.
 
 ## Sources
 
-- Brunet et al., SABCS 2026 poster P5-10-15, Figure 4, Tables 1 and 2 (https://lillyscience.lilly.com/asset/3iJCvOleugHvFVQiVVZtEb)
-- Relay Therapeutics press release, 27 April 2026 (zovegalisib + atirmociclib + fulvestrant). It gives 44% (15/34) without saying whether responses were confirmed; the confirmed 13/34 comes from the broker email's 38%.
-- Varkaris et al., ESMO TAT 2026, slides 6, 8 and 10 (https://relaytx.com/wp-content/uploads/2026/03/Pres-90O_Varkaris-ESMO-TAT-2026_12mar2026_FINALr.pdf)
-- PIKALO-1 abstracts: Miami Breast Cancer Conference 2026, abstract 98 (cutoff 8 July 2025), and ASCO 2026, abstract 1072
-- Lilly press release, 23 November 2026 (SABCS 2026 presentations)
+- Relay Therapeutics, triplet press release and investor deck, 27 April 2026 (slides 14, 16, 18, 20; the deck is cited by its text because its site blocks automated downloads)
+- Varkaris et al., ESMO Targeted Anticancer Therapies 2026, zovegalisib + fulvestrant (slides 6, 8, 10)
+- Relay Therapeutics press release, ASCO 2025
+- Brunet et al., SABCS 2026 poster P5-10-15, tersolisib (LY4064809) triplets (cutoff 25 September 2026)
+- PIKALO-1 abstracts: Miami Breast Cancer Conference 2026 (abstract 98) and ASCO 2026 (abstract 1072)
 
-## Running it
-
-Run `pip install -r requirements.txt` and open the notebook with `fonts/` and `screenshots/` next to it. The layout-check
-helpers come from the Claude Science plugin and do not load elsewhere; the charts still draw, without the automatic check.
+Not investment advice.
