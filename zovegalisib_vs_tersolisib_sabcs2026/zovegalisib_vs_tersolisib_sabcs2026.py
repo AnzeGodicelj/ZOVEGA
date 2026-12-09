@@ -10,7 +10,7 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # ==============================================================================
 
 # ==============================================================================
-# *132 of the 152 cells that ran are not in this notebook (3 failed).*
+# *153 of the 174 cells that ran are not in this notebook (5 failed).*
 # ==============================================================================
 
 # ==============================================================================
@@ -37,9 +37,10 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # side effects (40% vs 63%), half the grade 3+ neutropenia (26% vs 53%), no grade 3+
 # hyperglycemia, no liver-enzyme rise in 15% or more of patients (tersolisib 18% any cause, 5%
 # grade 3+ ALT), and only 3% stopping zovegalisib. Its responses were equal in kinase and non-
-# kinase PIK3CA tumours (44% and 44%); Lilly has published no such split. With fulvestrant alone
-# at the Phase 3 dose, zovegalisib reached 43% confirmed (15/35) against 35% for tersolisib +
-# fulvestrant (11/31).
+# kinase PIK3CA tumours (44% and 44%), while tersolisib's triplets, counted from Lilly's own
+# waterfall, responded in 57% of kinase-domain but only 26% of helical-domain tumours (p = 0.005).
+# With fulvestrant alone at the Phase 3 dose, zovegalisib reached 43% confirmed (15/35) against
+# 35% for tersolisib + fulvestrant (11/31).
 #
 # ## Bottom line, with what cuts the other way
 #
@@ -59,8 +60,12 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # enzyme signal; but more rash (34% vs 9%), diarrhea (58% vs 49%) and fatigue (42% vs 28%).
 # Hyperglycemia is similar (23% vs 19%) and never grade 3+ in either. Relay counts drug-related
 # events, Lilly all-cause, which flatters Relay a little.
-# - **Mutation type.** With fulvestrant alone, zovegalisib's responses lean to kinase-domain
-# mutations; with atirmociclib they are equal. Lilly has published no split.
+# - **Mutation type.** Both drugs' responses lean to kinase-domain mutations when the kinase-
+# domain advantage can show: zovegalisib with fulvestrant alone, and tersolisib in its triplets
+# (57% vs 26% helical; progression as best response in 12 of 42 helical vs 1 of 46 kinase
+# patients). The zovegalisib + atirmociclib triplet is the exception, responding equally (44% vs
+# 44%). Tersolisib's split is counted from a 94-patient ctDNA subset that responded more than
+# average (Figure 8).
 # - **Caveat.** These are cross-trial comparisons of small single-arm cohorts with different
 # follow-up, CDK partners and side-effect attribution.
 #
@@ -73,6 +78,9 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # hyperglycemia' point holds for the triplets only (23%, 0% grade 3).
 # - The deal's accounting charge is the Scorpion-specific **$1.41 billion** from Lilly's filings,
 # not the $1.57 billion total of all Q1 2025 acquired IPR&D charges.
+# - Earlier drafts said Lilly had published **no kinase/helical split**. Lilly gives no rates, but
+# its ctDNA waterfall (poster Figure 3) shows each patient's domain and best response; counted,
+# tersolisib's triplets respond in 57% of kinase vs 26% of helical tumours (Figure 8).
 # - The charts no longer show 80% intervals (see 'How to read the charts').
 #
 # ## Sources and how the numbers were checked
@@ -91,8 +99,10 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # 16, 18 and 20 are of that SEC copy of Relay's slides.
 # - Zovegalisib + fulvestrant: Varkaris et al., ESMO Targeted Anticancer Therapies 2026 (slides 6,
 # 8, 10); Relay press release, ASCO 2025.
-# - Tersolisib: Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026); PIKALO-1 abstracts
-# at Miami Breast Cancer Conference 2026 (abstract 98) and ASCO 2026 (abstract 1072).
+# - Tersolisib: Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026), including the
+# domain and best-response tiles of its ctDNA waterfall (Figure 3), counted in this notebook;
+# PIKALO-1 abstracts at Miami Breast Cancer Conference 2026 (abstract 98) and ASCO 2026 (abstract
+# 1072).
 #
 # A screenshot of the relevant source sits directly above every chart. To keep the notebook light
 # enough to open on GitHub, screenshots are shown at up to 1600 px wide; the full-resolution files
@@ -104,9 +114,10 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # Figures 1, 2, 4, 4b and 8 the line through each dot is its exact 95% confidence interval
 # (Clopper-Pearson), the standard interval for a response rate: the same method gives Relay's own
 # reported 26.3% to 60.6% for 15/35, which Figure 1's cell checks. No other intervals are drawn.
-# Filled dots count confirmed responses only; open dots also count unconfirmed ones. Plum is
-# zovegalisib, gold is tersolisib, crimson marks a highlight. Each chart is saved at 600 dpi in
-# `figures_main/`, with its caption and source line printed under it.
+# Filled dots count confirmed responses only (in Figure 8, filled means kinase domain); open dots
+# also count unconfirmed ones. Plum is zovegalisib, gold is tersolisib, crimson marks a highlight.
+# Each chart is saved at 600 dpi in `figures_main/`, with its caption and source line printed
+# under it.
 #
 # ## How to run
 #
@@ -922,76 +933,162 @@ show_plot(fig, "fig7_triplet_side_effects", legend,
 plt.close(fig)
 
 # ==============================================================================
-# ## Figure 8. Kinase vs non-kinase PIK3CA mutations
+# ## Figure 8. Kinase vs non-kinase PIK3CA mutations, both drugs
 #
-# With fulvestrant alone, zovegalisib's responses lean to kinase-domain mutations (10/15 vs 2/16
-# at 600 mg fasted, p = 0.003; 12/19 vs 3/12 at the Phase 3 dose, p = 0.066), though Relay reports
-# similar median PFS at the Phase 3 dose (11.2 vs 11.0 months). With atirmociclib the gap
-# disappears (8/18 vs 7/16, p = 1.0). Lilly's poster shows ctDNA falling in both mutation types
-# but gives no response rate or PFS by type.
-#
-# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and the mutation rows of Relay's deck
-# slide 16.
+# The three waterfalls used, first: Lilly's ctDNA waterfall (SABCS 2026 poster, Figure 3), whose
+# two tile rows give each tersolisib patient's PIK3CA domain and best response; ESMO TAT 2026
+# slide 8 (zovegalisib + fulvestrant, per-patient kinase / non-kinase and best response); and
+# Relay's triplet deck slide 16.
 # ==============================================================================
 
 # ==============================================================================
-# *Back in the earlier Python, with its variables.*
+# *A separate Python from here: the variables above aren't in it.*
 # ==============================================================================
 
 plt.close("all")                                                     # start with no open pictures
-crop_once("relay_esmo_tat_slide8_orr.png", (0.03, 0.70, 0.80, 0.87), "relay_esmo_tat_slide8_rows.png")   # per-patient rows
-crop_once("relay_deck_s16_orr.png", (0, 0.54, 1, 0.94), "relay_deck_s16_mutation_rows.png")              # mutation box and per-patient rows
-show_source("relay_esmo_tat_slide8_rows.png", "Varkaris et al., ESMO TAT 2026, slide 8 (detail): per-patient PIK3CA kinase (K) / non-kinase (NK) and best response (BOR); PRs: 12 of 19 K, 3 of 12 NK.", 8.0)
-show_source("relay_deck_s16_mutation_rows.png", "Relay triplet deck, 27 Apr 2026, slide 16 (detail): responses across mutation types, kinase 44% (8/18), non-kinase 44% (7/16), with per-patient PIK3CA mutation and best response.", 7.0)
+crop_once("terso_sabcs26_p10_ctdna_waterfall.png", (0.0, 0.72, 0.69, 0.875), "terso_sabcs26_p10_ctdna_tiles.png")    # tile rows and legend, enlarged
+show_source("terso_sabcs26_p10_ctdna_waterfall.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 3: ctDNA waterfall of 94 tersolisib triplet patients (all doses) with each patient's PIK3CA domain (kinase, helical, multiple) and best overall response underneath.", 8.0)
+show_source("terso_sabcs26_p10_ctdna_tiles.png", "Same figure, enlarged: the domain row (top) and best-response row (bottom), one column per patient; palbociclib n = 51, ribociclib n = 20, abemaciclib n = 23.", 8.0)
+show_source("relay_esmo_tat_slide8_rows.png", "Varkaris et al., ESMO TAT 2026, slide 8 (detail): zovegalisib + fulvestrant 400 mg BID fed, per-patient PIK3CA kinase (K) / non-kinase (NK) and best response; PRs 12 of 19 K, 3 of 12 NK.", 8.0)
+show_source("relay_deck_s16_mutation_rows.png", "Relay triplet deck, 27 Apr 2026, slide 16 (detail): zovegalisib + atirmociclib + fulvestrant, kinase 44% (8/18), non-kinase 44% (7/16).", 7.0)
 
 # ==============================================================================
-# *Back in the earlier Python, with its variables.*
+# ### Counting tersolisib's responses by domain
+#
+# Lilly reports no response rate by domain. The cell below reads the 94 tile pairs from the
+# screenshot of poster Figure 3, assigns each tile to the nearest legend colour, checks the totals
+# against numbers printed on the poster (panels of 51, 20 and 23 patients; panel B: 1 CR/uCR, 41
+# PR/uPR, 36 SD, 13 PD), and draws every tile with the label read for it. Responders are CR, PR or
+# uPR, as in Lilly's own response tables. The 94 patients are those with baseline ctDNA (PIK3CA
+# VAF at least 0.4%), at all doses and with all three CDK4/6 partners.
 # ==============================================================================
 
+# Reads poster Figure 3A from its screenshot: under each patient's bar sit two coloured tiles, PIK3CA domain and best overall
+# response (BOR). The legend colours are the PDF's own fill colours; each tile is assigned to the nearest legend colour.
+import numpy as np, pandas as pd
+from scipy.stats import fisher_exact
+img = np.asarray(Image.open(SHOTS / "terso_sabcs26_p10_ctdna_waterfall.png").convert("RGB")).astype(int)
+DOM = {"Kinase": (0, 123, 138), "Helical": (232, 119, 34), "Multiple": (191, 154, 193)}
+BOR = {"CR": (255, 224, 0), "PR": (194, 200, 111), "uPR": (147, 201, 84), "SD": (50, 80, 46),
+       "SD 24+ wk": (197, 224, 180), "PD": (47, 85, 152), "NE": (190, 190, 190)}
+def nearest(px, pal, tol=30):
+    name, dist = min(((k, np.abs(px - np.array(c)).max()) for k, c in pal.items()), key=lambda t: t[1])
+    return name if dist <= tol else None
+def pal_mask(pal):                                                   # pixels within 12 of any palette colour
+    return np.any([np.abs(img - np.array(c)).max(axis=2) <= 12 for c in pal.values()], axis=0)
+dmask, bmask = pal_mask(DOM), pal_mask(BOR)                          # computed once
+dom_rows = np.where(dmask.sum(axis=1) > 200)[0]                      # the domain tile row (legend squares are too few)
+y_dom = (dom_rows.min() + dom_rows.max()) // 2
+row = [nearest(px, DOM) for px in img[y_dom]]
+tiles, start = [], None                                              # runs of one domain colour, at least 8 px wide
+for x, lab in enumerate(row + [None]):
+    if start is not None and lab != cur:
+        if x - start >= 8: tiles.append((start, x - 1, cur))
+        start = None
+    if lab is not None and start is None: start, cur = x, lab
+x0, x1 = tiles[0][0], tiles[-1][1]
+bor_rows = []                                                        # the best-response row: the first band of response colours below
+for y in range(dom_rows.max() + 1, dom_rows.max() + 120):
+    if bmask[y, x0:x1].sum() > 200: bor_rows.append(y)
+    elif bor_rows: break
+y_bor = (min(bor_rows) + max(bor_rows)) // 2
+steps = np.diff([t[0] for t in tiles])                               # tile-to-tile spacing
+breaks = [i + 1 for i, g in enumerate(steps) if g > 1.4 * np.median(steps)]       # wider spacing separates the three panels
+partner = np.repeat(["palbociclib", "ribociclib", "abemaciclib"], np.diff([0, *breaks, len(tiles)]))
+terso_tiles = pd.DataFrame({"patient": range(1, len(tiles) + 1), "partner": partner, "domain": [t[2] for t in tiles],
+                            "bor": [nearest(img[y_bor, (a + b) // 2], BOR) for a, b, _ in tiles]})
+terso_tiles["responder"] = terso_tiles.bor.isin(["CR", "PR", "uPR"]); terso_tiles["confirmed"] = terso_tiles.bor.isin(["CR", "PR"])
+# checks against numbers printed on the poster: panel sizes n = 51, 20, 23; panel B: CR/uCR 1, PR/uPR 41, SD (all) 36, PD 13
+bc = terso_tiles.bor.value_counts()
+assert terso_tiles.partner.value_counts().to_dict() == {"palbociclib": 51, "ribociclib": 20, "abemaciclib": 23}
+assert (bc["CR"], bc["PR"] + bc["uPR"], bc["SD"] + bc["SD 24+ wk"], bc["PD"]) == (1, 41, 36, 13)
+print(pd.crosstab(terso_tiles.domain, terso_tiles.bor, margins=True)[[*BOR, "All"]].to_string(), "\n")
+terso_dom = terso_tiles.groupby("domain").agg(n=("patient", "size"), resp=("responder", "sum"), conf=("confirmed", "sum"))
+terso_dom["orr_%"] = (100 * terso_dom.resp / terso_dom.n).round(1); terso_dom["orr_conf_%"] = (100 * terso_dom.conf / terso_dom.n).round(1)
+print(terso_dom.to_string(), "\n")
+K, Hl = terso_dom.loc["Kinase"], terso_dom.loc["Helical"]
+terso_p = fisher_exact([[K.resp, K.n - K.resp], [Hl.resp, Hl.n - Hl.resp]])[1]
+terso_p_conf = fisher_exact([[K.conf, K.n - K.conf], [Hl.conf, Hl.n - Hl.conf]])[1]
+print(f"Fisher exact, kinase vs helical: all responses p = {terso_p:.3f}; confirmed only p = {terso_p_conf:.3f}")
+print(f"PD as best response: kinase {int((terso_tiles.domain.eq('Kinase') & terso_tiles.bor.eq('PD')).sum())}/{int(K.n)}, helical {int((terso_tiles.domain.eq('Helical') & terso_tiles.bor.eq('PD')).sum())}/{int(Hl.n)}")
+print("\nresponders/n by partner:\n", terso_tiles.groupby(["partner", "domain"]).responder.agg(["sum", "size"]).unstack("domain").to_string())
+terso_tiles.to_csv("tersolisib_ctdna_waterfall_domain_by_response.csv", index=False)
+# reading check: the two tile rows of each panel, with the label read for every tile underneath
+plt.close("all")
+fig, axs = plt.subplots(3, 1, figsize=(8, 4.2), dpi=200)
+ab = {"Kinase": "K", "Helical": "H", "Multiple": "M", "CR": "CR", "PR": "PR", "uPR": "uPR", "SD": "SD", "SD 24+ wk": "SD+", "PD": "PD", "NE": "NE"}
+y_top, y_bot = dom_rows.min() - 2, max(bor_rows) + 2
+for ax, (i0, i1) in zip(axs, [(0, breaks[0]), (breaks[0], breaks[1]), (breaks[1], len(tiles))]):
+    xa = tiles[i0][0] - 4; xb = xa + 51 * np.median(steps) + 8       # same scale for every panel
+    ax.imshow(img[y_top:y_bot, xa:tiles[i1 - 1][1] + 4].astype(np.uint8), extent=(xa, tiles[i1 - 1][1] + 4, y_bot, y_top))
+    for j in range(i0, i1):
+        cx = (tiles[j][0] + tiles[j][1]) / 2
+        ax.text(cx, y_bot + 10, ab[terso_tiles.domain[j]], ha="center", va="top", fontsize=6)
+        ax.text(cx, y_bot + 50, ab[terso_tiles.bor[j]], ha="center", va="top", fontsize=5, rotation=90)
+    ax.set_xlim(xa, xb); ax.set_ylim(y_bot + 140, y_top); ax.axis("off")
+    ax.set_title(f"{terso_tiles.partner[i0]} (n = {i1 - i0}): domain and best-response tiles, with the label read for each", fontsize=7, loc="left", pad=2)
+fig.subplots_adjust(hspace=0.35, left=0.01, right=0.99, top=0.95, bottom=0.01)
+
 # ==============================================================================
-# #### `Figure 8: response by PIK3CA kinase vs non-kinase mutation (reported rates, 95% CI only)`
+# ### Figure 8
+#
+# With fulvestrant alone, zovegalisib's responses lean to kinase-domain mutations (10/15 vs 2/16
+# at 600 mg fasted, p = 0.003; 12/19 vs 3/12 at the Phase 3 dose, p = 0.066), though Relay reports
+# similar median PFS at the Phase 3 dose (11.2 vs 11.0 months). Tersolisib's triplets lean the
+# same way, and more strongly (26/46 kinase vs 11/42 helical, p = 0.005). Only the zovegalisib +
+# atirmociclib triplet responds equally (8/18 vs 7/16, p = 1.0).
 # ==============================================================================
 
-# Chart: reported ORR with its 95% CI per regimen and mutation class; filled = kinase domain, open = non-kinase.
-# Why: the question is whether response depends on mutation class; paired rows per regimen make that direct.
+# Chart: reported (or counted) ORR with its exact 95% CI per regimen and mutation class; filled = kinase domain,
+# open = non-kinase (zovegalisib) or helical (tersolisib), square = tersolisib patients with more than one PIK3CA mutation.
+# Why: the question is whether each drug's responses depend on the mutation's domain; paired rows per regimen make that direct.
 plt.close("all"); style()                                            # project style
 # Methods: fig8_kinase_vs_nonkinase.png
 # 1. Zovegalisib + fulvestrant 600 mg BID fasted: kinase 10/15 confirmed (Relay ASCO 2025 release); non-kinase 2/16 = 12/31 overall minus kinase.
-# 2. Zovegalisib + fulvestrant 400 mg BID fed: partial responses by kinase (K) / non-kinase (NK) counted from the per-patient rows of ESMO TAT 2026 slide 8 (31 of 35 evaluable patients are shown; 4 stopped before their first scan).
-# 3. Zovegalisib + atirmociclib + fulvestrant: 8/18 kinase and 7/16 non-kinase (Relay triplet deck, 27 Apr 2026, slide 16; 2 responses unconfirmed overall).
-# 4. Lines are exact (Clopper-Pearson) 95% confidence intervals; p-values are two-sided Fisher exact tests within each regimen.
-fig, ax = plt.subplots(figsize=(5.15, 3.9))                          # three regimens x two classes, plus tersolisib note
-ck_of = ["zov2", "zov2", "zov3"]                                     # colour per regimen
-y = 7.0                                                              # start at the top
-ticks, tlabels = [], []
-for (r, ck) in zip(kin.itertuples(), ck_of):
-    for cls_name, x, n, filled in [("kinase", r.k_x, r.k_n, True), ("non-kinase", r.nk_x, r.nk_n, False)]:
-        pct = 100 * x / n; lo95, hi95 = ci(x, n, 0.95)               # reported rate and its exact 95% CI
-        ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.4, solid_capstyle="butt")   # 95% CI
-        ax.plot(pct, y, "o", ms=7, mec=COL[ck], mfc=COL[ck] if filled else "white", mew=1.6, zorder=3)
-        ax.text(hi95 + 1.2, y, f"{pct:.0f}% ({x}/{n})", fontsize=7, color=TXT[ck], va="center")
-        ticks.append(y); tlabels.append(f"{r.regimen}, {r.dose_cut.split(' (')[0]}\n{cls_name}" if filled else cls_name)
-        y -= 0.8
-    ax.text(101, y + 1.2, f"p = {r.fisher_p:.3f}" if r.fisher_p < 1 else "p = 1.0", fontsize=7, color=NOTE, va="center", ha="right")
-    y -= 0.6
-ax.text(1, y + 0.2, "Tersolisib (any regimen): no response rate or PFS by mutation type published\n(SABCS 2026 poster: ctDNA fell in both kinase- and helical-mutant tumours)",
-        fontsize=7, color=GOLD_DARK, va="center")
+# 2. Zovegalisib + fulvestrant 400 mg BID fed: partial responses by kinase / non-kinase counted from the per-patient rows of ESMO TAT 2026 slide 8.
+# 3. Zovegalisib + atirmociclib + fulvestrant: 8/18 kinase and 7/16 non-kinase (Relay triplet deck, 27 Apr 2026, slide 16).
+# 4. Tersolisib + endocrine therapy + CDK4/6 inhibitor, all doses: the 94 patients of the SABCS 2026 poster's ctDNA waterfall (Figure 3), domain and best response read tile by tile in the cell above; responders = CR, PR or uPR.
+# 5. Lines are exact (Clopper-Pearson) 95% confidence intervals; p-values are two-sided Fisher exact tests, kinase against non-kinase (or helical) within each regimen.
+rows8 = []                                                           # label, responders, n, colour key, marker
+for r, ck in zip(kin.itertuples(), ["zov2", "zov2", "zov3"]):
+    name = f"{r.regimen}, {r.dose_cut.split(' (')[0]}"
+    rows8 += [(f"{name}\nkinase", r.k_x, r.k_n, ck, "filled", r.fisher_p), ("non-kinase", r.nk_x, r.nk_n, ck, "open", None)]
+td = terso_dom
+rows8 += [("Tersolisib + ET + CDK4/6i, all doses\n(ctDNA subset), kinase", int(td.loc["Kinase", "resp"]), int(td.loc["Kinase", "n"]), "ter3", "filled", terso_p),
+          ("helical", int(td.loc["Helical", "resp"]), int(td.loc["Helical", "n"]), "ter3", "open", None),
+          ("multiple mutations", int(td.loc["Multiple", "resp"]), int(td.loc["Multiple", "n"]), "ter3", "square", None)]
+fig, ax = plt.subplots(figsize=(5.3, 4.5))                           # four regimens
+y, ticks, tlabels, tcols = 10.0, [], [], []
+for i, (lab, x, n, ck, mk, p) in enumerate(rows8):
+    if i > 0 and mk == "filled": y -= 0.6                            # space between regimens
+    pct = 100 * x / n; lo95, hi95 = ci(x, n, 0.95)
+    ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.4, solid_capstyle="butt")   # 95% CI
+    ax.plot(pct, y, "s" if mk == "square" else "o", ms=6.5 if mk == "square" else 7, mec=COL[ck],
+            mfc="white" if mk == "open" else COL[ck], mew=1.6, zorder=3)
+    ax.text(hi95 + 1.2, y, f"{pct:.0f}% ({x}/{n})", fontsize=7, color=TXT[ck], va="center")
+    if p is not None:
+        ax.text(101, y - 0.4, f"p = {p:.3f}" if p < 0.999 else "p = 1.0", fontsize=7, color=NOTE, va="center", ha="right")
+    ticks.append(y); tlabels.append(lab); tcols.append(TXT[ck]); y -= 0.8
 ax.set_yticks(ticks); ax.set_yticklabels(tlabels)
-for t, k in zip(ax.get_yticklabels(), [c for c in ck_of for _ in (0, 1)]):
-    t.set_color(TXT[k])
-ax.set_xlim(0, 102); ax.set_ylim(y - 0.4, 7.5)
+for t, c in zip(ax.get_yticklabels(), tcols): t.set_color(c)
+ax.set_xlim(0, 102); ax.set_ylim(y + 0.3, 10.5)
 ax.grid(axis="y", visible=False)                                     # vertical gridlines only
 ax.set_xlabel("Objective response rate, % (line: exact 95% CI)")
-assert kin.fisher_p.tolist() == [0.003, 0.066, 1.0] and f"{kin.nk_orr.iloc[0]:.0f}" == "12"   # values quoted in the caption
-legend = ("**Figure 8. Zovegalisib's responses with fulvestrant lean toward kinase-domain PIK3CA mutations (63% to 67% vs 12% to "
-          "25%), but with atirmociclib they are equal (44% vs 44%); tersolisib has published no split.** Filled dots: tumours with a "
-          "kinase-domain mutation (e.g. H1047R); open dots: non-kinase (helical such as E545K, and other domains). Lines: exact 95% "
-          "confidence intervals; responders/evaluable patients in brackets; p = Fisher exact test within each regimen. Light plum: "
-          "zovegalisib + fulvestrant at 600 mg twice daily fasted (confirmed responses) and at the Phase 3 dose of 400 mg twice daily "
-          "fed (best response counted from slide 8; Relay reports median PFS 11.2 months kinase vs 11.0 non-kinase at this dose). "
-          "Dark plum: the zovegalisib + atirmociclib + fulvestrant triplet. In ReDiscover-2, PFS is tested first in kinase-mutant "
-          "patients, then in all patients.")
+assert (kin.fisher_p.tolist(), round(terso_p, 3), int(td.loc["Kinase", "resp"]), int(td.loc["Helical", "resp"])) == ([0.003, 0.066, 1.0], 0.005, 26, 11)
+legend = ("**Figure 8. Tersolisib's triplet responses lean heavily to kinase-domain tumours (57% vs 26% in helical, p = 0.005), as "
+          "zovegalisib's do with fulvestrant alone; the zovegalisib + atirmociclib triplet is the exception, responding equally in "
+          "kinase and non-kinase tumours (44% vs 44%).** Filled dots: tumours with a kinase-domain PIK3CA mutation (e.g. H1047R); "
+          "open dots: non-kinase for zovegalisib (helical such as E545K, and other domains), helical for tersolisib; square: "
+          "tersolisib patients with more than one mutation. Lines: exact 95% confidence intervals; responders/patients in brackets; "
+          "p = Fisher exact test within each regimen. Light plum: zovegalisib + fulvestrant at 600 mg twice daily fasted (confirmed "
+          "responses) and at the Phase 3 dose of 400 mg twice daily fed (best response counted from slide 8; Relay reports median "
+          "PFS 11.2 months kinase vs 11.0 non-kinase at this dose). Dark plum: the zovegalisib + atirmociclib + fulvestrant triplet. "
+          "Gold: tersolisib + endocrine therapy + palbociclib, ribociclib or abemaciclib at 20 to 100 mg, the 94 patients with "
+          "baseline ctDNA in Lilly's waterfall, counted tile by tile (Lilly reports no rates by domain); responses include "
+          "unconfirmed ones (confirmed only: 37% vs 19%, p = 0.097), and progression was the best response in 12 of 42 helical vs "
+          "1 of 46 kinase patients. This subset responded more than tersolisib's full 191 patients (45% vs 32%), so compare the "
+          "kinase-helical gap within each drug rather than rates across drugs.")
 show_plot(fig, "fig8_kinase_vs_nonkinase", legend,
-          "Relay press release, ASCO 2025 (kinase 10/15; overall 12/31); Varkaris et al., ESMO TAT 2026, slide 8 and release (PFS by mutation type); Relay triplet deck, 27 Apr 2026, slide 16; Brunet et al., SABCS 2026 poster P5-10-15, Figure 3 (ctDNA).")
+          "Relay press release, ASCO 2025 (kinase 10/15; overall 12/31); Varkaris et al., ESMO TAT 2026, slide 8 and release (PFS by mutation type); Relay triplet deck, 27 Apr 2026, slide 16; Brunet et al., SABCS 2026 poster P5-10-15, Figure 3 (domain and best-response tiles, counted).")
 plt.close(fig)
 
