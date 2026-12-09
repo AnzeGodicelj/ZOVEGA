@@ -4,6 +4,8 @@ A cross-trial comparison of the two PI3Kα mutant-selective inhibitors in PIK3CA
 
 ## RLAY highlights
 
+Lilly paid up to $2.5 billion in cash for tersolisib. On 13 January 2025 it agreed to buy Scorpion Therapeutics for its PI3Kα program STX-478, paying an upfront sum plus regulatory and sales milestones. The split was not disclosed. Lilly booked $1.57 billion of acquired IPR&D charges in Q1 2025, primarily for this deal, and Scorpion's other programs were spun out into a new company. On the data so far, Relay's zovegalisib compares well.
+
 In a more heavily pretreated population (95% prior CDK4/6 inhibitor vs 63%, 58% prior fulvestrant or SERD vs 35%, 29% prior chemotherapy vs 8%, median 2 prior lines vs 1, and 16% already given a PI3K or AKT inhibitor), Relay's zovegalisib + atirmociclib + fulvestrant triplet reached a 44% response rate (38% confirmed; 15/34 and 13/34), against 26% (21% confirmed; 18/70 and 15/70) for Lilly's tersolisib 60 mg triplets. It did so with fewer grade 3+ drug-related side effects (40% vs 63%), half the grade 3+ neutropenia (26% vs 53%), no grade 3+ hyperglycemia, no liver-enzyme rise in 15% or more of patients (tersolisib 18% any cause, 5% grade 3+ ALT), and only 3% stopping zovegalisib. Its responses were equal in kinase and non-kinase PIK3CA tumours (44% and 44%); Lilly has published no such split. With fulvestrant alone at the Phase 3 dose, zovegalisib reached 43% confirmed (15/35) against 35% for tersolisib + fulvestrant (11/31).
 
 ## What cuts the other way
@@ -40,6 +42,7 @@ Dots are reported rates; the line through a dot is the standard exact 95% confid
 
 ## Sources
 
+- Eli Lilly press release, "Lilly to acquire Scorpion Therapeutics' mutant-selective PI3Kα inhibitor program", 13 January 2025 (up to $2.5 billion in cash, upfront plus regulatory and sales milestones); Lilly first-quarter 2025 results release, 1 May 2025 ($1.57 billion acquired IPR&D charges, primarily for STX-478)
 - Relay Therapeutics, triplet press release and investor deck, 27 April 2026 (slides 14, 16, 18, 20; the deck is cited by its text because its site blocks automated downloads)
 - Varkaris et al., ESMO Targeted Anticancer Therapies 2026, zovegalisib + fulvestrant (slides 6, 8, 10)
 - Relay Therapeutics press release, ASCO 2025

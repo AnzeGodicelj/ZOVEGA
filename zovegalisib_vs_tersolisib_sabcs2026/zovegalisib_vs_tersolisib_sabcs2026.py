@@ -10,7 +10,7 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # ==============================================================================
 
 # ==============================================================================
-# *94 of the 112 cells that ran are not in this notebook (3 failed).*
+# *96 of the 114 cells that ran are not in this notebook (3 failed).*
 # ==============================================================================
 
 # ==============================================================================
@@ -22,6 +22,12 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 
 # ==============================================================================
 # ## RLAY highlights
+#
+# Lilly paid up to $2.5 billion in cash for tersolisib. On 13 January 2025 it agreed to buy
+# Scorpion Therapeutics for its PI3Kα program STX-478, paying an upfront sum plus regulatory and
+# sales milestones. The split was not disclosed. Lilly booked $1.57 billion of acquired IPR&D
+# charges in Q1 2025, primarily for this deal, and Scorpion's other programs were spun out into a
+# new company. On the data so far, Relay's zovegalisib compares well.
 #
 # In a more heavily pretreated population (95% prior CDK4/6 inhibitor vs 63%, 58% prior
 # fulvestrant or SERD vs 35%, 29% prior chemotherapy vs 8%, median 2 prior lines vs 1, and 16%
@@ -73,6 +79,10 @@ _os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folde
 # slide 16 and its footnote: 2 of 15 unconfirmed) and tersolisib 15/70 and 18/70 (poster Figure 4
 # and its footnotes: 3 of 18 unconfirmed).
 #
+# - Deal: Lilly press release 'Lilly to acquire Scorpion Therapeutics' mutant-selective PI3Kα
+# inhibitor program', 13 Jan 2025 (up to $2.5 billion in cash, upfront plus regulatory and sales
+# milestones; spin-out of Scorpion's other assets); Lilly Q1 2025 results release, 1 May 2025
+# ($1.57 billion acquired IPR&D charges, primarily for STX-478).
 # - Relay triplet: press release and investor deck, 27 Apr 2026 (slides 14, 16, 18, 20). The
 # deck's site blocks automated downloads, so its slides are cited by their text and the screenshot
 # shows the press release.
