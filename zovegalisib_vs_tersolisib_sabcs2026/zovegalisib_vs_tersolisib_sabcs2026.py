@@ -1,62 +1,122 @@
-# %% [markdown]
-# # Zovegalisib vs tersolisib after SABCS 2026: efficacy, baseline and safety
+"""Zovegalisib (Relay) vs tersolisib (Lilly) after SABCS 2026.
+Script version of zovegalisib_vs_tersolisib_sabcs2026.ipynb: run from any folder;
+it works inside its own folder, reads screenshots/ and fonts/, and rewrites figures_main/."""
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.abspath(__file__)))  # run inside this folder
 
-# %% [markdown]
-# *60 of the 73 cells that ran are not in this notebook (3 failed).*
+# ==============================================================================
+# # Zovegalisib (Relay) vs tersolisib (Lilly) after SABCS 2026: response, baseline, safety, kinase
+# vs non-kinase
+# ==============================================================================
 
-# %% [markdown]
+# ==============================================================================
+# *94 of the 112 cells that ran are not in this notebook (3 failed).*
+# ==============================================================================
+
+# ==============================================================================
 # Claude wrote this code. Read it before you run it.
 #
-# - Made with `Python 3.13.18`, `matplotlib 3.11.2`, `numpy 2.5.3`, `pandas 3.0.5`, `pillow 13.0.0.post1`, `scipy 1.18.1`
+# - Made with `Python 3.13.18`, `matplotlib 3.11.2`, `numpy 2.5.3`, `pandas 3.0.5`, `pillow
+# 13.0.0.post1`, `scipy 1.18.1`
+# ==============================================================================
 
-# %% [markdown]
-# *Prepared 8 December 2026. It checks a broker email which claimed that Relay's triplet has almost twice tersolisib's confirmed response rate (38% vs 21%; 44% vs 26% counting unconfirmed), that tersolisib's response rate "got a lot worse", and that Lilly has no safety advantage anywhere.*
+# ==============================================================================
+# ## RLAY highlights
 #
-# ## Bottom line
+# In a more heavily pretreated population (95% prior CDK4/6 inhibitor vs 63%, 58% prior
+# fulvestrant or SERD vs 35%, 29% prior chemotherapy vs 8%, median 2 prior lines vs 1, and 16%
+# already given a PI3K or AKT inhibitor), Relay's zovegalisib + atirmociclib + fulvestrant triplet
+# reached a 44% response rate (38% confirmed; 15/34 and 13/34), against 26% (21% confirmed; 18/70
+# and 15/70) for Lilly's tersolisib 60 mg triplets. It did so with fewer grade 3+ drug-related
+# side effects (40% vs 63%), half the grade 3+ neutropenia (26% vs 53%), no grade 3+
+# hyperglycemia, no liver-enzyme rise in 15% or more of patients (tersolisib 18% any cause, 5%
+# grade 3+ ALT), and only 3% stopping zovegalisib. Its responses were equal in kinase and non-
+# kinase PIK3CA tumours (44% and 44%); Lilly has published no such split. With fulvestrant alone
+# at the Phase 3 dose, zovegalisib reached 43% confirmed (15/35) against 35% for tersolisib +
+# fulvestrant (11/31).
 #
-# **Efficacy.** The email's numbers are right, and they are tersolisib at its 60 mg Phase 3 dose, pooled over four cohorts: 15 confirmed and 18 total responders of 70. Against Relay's 13/34 confirmed (15/34 total), the gap is 17 to 18 points, with Fisher p = 0.098 (confirmed) and 0.074 (all responses). Across all tersolisib doses (n = 191) the gap is about 12 points (p = 0.15 and 0.24) (Figure 1).
+# ## Bottom line, with what cuts the other way
 #
-# **Follow-up explains much of the gap.** The tersolisib cohorts with 3 to 4 months of follow-up (PIKALO-2 Part 1; abemaciclib) pull the pooled rate down. The most mature cohort, PIKALO-1 with palbociclib at 9.3 months, has 33% confirmed and 38% total, within about 5 points of Relay at 7.4 months (Figure 3).
+# - **Response.** Pooled, the zovegalisib triplet is 12 to 18 points ahead, but no comparison
+# reaches p < 0.05 (Fisher exact p 0.074 to 0.24), and tersolisib's most mature cohort (PIKALO-1
+# with palbociclib, 9.3 months' follow-up) stands at 38% all / 33% confirmed. Lilly's pooled rate
+# is held down by short follow-up in its newer cohorts (3 to 4 months).
+# - **21% vs 24% to 32%.** The 21% is tersolisib's *confirmed-only* rate at 60 mg (15/70).
+# Counting all responses, as every earlier data cut did, the same 70 patients are at 26%, and the
+# triplet has sat between 24% and 32% at every cut (Figure 4). The rate did not fall; the counting
+# rule changed.
+# - **Patients.** Relay's patients were later-line: more prior CDK4/6 inhibitor, SERD,
+# chemotherapy, PI3K/AKT inhibitor, and 21% had 3+ prior lines (tersolisib's trials allowed at
+# most 2).
+# - **Safety.** Zovegalisib triplet: less grade 3+ toxicity, neutropenia and nausea, no liver-
+# enzyme signal; but more rash (34% vs 9%), diarrhea (58% vs 49%) and fatigue (42% vs 28%).
+# Hyperglycemia is similar (23% vs 19%) and never grade 3+ in either. Relay counts drug-related
+# events, Lilly all-cause, which flatters Relay a little.
+# - **Mutation type.** With fulvestrant alone, zovegalisib's responses lean to kinase-domain
+# mutations; with atirmociclib they are equal. Lilly has published no split.
+# - **Caveat.** These are cross-trial comparisons of small single-arm cohorts with different
+# follow-up, CDK partners and side-effect attribution.
 #
-# **"Got a lot worse" is not supported.** Counting all responses, the tersolisib triplet has stayed at 24% to 32% across three data cuts. The 21% is simply the first confirmed-only figure (Figure 4).
+# ## Corrections to earlier drafts
 #
-# **With fulvestrant alone, the gap is smaller:** zovegalisib 43% vs tersolisib 35% (Figure 2).
+# - Relay triplet prior CDK4/6 inhibitor is **95.2%** (59/62, 3 of them adjuvant), not 100%.
+# - Relay **did** publish per-event triplet side effects (deck slide 18), including rash 34%; an
+# earlier draft said it had not.
+# - Zovegalisib **doublet** hyperglycemia is 43% (8% grade 3) at the Phase 3 dose; the 'clean on
+# hyperglycemia' point holds for the triplets only (23%, 0% grade 3).
+# - The charts no longer show 80% intervals (see 'How to read the charts').
 #
-# **Baseline favours Relay's read.** Every patient in Relay's triplet had a prior CDK4/6 inhibitor (tersolisib 63%), 29% had chemotherapy (8%), and the median was 2 prior lines (1) (Figure 5). Two caveats cut the other way. Atirmociclib is new to these CDK4/6-pretreated patients, whereas Lilly's partners were mostly palbociclib again. And atirmociclib raises zovegalisib exposure about 2.5-fold.
+# ## Sources and how the numbers were checked
 #
-# **Safety is mixed, not one-sided.**
-# - As triplets, Relay has fewer grade 3+ side effects (40% vs 63%, mostly neutropenia from the CDK partner). Neither has grade 3+ hyperglycemia. Tersolisib has grade 3+ ALT increases in 5% (any-grade ALT/AST 18%). Relay has not published liver enzymes for its triplet (Figure 6).
-# - On PI3K class effects, tersolisib has less hyperglycemia than zovegalisib's Phase 3 doublet (19% vs 43%; grade 3+ 0% vs 8%) and more stomatitis. Zovegalisib's doublet does not list ALT/AST among its common side effects (Figure 7). So the claim of no safety advantage for Lilly anywhere overstates it: hyperglycemia is a point for tersolisib.
+# A broker email pointed to the data, but no number here is taken from it: each was traced to a
+# primary source and re-derived. The email's 38%/21% and 44%/26% match Relay 13/34 and 15/34 (deck
+# slide 16 and its footnote: 2 of 15 unconfirmed) and tersolisib 15/70 and 18/70 (poster Figure 4
+# and its footnotes: 3 of 18 unconfirmed).
 #
-# All of these are cross-trial comparisons of small single-arm cohorts with different populations, CDK partners, doses and follow-up.
+# - Relay triplet: press release and investor deck, 27 Apr 2026 (slides 14, 16, 18, 20). The
+# deck's site blocks automated downloads, so its slides are cited by their text and the screenshot
+# shows the press release.
+# - Zovegalisib + fulvestrant: Varkaris et al., ESMO Targeted Anticancer Therapies 2026 (slides 6,
+# 8, 10); Relay press release, ASCO 2025.
+# - Tersolisib: Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026); PIKALO-1 abstracts
+# at Miami Breast Cancer Conference 2026 (abstract 98) and ASCO 2026 (abstract 1072).
 #
-# ## Where the numbers come from
-# - **Lilly poster P5-10-15** (Brunet et al., SABCS 2026, cutoff 25 Sep 2026; https://lillyscience.lilly.com/asset/3iJCvOleugHvFVQiVVZtEb).
-# - **Relay's 27 Apr 2026 triplet release.** It gives 44% (15/34) without saying whether responses were confirmed. The confirmed 13/34 is derived from the broker email's 38%.
-# - **Relay's ESMO TAT 2026 deck** (doublet at the Phase 3 dose).
-# - **PIKALO-1 abstracts:** Miami 2026 (cutoff Jul 2025) and ASCO 2026. The ASCO numbers come from the abstract text in search results; the ASCO page itself could not be opened.
+# A screenshot of the relevant source sits directly above every chart.
 #
-# The broker email itself is not reproduced here.
+# ## How to read the charts
 #
-# ## Running this notebook elsewhere
-# Keep `fonts/` (Roboto Condensed, Merriweather; OFL) and `screenshots/` next to the notebook. The layout-check helpers come from the Claude Science plugin and will not load on another machine; the charts still draw, but without the automatic check.
+# Dots are the reported response rates; responders / evaluable patients are in each label. In
+# Figures 1, 2, 4 and 8 the line through each dot is its exact 95% confidence interval (Clopper-
+# Pearson), the standard interval for a response rate: the same method gives Relay's own reported
+# 26.3% to 60.6% for 15/35, which Figure 1's cell checks. No other intervals are drawn. Filled
+# dots count confirmed responses only; open dots also count unconfirmed ones. Plum is zovegalisib,
+# gold is tersolisib, crimson marks a highlight. Each chart is saved at 600 dpi in
+# `figures_main/`, with its caption and source line printed under it.
+#
+# ## How to run
+#
+# `pip install -r requirements.txt`, then open this notebook in Jupyter, or run `python
+# zovegalisib_vs_tersolisib_sabcs2026.py` from this folder. It reads `screenshots/` and `fonts/`
+# and rewrites the eight charts in `figures_main/`. Outside Claude Science it prints 'figure
+# helpers not loaded': that only skips the automatic layout check.
+# ==============================================================================
 
-# %% [markdown]
-# ## 0. Settings and chart style
-# Project brand style: Velvet Plum for zovegalisib and Stone Gold for the competitor, the same pairing used for zovegalisib vs alpelisib. Chart text is Roboto Condensed in medium grey, with light gridlines and no top or right frame. Charts are 6.5 x 3.7 in, with 7 pt ticks, legends and notes and 8 pt axis titles. There is no title inside a chart; each chart prints a caption ('Figure N. Finding. Legend') and a 'Source:' line under it. Estimates are drawn as a dot with an 80% bar and a 95% line. Chart files are saved at 600 dpi to `figures_main/`, and screenshots are shown at their own pixel resolution.
+# ==============================================================================
+# ## Section 0. Chart style and helpers
+# ==============================================================================
 
-# %%
 import glob as _glob, os, pathlib
 _plugins = os.environ.get("CS_PLUGINS") or (os.environ["CS_WORKDIR"].rpartition("/claude-science-work/")[0] if os.environ.get("CS_WORKDIR") else os.environ.get("HOME", "")) + "/.claude/plugins/synced/*"
 try:
     _helper_files = [f for g in ("", "~g*") for f in _glob.glob(_plugins + "/claude-science" + g + "/skills/sci-core-figure-style/kernel.py") if os.path.isfile(f) and os.access(f, os.R_OK) and (_plugins == os.environ.get("CS_PLUGINS") or os.name == "posix" and all(not s.st_mode & (0o22 if s.st_gid else 2) and s.st_uid in (0, os.getuid()) for s in map(os.stat, [f, *list(pathlib.Path(f).parents)[:8]])))]
     exec(pathlib.Path(max(_helper_files, key=os.path.getctime) if len({f.rpartition("/claude-science")[0] for f in _helper_files}) == 1 else "/helpers-not-found").read_text(encoding="utf-8"))
 except OSError:
-    print("figure helpers not loaded")
+    print("figure helpers not loaded (normal outside Claude Science): charts draw without the automatic layout check")
     apply_figure_style = lambda **k: None
     set_frame = panel_letter = goodness_arrow = lambda *a, **k: None
     panel_crops = lambda *a, **k: {}
     render_check = lambda *a, **k: dict.fromkeys(("overlaps", "outside", "cut", "small", "on_data"), ())
+import matplotlib                                                    # plotting library
 import matplotlib.pyplot as plt                                      # charts
 from matplotlib import font_manager                                  # to load the project's fonts
 from PIL import Image                                                # to read screenshots and saved charts
@@ -68,8 +128,8 @@ for _ttf in pathlib.Path("fonts").glob("*.ttf"):                     # every fon
 
 # ---- Brand colours (project Section 0b) and their roles in this comparison ----
 PLUM, PLUM_MID, PLUM_LIGHT = "#442142", "#8A6E84", "#B7A6B6"         # Velvet Plum tones: zovegalisib
-GOLD_DARK, GOLD_MID, GOLD = "#7A6843", "#998453", "#B4A87D"          # Stone Gold tones: the competitor (tersolisib)
-TEAL = "#3F8373"                                                     # Verdigris Teal: a third series where needed
+GOLD_DARK, GOLD_MID, GOLD, GOLD_PALE = "#7A6843", "#998453", "#B4A87D", "#E8E3D2"  # Stone Gold tones: tersolisib
+CRIMSON = "#881C56"                                                  # Crimson Violet: highlight annotations
 TEXT, NOTE, BACK, GRIDC = "#000000", "#585858", "#8F8F8F", "#DDDEDF" # text, notes/axis text, background data, gridlines
 COL = {"zov3": PLUM, "zov2": PLUM_MID, "ter3": GOLD_MID, "ter2": GOLD}          # marker/line colour per regimen
 TXT = {"zov3": PLUM, "zov2": PLUM_MID, "ter3": GOLD_DARK, "ter2": GOLD_DARK}    # darker label colour, readable on white
@@ -84,9 +144,11 @@ def style():
     apply_figure_style(sizes=(8, 7, 7))                              # size ladder and clean defaults
     plt.rcParams.update({
         "font.family": ["Roboto Condensed", "DejaVu Sans"],          # project font, DejaVu for missing glyphs
+        "font.size": 7, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,  # sizes
         "axes.labelcolor": NOTE, "xtick.color": NOTE, "ytick.color": NOTE,   # axis text in medium grey
         "axes.edgecolor": BACK, "axes.spines.top": False, "axes.spines.right": False,  # no top or right frame
         "axes.grid": True, "grid.color": GRIDC, "grid.linewidth": 0.6,  # light gridlines
+        "legend.frameon": False, "savefig.bbox": "tight",            # frameless legends; trim margins
         "axes.axisbelow": True, "figure.dpi": SCREEN_DPI, "savefig.dpi": SAVE_DPI,  # grid behind data; resolution
     })
 
@@ -122,41 +184,35 @@ def ci(x, n, level=0.95):
     return 100 * lo, 100 * hi
 
 style()
-print("fonts in use:", sorted({f.name for f in font_manager.fontManager.ttflist if f.name in ("Roboto Condensed", "Merriweather Black")}),
-      "| chart files saved at", SAVE_DPI, "dpi")
+print("fonts in use:", sorted({f.name for f in font_manager.fontManager.ttflist if f.name in ("Roboto Condensed", "Merriweather Black", "Merriweather")}),
+      "| matplotlib", matplotlib.__version__, "| chart files saved at", SAVE_DPI, "dpi")
 
-# %% [markdown]
-# ## 1. Source numbers
-# Every number used below, typed in with its source. Tersolisib triplet response rates are by cohort from the poster's Figure 4. There, ORR counts confirmed and unconfirmed responses; the unconfirmed counts come from its footnotes, so confirmed = responders minus unconfirmed. The head-to-head table gives Fisher exact tests against Relay's triplet. Baseline and safety tables follow.
+# ==============================================================================
+# ## Section 1. Every number, from its primary source
+#
+# Efficacy, kinase vs non-kinase, baseline and safety tables, with the Fisher exact tests.
+# ==============================================================================
 
-# %%
-import os, pathlib
-import numpy as np, pandas as pd
-from scipy.stats import beta, fisher_exact
+import numpy as np, pandas as pd                                      # tables
+from scipy.stats import fisher_exact                                 # exact test for two response rates
 pd.set_option("display.width", 220); pd.set_option("display.max_colwidth", 70)
 
-def cp_ci(x, n, a=0.05):
-    """Exact (Clopper-Pearson) 95% interval for x responders of n, in %."""
-    lo = 0.0 if x == 0 else beta.ppf(a / 2, x, n - x + 1)
-    hi = 1.0 if x == n else beta.ppf(1 - a / 2, x + 1, n - x)
-    return 100 * lo, 100 * hi
-
 SRCS = {
-    "email":   "Guggenheim email shared in chat (8 Dec 2026)",
     "relayPR": "Relay press release, 27 Apr 2026 (cutoff 13 Apr 2026)",
+    "relayDk": "Relay triplet deck, 27 Apr 2026 (ir.relaytx.com), slides 14, 16, 18",
     "esmo":    "Varkaris, ESMO TAT 2026 deck, slides 6/8/10 (cutoff 13 Jan 2026)",
-    "relay25": "Relay press release, ASCO 2025",
+    "relay25": "Relay press release, ASCO 2025 (2 Jun 2025)",
     "asco26":  "PIKALO-1, ASCO 2026 abstract 1072",
     "miami26": "PIKALO-1, Miami 2026 abstract 98 (cutoff 8 Jul 2025)",
     "poster":  "Brunet et al., SABCS 2026 poster P5-10-15 (cutoff 25 Sep 2026)",
 }
 
 # ================= EFFICACY =================
-# Relay triplet (zovegalisib + atirmociclib + fulvestrant): 15/34 responders (release); 38% confirmed per the email -> 13/34.
-REL = {"confirmed": (13, 34), "incl. unconfirmed": (15, 34)}
-REL_FU = 7.4  # median follow-up, months (release)
+# Relay triplet (zovegalisib + atirmociclib + fulvestrant), deck slide 16: ORR 15/34, footnote: includes 2 unconfirmed PRs -> 13 confirmed.
+REL = {"confirmed": (13, 34), "incl. unconfirmed": (15, 34)}         # responders, evaluable
+REL_FU = 7.4                                                         # median follow-up, months (deck slide 20)
 
-# Tersolisib + ET + CDK4/6i by cohort, poster Figure 4 (poster ORR counts confirmed + unconfirmed; uPR from footnotes)
+# Tersolisib + ET + CDK4/6i by cohort, poster Figure 4 (poster ORR counts confirmed + unconfirmed; uPR from its footnotes)
 coh = pd.DataFrame([
     ("PIKALO-1 palbociclib", "60 mg",     21,  8, 1,  9.3),
     ("PIKALO-2 palbociclib", "60 mg",     11,  1, 0,  3.1),
@@ -167,16 +223,16 @@ coh = pd.DataFrame([
     ("PIKALO-1 ribociclib",  "all doses", 44, 15, 2,  6.4),
     ("PIKALO-1 abemaciclib", "all doses", 61, 20, 8,  4.2),
 ], columns=["cohort", "dose", "n", "resp", "uPR", "fu_mo"])
-coh["confirmed"] = coh.resp - coh.uPR
+coh["confirmed"] = coh.resp - coh.uPR                                # confirmed responders
 coh["orr_all"] = (100 * coh.resp / coh.n).round(1); coh["orr_conf"] = (100 * coh.confirmed / coh.n).round(1)
-pool = coh.groupby("dose")[["n", "resp", "uPR", "confirmed"]].sum()
+pool = coh.groupby("dose")[["n", "resp", "uPR", "confirmed"]].sum()  # pooled over the four cohorts
 pool["orr_all"] = (100 * pool.resp / pool.n).round(1); pool["orr_conf"] = (100 * pool.confirmed / pool.n).round(1)
 
 rows = []
 for basis, (rx, rn) in REL.items():
     for dose in ("60 mg", "all doses"):
         tx = int(pool.loc[dose, "confirmed" if basis == "confirmed" else "resp"]); tn = int(pool.loc[dose, "n"])
-        p = fisher_exact([[rx, rn - rx], [tx, tn - tx]])[1]
+        p = fisher_exact([[rx, rn - rx], [tx, tn - tx]])[1]           # two-sided Fisher exact test
         rows.append((basis, dose, f"{rx}/{rn}", round(100 * rx / rn, 1), f"{tx}/{tn}", round(100 * tx / tn, 1),
                      round(100 * rx / rn - 100 * tx / tn, 1), round(p, 3)))
 h2h = pd.DataFrame(rows, columns=["basis", "tersolisib dose", "Relay", "Relay %", "tersolisib", "terso %", "gap, pts", "Fisher p"])
@@ -190,113 +246,98 @@ dbl = pd.DataFrame([
 ], columns=["regimen", "cut", "basis", "x", "n", "source"])
 dbl["orr"] = (100 * dbl.x / dbl.n).round(1)
 
-# Tersolisib triplet ORR across data cuts (all responses unless stated)
+# Tersolisib triplet ORR across data cuts (all responses unless stated), and the confirmed-only SABCS figures
 cuts = pd.DataFrame([
     ("Miami '26 (cut Jul '25)", 4, 17, "all doses, incl. unconfirmed"),
     ("ASCO '26", 13, 48, "all doses, as reported"),
     ("SABCS '26, 60 mg", 18, 70, "incl. unconfirmed"),
     ("SABCS '26, all doses", 62, 191, "incl. unconfirmed"),
 ], columns=["cut", "x", "n", "basis"])
+cuts_conf = {"SABCS '26, 60 mg": (15, 70), "SABCS '26, all doses": (49, 191)}   # confirmed only (poster footnotes)
+
+# ================= KINASE vs NON-KINASE PIK3CA MUTATIONS =================
+kin = pd.DataFrame([
+    # regimen, dose / cut, kinase responders, kinase n, non-kinase responders, non-kinase n, basis, source
+    ("Zovegalisib + fulv", "600 mg BID fasted (ASCO 2025)", 10, 15, 2, 16, "confirmed; non-kinase = 12/31 overall minus 10/15 kinase", "relay25"),
+    ("Zovegalisib + fulv", "400 mg BID fed (Jan 2026)", 12, 19, 3, 12, "best response PR, counted from slide 8 rows (31 of 35 shown)", "esmo"),
+    ("Zovegalisib + atirmociclib + fulv", "triplet (Apr 2026)", 8, 18, 7, 16, "all responses (2 unconfirmed overall)", "relayDk"),
+], columns=["regimen", "dose_cut", "k_x", "k_n", "nk_x", "nk_n", "basis", "source"])
+kin["k_orr"] = (100 * kin.k_x / kin.k_n).round(1); kin["nk_orr"] = (100 * kin.nk_x / kin.nk_n).round(1)
+kin["fisher_p"] = [round(fisher_exact([[r.k_x, r.k_n - r.k_x], [r.nk_x, r.nk_n - r.nk_x]])[1], 3) for r in kin.itertuples()]
 
 # ================= BASELINE =================
-# Tersolisib triplet at 60 mg, poster Table 1 by partner (n = 50 palbo, 23 ribo, 36 abema); pooled by weighting each partner's % by its n.
+# Relay triplet: deck slide 14 (n = 62). Tersolisib triplet 60 mg: poster Table 1, pooled over partners weighted by n (50, 23, 36).
 tw = np.array([50, 23, 36])
 def wavg(p): return round(float(np.dot(p, tw) / tw.sum()), 1)
 base = pd.DataFrame({
-    "Zovega triplet (n=62)": {"Median prior lines": 2, "Prior CDK4/6i, %": 100, "Prior SERD, %": np.nan, "Prior chemo, %": 29,
-                              "Visceral mets, %": 63, "Pre-DM or DM, %": 47, "3+ prior lines, %": 21, "Median age, y": np.nan},
+    "Zovega triplet (n=62)": {"Median prior lines": 2, "Prior CDK4/6i, %": 95.2, "Prior SERD, %": 58.1, "Prior chemo, %": 29.0,
+                              "Prior PI3K/AKT inhibitor, %": 16.1, "Visceral mets, %": 62.9, "Pre-DM or DM, %": 46.8,
+                              "3+ prior lines, %": 21.0, "Median age, y": 61.5},
     "Tersolisib triplet 60 mg (n=109)": {"Median prior lines": 1, "Prior CDK4/6i, %": wavg([52, 70, 75]), "Prior SERD, %": wavg([36, 30, 36]),
-                              "Prior chemo, %": wavg([6, 13, 8]), "Visceral mets, %": wavg([58, 75, 53]),
+                              "Prior chemo, %": wavg([6, 13, 8]), "Prior PI3K/AKT inhibitor, %": np.nan, "Visceral mets, %": wavg([58, 75, 53]),
                               "Pre-DM or DM, %": wavg([36 + 24, 35 + 9, 28 + 17]), "3+ prior lines, %": 0, "Median age, y": "57-64"},
     "Zovega doublet 400 fed (n=60)": {"Median prior lines": np.nan, "Prior CDK4/6i, %": 98.3, "Prior SERD, %": 43.3, "Prior chemo, %": 18.3,
-                              "Visceral mets, %": 71.7, "Pre-DM or DM, %": 48.3, "3+ prior lines, %": np.nan, "Median age, y": 60},
+                              "Prior PI3K/AKT inhibitor, %": np.nan, "Visceral mets, %": 71.7, "Pre-DM or DM, %": 48.3,
+                              "3+ prior lines, %": np.nan, "Median age, y": 60},
 })
-base_notes = {
-    "Zovega triplet (n=62)": SRCS["relayPR"] + "; 'pre-diabetic' as Relay defines it",
-    "Tersolisib triplet 60 mg (n=109)": SRCS["poster"] + "; eligibility allowed <=2 prior lines and CDK4/6i-naive patients",
-    "Zovega doublet 400 fed (n=60)": SRCS["esmo"] + "; pre-DM = BMI>=30 or HbA1c>=5.7%; chemo = chemo/ADC; 2+ prior lines 36.7%",
-}
 
 # ================= SAFETY =================
-# Triplet regimens, regimen level (%). Relay: treatment-related, n=62. Tersolisib 60 mg: treatment-related, N=109 (poster text box).
+# Regimen level (%). Relay triplet: deck slide 18 / release (treatment-related, n = 62). Tersolisib 60 mg triplet: poster safety text (treatment-related, N = 109).
 tol = pd.DataFrame({
     "Zovega triplet (n=62)":            {"Grade 3+ related AEs": 40, "Grade 3+ hyperglycemia": 0, "Grade 3+ ALT increased": np.nan,
-                                          "Dose reduced (PI3Ki)": 10, "Discontinued (PI3Ki)": 3},
+                                          "Dose reduced (PI3Ki)": 9.7, "Discontinued (PI3Ki)": 3.2},
     "Tersolisib triplet 60 mg (N=109)": {"Grade 3+ related AEs": 63, "Grade 3+ hyperglycemia": 0, "Grade 3+ ALT increased": 5,
                                           "Dose reduced (PI3Ki)": 6, "Discontinued (PI3Ki)": round(100 / 109, 1)},
 })
-# PI3K class effects, any grade (%). Zovegalisib DOUBLET treatment-related AEs (n=60, ESMO slide 10; ALT/AST not among those >=15%).
-# Tersolisib TRIPLET 60 mg all-cause TEAEs pooled over partners from poster Table 2 counts (n=109).
-t60 = {"Hyperglycemia": 10 + 6 + 5, "Diarrhea": 16 + 7 + 30, "Stomatitis": 14 + 3 + 2, "Rash": 3 + 3 + 4,
-       "ALT/AST increased": 9 + 5 + 6, "Neutropenia": 45 + 17 + 16}
+# Per event, triplet vs triplet (% any grade / grade 3+).
+# Relay: treatment-related AEs in >=15% (deck slide 18, n = 62); stomatitis and ALT/AST are not in that table (so < 15%).
+# Tersolisib 60 mg: all-cause TEAEs summed over the three partners from poster Table 2 counts (n = 109).
+ev = ["Diarrhea", "Neutropenia", "Fatigue", "Rash", "Nausea", "Hyperglycemia", "Stomatitis", "ALT/AST increased"]
+t_any = {"Diarrhea": 16 + 7 + 30, "Neutropenia": 45 + 17 + 16, "Fatigue": 16 + 6 + 9, "Rash": 3 + 3 + 4, "Nausea": 14 + 10 + 17,
+         "Hyperglycemia": 10 + 6 + 5, "Stomatitis": 14 + 3 + 2, "ALT/AST increased": 9 + 5 + 6}
+t_g3 = {"Diarrhea": 0 + 0 + 4, "Neutropenia": 35 + 16 + 10, "Fatigue": 1 + 1 + 1, "Rash": 0, "Nausea": 0 + 0 + 1,
+        "Hyperglycemia": 0, "Stomatitis": 0, "ALT/AST increased": 1 + 2 + 2}
 cls = pd.DataFrame({
-    "Zovega doublet, related (n=60)": {"Hyperglycemia": 43, "Diarrhea": 57, "Stomatitis": 8, "Rash": 8, "ALT/AST increased": np.nan, "Neutropenia": np.nan},
-    "Tersolisib triplet 60 mg, all-cause (n=109)": {k: round(100 * v / 109, 1) for k, v in t60.items()},
-})
-cls_g3 = pd.DataFrame({
-    "Zovega doublet, related (n=60)": {"Hyperglycemia": 8, "Diarrhea": 3, "Stomatitis": 0, "Rash": 2, "ALT/AST increased": np.nan, "Neutropenia": np.nan},
-    "Tersolisib triplet 60 mg, all-cause (n=109)": {"Hyperglycemia": 0, "Diarrhea": round(100 * 4 / 109, 1), "Stomatitis": 0, "Rash": 0,
-                                                    "ALT/AST increased": round(100 * (1 + 2 + 2) / 109, 1), "Neutropenia": round(100 * (35 + 16 + 10) / 109, 1)},
-})
-# ALT/AST increased by CDK4/6i partner, tersolisib 60 mg (any grade / grade >=3, %): palbo 18/2, ribo 22/9, abema 17/6
+    "zov_any": {"Diarrhea": 58, "Neutropenia": 48, "Fatigue": 42, "Rash": 34, "Nausea": 26, "Hyperglycemia": 23, "Stomatitis": np.nan, "ALT/AST increased": np.nan},
+    "zov_g3":  {"Diarrhea": 7, "Neutropenia": 26, "Fatigue": 3, "Rash": 7, "Nausea": 2, "Hyperglycemia": 0, "Stomatitis": np.nan, "ALT/AST increased": np.nan},
+    "ter_any": {k: round(100 * v / 109, 1) for k, v in t_any.items()},
+    "ter_g3":  {k: round(100 * v / 109, 1) for k, v in t_g3.items()},
+}).loc[ev]
+zov_doublet_hyper = (43, 8)                                          # zovegalisib + fulv 400 mg fed: hyperglycemia any / grade 3 (ESMO slide 10)
 
 print("Tersolisib triplet ORR by cohort (poster Fig 4):"); print(coh.to_string(index=False))
 print("\nPooled:"); print(pool.to_string())
 print("\nRelay triplet vs tersolisib triplet:"); print(h2h.to_string(index=False))
 print("\nDoublets:"); print(dbl.to_string(index=False))
+print("\nKinase vs non-kinase (zovegalisib):"); print(kin[["regimen", "dose_cut", "k_x", "k_n", "k_orr", "nk_x", "nk_n", "nk_orr", "fisher_p"]].to_string(index=False))
 print("\nBaseline:"); print(base.to_string())
 print("\nTriplet tolerability, %:"); print(tol.to_string())
-print("\nClass effects, any grade %:"); print(cls.to_string()); print("\nGrade >=3 %:"); print(cls_g3.to_string())
+print("\nTriplet side effects, % (zovegalisib related; tersolisib all-cause):"); print(cls.to_string())
 
-# %% [markdown]
-# ## 2. Source screenshots
-# Lilly's SABCS listing; Relay's triplet release; Relay's ESMO TAT 2026 slides; the Lilly SABCS 2026 poster; and the earlier PIKALO-1 abstract.
+# ==============================================================================
+# ## Figure 1. Triplet response rates
+#
+# Sources first: Relay's triplet press release, and the tersolisib poster's response figure.
+# ==============================================================================
 
-# %%
 plt.close("all")                                                     # start with no open pictures
-show_source("lilly_sabcs2026_pr.png", "Lilly press release, 23 Nov 2026 (BioSpace copy): SABCS 2026 tersolisib triplet poster P5-10-15, Friday 11 Dec.", 5.5)
-show_source("relay_triplet_pr2.png", "Relay Therapeutics press release, 27 Apr 2026 (Investing News copy): triplet baseline, safety and response rate.", 5.5)
+show_source("relay_triplet_pr2.png", "Relay Therapeutics press release, 27 Apr 2026: triplet ORR 15/34 (the deck, slide 16, adds that 2 of the 15 were unconfirmed).", 5.5)
+show_source("terso_sabcs26_p11_orr.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4: ORR by cohort (confirmed + unconfirmed; unconfirmed counts in footnotes), cutoff 25 Sep 2026.", 8.0)
 
-# %% [markdown]
-# #### `Sources 2: Relay ESMO TAT 2026 slides (zovegalisib + fulvestrant baseline, response, side effects)`
+# ==============================================================================
+# #### `Figure 1: triplet ORR (reported rates with exact 95% CI only; check against Relay's
+# reported CI)`
+# ==============================================================================
 
-# %%
-plt.close("all")                                                     # start with no open pictures
-show_source("relay_esmo_tat_slide6_baseline.png", "Varkaris et al., ESMO TAT 2026, slide 6: zovegalisib + fulvestrant baseline (400 mg BID fed, n = 60).")
-show_source("relay_esmo_tat_slide8_orr.png", "Varkaris et al., ESMO TAT 2026, slide 8: zovegalisib + fulvestrant confirmed response rate, 15/35.")
-show_source("relay_esmo_tat_slide10_traes.png", "Varkaris et al., ESMO TAT 2026, slide 10: zovegalisib + fulvestrant drug-related side effects in 15% or more (ALT/AST not among them).")
-
-# %% [markdown]
-# #### `Sources 3: Lilly SABCS 2026 tersolisib poster (response by cohort, baseline, side effects)`
-
-# %%
-plt.close("all")                                                     # start with no open pictures
-show_source("terso_sabcs26_p11_orr.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4: response rate by cohort and dose, with median follow-up (cutoff 25 Sep 2026; ORR includes unconfirmed).", 8.0)
-show_source("terso_sabcs26_p6_baseline.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 1: patient characteristics by CDK4/6 inhibitor partner.", 8.0)
-show_source("terso_sabcs26_p9_safety.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2: side effects by CDK4/6 inhibitor partner.", 8.0)
-
-# %% [markdown]
-# #### `Sources 4: earlier tersolisib data cut (PIKALO-1, Miami 2026 abstract)`
-
-# %%
-plt.close("all")                                                     # start with no open pictures
-show_source("terso_miami2026.png", "PIKALO-1, Miami Breast Cancer Conference 2026, abstract 98 (CancerNetwork): all 121 patients, cutoff 8 Jul 2025.", 6.0)
-show_source("terso_miami2026_table.png", "Same abstract, efficacy table: triplet 4/17 responders, all 4 unconfirmed at the time.", 6.5)
-
-# %% [markdown]
-# ## 3. Efficacy
-# ### 3a. Triplets head to head
-# This tests the email's claim directly. It uses the poster's real denominators and shows both confirmed and all responses, plus the single most mature tersolisib cohort.
-
-# %%
-# Chart: dot and range (project style for estimates): dot = ORR, thick bar = 80% interval, thin line = 95% interval.
-# Why: each row is one estimate with its uncertainty; alternatives would be bars (hide the uncertainty) or a table.
-style()                                                              # project style
+# Chart: dot with its 95% confidence interval: dot = reported ORR, line = exact 95% CI (Clopper-Pearson).
+# Why: each row is one reported rate; the line shows how much a rate from this many patients can move.
+plt.close("all"); style()                                            # project style
+lo, hi = ci(15, 35); assert (round(lo, 1), round(hi, 1)) == (26.3, 60.6)   # same method as Relay's reported 95% CI on ESMO TAT slide 8
 # Methods: fig1_triplet_orr.png
-# 1. Relay triplet: 15/34 responders (27 Apr 2026 release); 38% of the 34 confirmed per the Guggenheim email, i.e. 13.
+# 1. Relay triplet: 15/34 responders, of which 2 unconfirmed (Relay triplet deck, 27 Apr 2026, slide 16 and footnote), so 13/34 confirmed.
 # 2. Tersolisib triplet: responders summed over the SABCS 2026 poster's four cohorts (Figure 4, cutoff 25 Sep 2026), at 60 mg and at all doses; confirmed = responders minus the unconfirmed responses in the poster's footnotes.
 # 3. Last row: the single most mature tersolisib cohort (PIKALO-1 with palbociclib, 60 mg, median follow-up 9.3 months).
-# 4. Intervals are exact (Clopper-Pearson) 80% (thick) and 95% (thin) intervals; p-values in the caption are two-sided Fisher exact tests against Relay.
+# 4. Lines are exact (Clopper-Pearson) 95% confidence intervals, the method that reproduces Relay's reported 26.3-60.6% for 15/35; p-values in the caption are two-sided Fisher exact tests against Relay.
 P1P = coh[(coh.cohort == "PIKALO-1 palbociclib") & (coh.dose == "60 mg")].iloc[0]   # most mature tersolisib cohort
 rows = [  # label, responders, n, colour key, confirmed?
     ("Zovegalisib + atirmociclib + fulv\nconfirmed (13/34)", 13, 34, "zov3", True),
@@ -310,10 +351,9 @@ rows = [  # label, responders, n, colour key, confirmed?
 fig, ax = plt.subplots(figsize=(5.15, 4.1))                          # width chosen so the saved chart fits 6.5 in with labels
 for i, (lab, x, n, ck, conf) in enumerate(rows):
     y = len(rows) - 1 - i                                            # first row at the top
-    pct = 100 * x / n                                                # the ORR
-    lo95, hi95 = ci(x, n, 0.95); lo80, hi80 = ci(x, n, 0.80)         # 95% and 80% exact intervals
-    ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.0, solid_capstyle="butt")   # thin line: 95%
-    ax.plot([lo80, hi80], [y, y], color=COL[ck], lw=4.0, solid_capstyle="butt")   # thick bar: 80%
+    pct = 100 * x / n                                                # the reported ORR
+    lo95, hi95 = ci(x, n, 0.95)                                      # exact 95% CI
+    ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.4, solid_capstyle="butt")   # 95% CI
     ax.plot(pct, y, "o", ms=7, mec=COL[ck], mfc=COL[ck] if conf else "white", mew=1.6, zorder=3)  # the ORR
     ax.text(hi95 + 1.2, y, f"{pct:.0f}%", va="center", fontsize=7, color=TXT[ck])  # direct value label
 ax.axhline(0.5, color=BACK, lw=0.8, ls="--")                         # separates the single cohort from pooled rows
@@ -322,44 +362,54 @@ for t, r in zip(ax.get_yticklabels(), rows[::-1]):
     t.set_color(TXT[r[3]])                                           # row labels in their regimen colour
 ax.set_xlim(0, 75); ax.set_ylim(-0.6, len(rows) - 0.4)
 ax.grid(axis="y", visible=False)                                     # vertical gridlines only
-ax.set_xlabel("Objective response rate, %")
+ax.set_xlabel("Objective response rate, % (line: exact 95% CI)")
 ax.plot([], [], "o", mfc=NOTE, mec=NOTE, label="confirmed"); ax.plot([], [], "o", mfc="white", mec=NOTE, label="all responses")
 ax.legend(loc="upper left", fontsize=7, handlelength=1)
 p = dict(zip(zip(h2h.basis, h2h["tersolisib dose"]), h2h["Fisher p"]))  # Fisher p-values from the source table
 assert (p[("confirmed", "60 mg")], p[("incl. unconfirmed", "60 mg")]) == (0.098, 0.074)  # numbers quoted in the caption
 legend = (f"**Figure 1. Pooled, the zovegalisib triplet's response rate is 12 to 18 points above tersolisib's, but no comparison "
-          f"reaches p < 0.05, and tersolisib's most mature cohort is 5 points behind.** Each dot is an objective response rate "
-          f"(ORR); the thick bar is its exact 80% interval and the thin line its exact 95% interval. Filled dots count confirmed "
-          f"responses only; open dots also count unconfirmed responses. Plum: zovegalisib + atirmociclib + fulvestrant "
-          f"(n = 34 evaluable, median follow-up 7.4 months). Gold: tersolisib + endocrine therapy + a CDK4/6 inhibitor, pooled "
-          f"over its four cohorts at the 60 mg Phase 3 dose (n = 70) and at all doses 20 to 100 mg (n = 191); below the dashed "
-          f"line, the single most mature cohort (PIKALO-1 with palbociclib at 60 mg, n = 21, median follow-up 9.3 months). "
-          f"Fisher exact p against Relay: confirmed {p[('confirmed', '60 mg')]:.3f} (60 mg) and {p[('confirmed', 'all doses')]:.3f} "
-          f"(all doses); all responses {p[('incl. unconfirmed', '60 mg')]:.3f} and {p[('incl. unconfirmed', 'all doses')]:.3f}.")
+          f"reaches p < 0.05, and tersolisib's most mature cohort is 5 points behind.** Each dot is a reported objective response "
+          f"rate (ORR) with responders/evaluable patients in the label; the line is its exact 95% confidence interval (Clopper-Pearson, "
+          f"the method behind Relay's reported 26.3% to 60.6% for 15/35). Filled dots count confirmed responses only; open dots also "
+          f"count unconfirmed responses. Plum: zovegalisib + atirmociclib + fulvestrant (n = 34 evaluable, median follow-up 7.4 "
+          f"months). Gold: tersolisib + endocrine therapy + a CDK4/6 inhibitor, pooled over its four cohorts at the 60 mg Phase 3 "
+          f"dose (n = 70) and at all doses 20 to 100 mg (n = 191); below the dashed line, the single most mature cohort (PIKALO-1 "
+          f"with palbociclib at 60 mg, n = 21, median follow-up 9.3 months). Fisher exact p against Relay: confirmed "
+          f"{p[('confirmed', '60 mg')]:.3f} (60 mg) and {p[('confirmed', 'all doses')]:.3f} (all doses); all responses "
+          f"{p[('incl. unconfirmed', '60 mg')]:.3f} and {p[('incl. unconfirmed', 'all doses')]:.3f}.")
 show_plot(fig, "fig1_triplet_orr", legend,
-          "Relay press release, 27 Apr 2026 (15/34); Guggenheim email, 8 Dec 2026 (38% confirmed); Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 and footnotes.")
+          "Relay triplet deck, 27 Apr 2026, slide 16 and footnote (15/34, 2 unconfirmed); Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 and footnotes.")
 plt.close(fig)
 
-# %% [markdown]
-# ### 3b. Doublets: the PI3K drug without a CDK partner
-# The triplets differ in their CDK partner: atirmociclib vs mostly palbociclib. The fulvestrant doublets are the cleaner read on the two PI3K inhibitors themselves.
+# ==============================================================================
+# ## Figure 2. Doublets: each PI3K inhibitor with fulvestrant alone
+#
+# Sources first: ESMO TAT 2026 slide 8 (zovegalisib) and the PIKALO-1 Miami 2026 table
+# (tersolisib).
+# ==============================================================================
 
-# %%
-# Chart: dot and range, as Figure 1. Why: the doublets (PI3K inhibitor + fulvestrant, no CDK partner) isolate the PI3K drug.
-style()                                                              # project style
+plt.close("all")                                                     # start with no open pictures
+show_source("relay_esmo_tat_slide8_orr.png", "Varkaris et al., ESMO TAT 2026, slide 8: zovegalisib 400 mg BID fed + fulvestrant, confirmed ORR 15/35.")
+show_source("terso_miami2026_table.png", "PIKALO-1, Miami 2026 abstract 98, efficacy table: tersolisib + fulvestrant 7/25 (2 unconfirmed); the ASCO 2026 update (11/31) is cited from its abstract text.", 6.5)
+
+# ==============================================================================
+# #### `Figure 2: doublet ORR (reported rates with exact 95% CI only)`
+# ==============================================================================
+
+# Chart: dot with its 95% confidence interval, as Figure 1. Why: the doublets (PI3K inhibitor + fulvestrant, no CDK partner) isolate the PI3K drug.
+plt.close("all"); style()                                            # project style
 # Methods: fig2_doublet_orr.png
-# 1. Zovegalisib + fulvestrant: confirmed responders at 400 mg BID fed (Varkaris, ESMO TAT 2026, slide 8: 15/35) and 600 mg BID fasted (Relay ASCO 2025 release: 12/31).
+# 1. Zovegalisib + fulvestrant: confirmed responders at 400 mg BID fed (Varkaris, ESMO TAT 2026, slide 8: 15/35, reported 95% CI 26.3-60.6%) and 600 mg BID fasted (Relay ASCO 2025 release: 12/31).
 # 2. Tersolisib + fulvestrant: responders in the PIKALO-1 abstracts (ASCO 2026: 11/31, confirmation not stated; Miami 2026, cutoff Jul 2025: 7/25 incl. 2 unconfirmed).
-# 3. Intervals are exact (Clopper-Pearson) 80% (thick) and 95% (thin) intervals.
+# 3. Lines are exact (Clopper-Pearson) 95% confidence intervals.
 rows2 = [(f"{r.regimen}\n{r.basis} ({r.x}/{r.n}, {r.cut})", r.x, r.n, "zov2" if r.regimen.startswith("Zov") else "ter2",
           r.basis == "confirmed") for r in dbl.itertuples()]
 fig, ax = plt.subplots(figsize=(5.15, 2.9))                          # four rows
 for i, (lab, x, n, ck, conf) in enumerate(rows2):
     y = len(rows2) - 1 - i                                           # first row at the top
-    pct = 100 * x / n                                                # the ORR
-    lo95, hi95 = ci(x, n, 0.95); lo80, hi80 = ci(x, n, 0.80)         # 95% and 80% exact intervals
-    ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.0, solid_capstyle="butt")   # thin line: 95%
-    ax.plot([lo80, hi80], [y, y], color=COL[ck], lw=4.0, solid_capstyle="butt")   # thick bar: 80%
+    pct = 100 * x / n                                                # the reported ORR
+    lo95, hi95 = ci(x, n, 0.95)                                      # exact 95% CI
+    ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.4, solid_capstyle="butt")   # 95% CI
     ax.plot(pct, y, "o", ms=7, mec=COL[ck], mfc=COL[ck] if conf else "white", mew=1.6, zorder=3)  # the ORR
     ax.text(hi95 + 1.2, y, f"{pct:.0f}%", va="center", fontsize=7, color=TXT[ck])  # direct value label
 ax.set_yticks(range(len(rows2))); ax.set_yticklabels([r[0] for r in rows2][::-1])
@@ -367,32 +417,45 @@ for t, r in zip(ax.get_yticklabels(), rows2[::-1]):
     t.set_color(TXT[r[3]])                                           # row labels in their regimen colour
 ax.set_xlim(0, 80); ax.set_ylim(-0.6, len(rows2) - 0.4)
 ax.grid(axis="y", visible=False)                                     # vertical gridlines only
-ax.set_xlabel("Objective response rate, %")
+ax.set_xlabel("Objective response rate, % (line: exact 95% CI)")
 ax.plot([], [], "o", mfc=NOTE, mec=NOTE, label="confirmed"); ax.plot([], [], "o", mfc="white", mec=NOTE, label="incl. unconfirmed\nor not stated")
 ax.legend(loc="lower right", fontsize=7, handlelength=1)
 gap = round(dbl.orr.iloc[0] - dbl.orr.iloc[2], 1)                    # latest zovegalisib minus latest tersolisib
 assert gap == 7.4                                                    # number quoted in the caption
 legend = (f"**Figure 2. With fulvestrant alone, zovegalisib's response rate is about {gap:.0f} points above tersolisib's, "
-          f"a smaller gap than the 12 to 18 points between the triplets.** Dots, thick bars and thin lines as in Figure 1 (ORR, "
-          f"exact 80% and 95% intervals). Light plum: zovegalisib + fulvestrant at the Phase 3 dose (400 mg twice daily with food, "
-          f"n = 35, confirmed) and at 600 mg twice daily fasted (n = 31, confirmed); both in patients who had a CDK4/6 inhibitor "
-          f"before. Light gold: tersolisib + fulvestrant (n = 31 at ASCO 2026, confirmation not stated; n = 25 at the July 2025 "
-          f"cutoff, including 2 unconfirmed responses). The comparison is across trials with different populations and follow-up.")
+          f"a smaller gap than the 12 to 18 points between the triplets.** Dots: reported ORR; lines: exact 95% confidence "
+          f"intervals, as in Figure 1. Light plum: zovegalisib + fulvestrant at the Phase 3 dose (400 mg twice daily with food, "
+          f"n = 35, confirmed; Relay reports 42.9%, 95% CI 26.3% to 60.6%) and at 600 mg twice daily fasted (n = 31, confirmed); "
+          f"both in patients who had a CDK4/6 inhibitor before. Light gold: tersolisib + fulvestrant (n = 31 at ASCO 2026, "
+          f"confirmation not stated; n = 25 at the July 2025 cutoff, including 2 unconfirmed responses). The comparison is across "
+          f"trials with different populations and follow-up.")
 show_plot(fig, "fig2_doublet_orr", legend,
           "Varkaris et al., ESMO TAT 2026, slide 8; Relay press release, ASCO 2025; PIKALO-1, ASCO 2026 abstract 1072 (efficacy table); PIKALO-1, Miami Breast Cancer Conference 2026 abstract 98 (Table).")
 plt.close(fig)
 
-# %% [markdown]
-# ### 3c. Follow-up
-# Responses accrue with time, and confirmation needs a second scan. Cohorts with short follow-up therefore pull a pooled rate down.
+# ==============================================================================
+# ## Figure 3. Response against follow-up
+#
+# Sources first: the poster's table with median follow-up per cohort, and its footnote with the
+# unconfirmed responses.
+# ==============================================================================
 
-# %%
+plt.close("all")                                                     # start with no open pictures
+_p = Image.open(SHOTS / "terso_sabcs26_p11_orr.png"); _w, _h = _p.size  # full poster page
+_p.crop((0, int(0.15 * _h), _w, int(0.42 * _h))).save(SHOTS / "terso_sabcs26_p11_table.png")   # the table: ORR, DCR, median follow-up
+show_source("terso_sabcs26_p11_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table: ORR, DCR and median follow-up by cohort and dose.", 8.0)
+show_source("terso_sabcs26_p11_footnote.png", "Same poster, Figure 4 footnote: ORR counts unconfirmed responses; unconfirmed counts per cohort (superscripts); data cutoff 25 Sep 2026.", 8.0)
+
+# ==============================================================================
+# #### `Figure 3: ORR against median follow-up`
+# ==============================================================================
+
 # Chart: scatter of ORR against median follow-up, one point pair per cohort (filled = confirmed, open = all responses).
 # Why: responses accrue with time, so cohorts with short follow-up drag a pooled rate down; a table would hide the trend.
-style()                                                              # project style
+plt.close("all"); style()                                            # project style
 # Methods: fig3_orr_vs_followup.png
 # 1. Each tersolisib 60 mg triplet cohort from the SABCS 2026 poster (Figure 4, cutoff 25 Sep 2026) is placed at its median follow-up; open circles count all responses, filled circles confirmed only (responders minus the unconfirmed in the poster's footnotes).
-# 2. Relay's triplet (27 Apr 2026 release; 38% confirmed per the Guggenheim email) is placed at its 7.4-month median follow-up.
+# 2. Relay's triplet (deck slide 16: 15/34, 2 unconfirmed) is placed at its 7.4-month median follow-up (deck slide 20).
 c60 = coh[coh.dose == "60 mg"]                                       # Phase 3 dose cohorts
 short = {"PIKALO-1 palbociclib": "PIKALO-1 palbo", "PIKALO-2 palbociclib": "PIKALO-2 palbo",
          "PIKALO-1 ribociclib": "PIKALO-1 ribo", "PIKALO-1 abemaciclib": "PIKALO-1 abema"}   # short cohort names
@@ -422,68 +485,107 @@ legend = ("**Figure 3. Tersolisib cohorts with longer follow-up have higher resp
           "Plum: zovegalisib + atirmociclib + fulvestrant (n = 34). The x-axis is each cohort's median follow-up; Relay gives "
           "median follow-up of the whole triplet group (7.4 months).")
 show_plot(fig, "fig3_orr_vs_followup", legend,
-          "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table and footnotes; Relay press release, 27 Apr 2026; Guggenheim email, 8 Dec 2026.")
+          "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table and footnotes; Relay triplet deck, 27 Apr 2026, slides 16 and 20.")
 plt.close(fig)
 
-# %% [markdown]
-# ### 3d. Did tersolisib's response rate get worse?
-# The same measure (all responses) at each data cut that published counts.
+# ==============================================================================
+# ## Figure 4. The 21% against 24% to 32%
+#
+# Sources first: the July 2025 data cut (Miami 2026) and the SABCS 2026 table.
+# ==============================================================================
 
-# %%
-# Chart: dot and range per data cut (project style); dashed labelled reference lines for Relay's triplet.
-# Why: answers whether tersolisib's ORR "got worse"; a line chart would wrongly imply the same patients over time.
-style()                                                              # project style
+plt.close("all")                                                     # start with no open pictures
+show_source("terso_miami2026.png", "PIKALO-1, Miami Breast Cancer Conference 2026, abstract 98 (cutoff 8 Jul 2025): triplet 4/17, all 4 unconfirmed (table); ASCO 2026 abstract 1072 (13/48) is cited from its text.", 6.0)
+show_source("terso_sabcs26_p11_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 table (cutoff 25 Sep 2026): 60 mg 18/70 responders in all; 3 unconfirmed per the footnote, so 15/70 confirmed.", 8.0)
+
+# ==============================================================================
+# #### `Figure 4: tersolisib triplet ORR across data cuts (reported rates, 95% CI only),
+# highlighting 21% vs 24-32%`
+# ==============================================================================
+
+# Chart: reported ORR per data cut with its 95% CI, a shaded band for the 24-32% all-response range, the confirmed-only
+# points beside them, and a highlighted call-out on the 21%. Why: shows that the 21% and the 24-32% measure different things.
+plt.close("all"); style()                                            # project style
 # Methods: fig4_terso_orr_by_cut.png
 # 1. Tersolisib triplet ORR counting all responses at each data cut that published counts: Miami 2026 abstract (cutoff Jul 2025, all doses), ASCO 2026 abstract (all doses, confirmation not stated), SABCS 2026 poster at 60 mg and at all doses (cutoff 25 Sep 2026).
-# 2. Dots are the ORR; thick bars exact 80% and thin lines exact 95% (Clopper-Pearson) intervals.
-# 3. Dashed lines: Relay's triplet ORR, 44% all responses (15/34) and 38% confirmed (13/34, per the Guggenheim email).
+# 2. Confirmed-only rates at SABCS 2026 = responders minus the unconfirmed responses in the poster's footnotes (15/70 at 60 mg; 49/191 at all doses).
+# 3. Lines are exact (Clopper-Pearson) 95% confidence intervals; the shaded band spans the lowest to highest all-response rate.
+# 4. Dashed lines: Relay's triplet ORR, 44% all responses (15/34) and 38% confirmed (13/34), from its deck (slide 16 and footnote).
 fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))                       # project chart size
 labels = ["Miami 2026\n(cutoff Jul 2025)", "ASCO 2026", "SABCS 2026\n60 mg", "SABCS 2026\nall doses"]   # x categories
+allr = [100 * r.x / r.n for r in cuts.itertuples()]                  # all-response ORR at each cut
+ax.axhspan(min(allr), max(allr), color=GOLD_PALE, lw=0, zorder=0)    # band: 24-32%
+ax.text(2.42, min(allr) - 1.2, f"Band: all responses,\n{min(allr):.0f}% to {max(allr):.0f}% at every data cut",
+        fontsize=7, color=GOLD_DARK, va="top", ha="left", fontweight="bold")  # band label, in clear space
 for i, r in enumerate(cuts.itertuples()):
-    pct = 100 * r.x / r.n                                            # the ORR
-    lo95, hi95 = ci(r.x, r.n, 0.95); lo80, hi80 = ci(r.x, r.n, 0.80) # exact intervals
-    ax.plot([i, i], [lo95, hi95], color=COL["ter3"], lw=1.0)         # thin line: 95%
-    ax.plot([i, i], [lo80, hi80], color=COL["ter3"], lw=4.0, solid_capstyle="butt")  # thick bar: 80%
+    pct = 100 * r.x / r.n                                            # the reported ORR
+    lo95, hi95 = ci(r.x, r.n, 0.95)                                  # exact 95% CI
+    ax.plot([i, i], [lo95, hi95], color=COL["ter3"], lw=1.4)         # 95% CI
     ax.plot(i, pct, "o", ms=7, mec=COL["ter3"], mfc="white", mew=1.6, zorder=3)      # ORR (all responses)
-    ax.text(i + 0.08, pct, f"{pct:.0f}%  ({r.x}/{r.n})", fontsize=7, color=TXT["ter3"], va="center")  # value label
+    ax.text(i - 0.08, pct, f"{pct:.0f}%  ({r.x}/{r.n})", fontsize=7, color=TXT["ter3"], va="center", ha="right")  # value label
+    if r.cut in cuts_conf:                                           # confirmed-only rate beside it
+        cx, cn = cuts_conf[r.cut]; cp = 100 * cx / cn
+        ax.plot(i + 0.22, cp, "o", ms=7, mec=COL["ter3"], mfc=COL["ter3"], mew=1.6, zorder=3)
+        ax.plot([i, i + 0.22], [pct, cp], color=COL["ter3"], lw=0.6, ls=":")   # same patients, two counting rules
+c21 = 100 * cuts_conf["SABCS '26, 60 mg"][0] / cuts_conf["SABCS '26, 60 mg"][1]
+ax.annotate(f"{c21:.0f}% = confirmed responses only (15/70)\nSame 70 patients, all responses: 26%",
+            xy=(2.22, c21), xytext=(2.45, 8), fontsize=7, color=CRIMSON, fontweight="bold", ha="left", va="center",
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=CRIMSON, lw=0.9))     # the highlight
 for v, lab in [(44.1, "Zovegalisib triplet, all responses 44%"), (38.2, "Zovegalisib triplet, confirmed 38%")]:
     ax.axhline(v, color=PLUM, lw=0.9, ls="--")                       # dashed reference line
-    ax.text(1.12, v + 0.8, lab, fontsize=7, color=PLUM, ha="left", va="bottom")  # its label, in clear space
+    ax.text(1.12, v + 0.8, lab, fontsize=7, color=PLUM, ha="left", va="bottom")  # its label
+ax.plot([], [], "o", mfc="white", mec=COL["ter3"], label="all responses"); ax.plot([], [], "o", mfc=COL["ter3"], mec=COL["ter3"], label="confirmed only")
+ax.legend(loc="upper right", fontsize=7, handlelength=1)
 ax.set_xticks(range(len(cuts))); ax.set_xticklabels(labels)
-ax.set_xlim(-0.4, 3.6); ax.set_ylim(0, 60)
+ax.set_xlim(-0.8, 3.75); ax.set_ylim(0, 60)
 ax.grid(axis="x", visible=False)                                     # horizontal gridlines only
-ax.set_ylabel("Tersolisib triplet ORR, % (all responses)")
-assert [round(100 * r.x / r.n) for r in cuts.itertuples()] == [24, 27, 26, 32]   # values quoted in the caption
-legend = ("**Figure 4. Counting all responses, the tersolisib triplet's response rate has stayed at 24% to 32% across data cuts; "
-          "the 21% in the email counts confirmed responses only.** Each dot is the objective response rate counting confirmed "
-          "and unconfirmed responses (ASCO 2026 did not say); the thick bar is the exact 80% interval and the thin line the exact "
-          "95% interval; responders/evaluable patients in brackets. The first two cuts pool all doses (20 to 100 mg); SABCS 2026 is "
-          "shown at the 60 mg Phase 3 dose and at all doses. Dashed plum lines: the zovegalisib + atirmociclib + fulvestrant "
-          "triplet (n = 34), counting all responses (44%) and confirmed only (38%).")
+ax.set_ylabel("Tersolisib triplet ORR, % (line: exact 95% CI)")
+assert [round(x) for x in allr] == [24, 27, 26, 32] and round(c21) == 21   # values quoted in the caption
+legend = ("**Figure 4. The 21% is tersolisib's confirmed-only response rate; counting all responses, its triplet has held at 24% to "
+          "32% at every data cut, so the response rate did not 'get worse'.** Open dots: reported objective response rate counting "
+          "confirmed and unconfirmed responses (ASCO 2026 did not say which); filled dots beside the SABCS 2026 cuts: confirmed "
+          "responses only, in the same patients (15/70 at 60 mg; 49/191 at all doses). Lines: exact 95% confidence intervals; "
+          "responders/evaluable patients in brackets. The shaded band spans the all-response rates (24% to 32%). The first two cuts "
+          "pool all doses (20 to 100 mg). Dashed plum lines: the zovegalisib + atirmociclib + fulvestrant triplet (n = 34), counting "
+          "all responses (44%) and confirmed only (38%).")
 show_plot(fig, "fig4_terso_orr_by_cut", legend,
-          "PIKALO-1, Miami Breast Cancer Conference 2026 abstract 98 (Table); PIKALO-1, ASCO 2026 abstract 1072; Brunet et al., SABCS 2026 poster P5-10-15, Figure 4; Relay press release, 27 Apr 2026; Guggenheim email, 8 Dec 2026.")
+          "PIKALO-1, Miami Breast Cancer Conference 2026 abstract 98 (Table); PIKALO-1, ASCO 2026 abstract 1072; Brunet et al., SABCS 2026 poster P5-10-15, Figure 4 and footnotes; Relay triplet deck, 27 Apr 2026, slide 16.")
 plt.close(fig)
 
-# %% [markdown]
-# ## 4. Baseline characteristics
-# If Relay's patients were more pretreated, its higher response rate is more impressive. Tersolisib's triplet allowed at most 2 prior lines and CDK4/6-naive patients.
+# ==============================================================================
+# ## Figure 5. Baseline: who was treated
+#
+# Sources first: tersolisib poster Table 1, Relay's triplet release (deck slide 14 cited by text)
+# and ESMO TAT 2026 slide 6.
+# ==============================================================================
 
-# %%
+plt.close("all")                                                     # start with no open pictures
+show_source("terso_sabcs26_p6_baseline.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 1: tersolisib triplet baseline by CDK4/6 inhibitor partner.", 8.0)
+show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet baseline (the full table, deck slide 14, is cited from its text: prior CDK4/6i 95.2%, prior SERD 58.1%, prior chemo/ADC 29.0%, prior PI3K/AKT inhibitor 16.1%).", 5.5)
+show_source("relay_esmo_tat_slide6_baseline.png", "Varkaris et al., ESMO TAT 2026, slide 6: zovegalisib + fulvestrant baseline (400 mg BID fed, n = 60).")
+
+# ==============================================================================
+# #### `Figure 5: baseline characteristics (grouped bars), Relay triplet deck numbers`
+# ==============================================================================
+
 # Chart: grouped horizontal bars, % of patients per characteristic, one bar per regimen; 'n.r.' where a source is silent.
-# Why: shares of patients compare directly as bar lengths; a table (above) holds the same numbers.
+# Why: shares of patients compare directly as bar lengths; the table in Section 1 holds the same numbers.
 from matplotlib.patches import Patch                                 # legend swatches
-style()                                                              # project style
+plt.close("all"); style()                                            # project style
 # Methods: fig5_baseline.png
-# 1. Baseline values come from Relay's April 2026 triplet release (n=62), the tersolisib SABCS 2026 poster Table 1 (60 mg, n=109) and Relay's ESMO TAT 2026 slide 6 (zovegalisib + fulvestrant 400 mg BID fed, n=60).
-# 2. Tersolisib values at 60 mg are pooled across its three CDK4/6i partners by weighting each partner's reported percentage by its n (50, 23, 36); pre-DM or DM adds prediabetes and type 2 diabetes.
-# 3. Definitions differ by source: Relay's doublet counts pre-DM as BMI >= 30 or HbA1c >= 5.7%, and its 'chemo' includes ADC; tersolisib's 3+ prior lines is 0 because its eligibility allowed at most 2.
+# 1. Baseline values come from Relay's triplet deck (27 Apr 2026, slide 14, n = 62), the tersolisib SABCS 2026 poster Table 1 (60 mg, n = 109) and Relay's ESMO TAT 2026 slide 6 (zovegalisib + fulvestrant 400 mg BID fed, n = 60).
+# 2. Tersolisib values at 60 mg are pooled across its three CDK4/6i partners by weighting each partner's reported percentage by its n (50, 23, 36); prediabetes or diabetes adds prediabetes and type 2 diabetes.
+# 3. Definitions differ by source: chemotherapy includes ADC for Relay; Relay's doublet counts prediabetes as BMI >= 30 or HbA1c >= 5.7%; tersolisib's 3+ prior lines is 0 because its eligibility allowed at most 2.
 groups = [("Zovega triplet (n=62)", "Zovegalisib + atirmociclib + fulv (n = 62; median 2 prior lines)", "zov3"),
           ("Tersolisib triplet 60 mg (n=109)", "Tersolisib 60 mg + ET + CDK4/6i (n = 109; median 1 prior line)", "ter3"),
           ("Zovega doublet 400 fed (n=60)", "Zovegalisib + fulv, 400 mg BID fed (n = 60)", "zov2")]   # key, legend label, colour
-chars = ["Prior CDK4/6i, %", "Prior chemo, %", "3+ prior lines, %", "Prior SERD, %", "Visceral mets, %", "Pre-DM or DM, %"]
-names = {"Prior CDK4/6i, %": "Prior CDK4/6 inhibitor", "Prior chemo, %": "Prior chemotherapy", "3+ prior lines, %": "3 or more prior lines",
-         "Prior SERD, %": "Prior fulvestrant or SERD", "Visceral mets, %": "Visceral metastases", "Pre-DM or DM, %": "Prediabetes or diabetes"}
-fig, ax = plt.subplots(figsize=(5.4, 4.2))                           # six groups of three bars
+chars = ["Prior CDK4/6i, %", "Prior SERD, %", "Prior chemo, %", "Prior PI3K/AKT inhibitor, %", "3+ prior lines, %",
+         "Visceral mets, %", "Pre-DM or DM, %"]
+names = {"Prior CDK4/6i, %": "Prior CDK4/6 inhibitor", "Prior SERD, %": "Prior fulvestrant or SERD", "Prior chemo, %": "Prior chemotherapy or ADC",
+         "Prior PI3K/AKT inhibitor, %": "Prior PI3K or AKT inhibitor", "3+ prior lines, %": "3 or more prior lines",
+         "Visceral mets, %": "Visceral metastases", "Pre-DM or DM, %": "Prediabetes or diabetes"}
+fig, ax = plt.subplots(figsize=(5.4, 4.6))                           # seven groups of three bars
 h = 0.26                                                             # bar thickness
 for gi, (key, lab, ck) in enumerate(groups):
     for ri, ch in enumerate(chars):
@@ -499,33 +601,43 @@ ax.set_xlim(0, 112); ax.set_ylim(-0.55, len(chars) - 0.45)
 ax.grid(axis="y", visible=False)                                     # vertical gridlines only
 ax.set_xlabel("% of patients")
 ax.legend(handles=[Patch(color=COL[ck], label=lab) for _, lab, ck in groups], loc="upper center",
-          bbox_to_anchor=(0.4, -0.13), fontsize=7, ncol=1, handlelength=1, frameon=False)   # swatch per regimen
+          bbox_to_anchor=(0.4, -0.11), fontsize=7, ncol=1, handlelength=1, frameon=False)   # swatch per regimen
 assert (base.loc["Prior CDK4/6i, %", groups[1][0]], base.loc["Prior chemo, %", groups[1][0]]) == (63.4, 8.1)   # quoted below
-legend = ("**Figure 5. Relay's triplet patients were more heavily pretreated than Lilly's: all had a prior CDK4/6 inhibitor "
-          "(tersolisib 63%), 29% had chemotherapy (8%) and the median was 2 prior lines (1).** Bars show the % of patients with "
-          "each characteristic; 'n.r.' marks a value the source does not report. Dark plum: zovegalisib + atirmociclib + "
-          "fulvestrant triplet (n = 62). Gold: tersolisib 60 mg + endocrine therapy + a CDK4/6 inhibitor (n = 109), pooled over "
-          "palbociclib, ribociclib and abemaciclib by weighting each partner's % by its n; its eligibility allowed at most 2 prior "
-          "lines and CDK4/6-naive patients. Light plum, for context: zovegalisib + fulvestrant at the Phase 3 dose (n = 60), where "
-          "'prediabetes' is BMI at least 30 or HbA1c at least 5.7% and 'chemotherapy' includes antibody-drug conjugates.")
+legend = ("**Figure 5. Relay's triplet patients were more heavily pretreated than Lilly's: 95% had a prior CDK4/6 inhibitor "
+          "(tersolisib 63%), 58% prior fulvestrant or a SERD (35%), 29% chemotherapy or an ADC (8%), 16% a prior PI3K or AKT "
+          "inhibitor, and the median was 2 prior lines (1).** Bars show the % of patients with each characteristic; 'n.r.' marks a "
+          "value the source does not report. Dark plum: zovegalisib + atirmociclib + fulvestrant triplet (n = 62). Gold: tersolisib "
+          "60 mg + endocrine therapy + a CDK4/6 inhibitor (n = 109), pooled over palbociclib, ribociclib and abemaciclib by weighting "
+          "each partner's % by its n; its eligibility allowed at most 2 prior lines and CDK4/6-naive patients. Light plum, for "
+          "context: zovegalisib + fulvestrant at the Phase 3 dose (n = 60), where 'prediabetes' is BMI at least 30 or HbA1c at least "
+          "5.7%.")
 show_plot(fig, "fig5_baseline", legend,
-          "Relay press release, 27 Apr 2026; Brunet et al., SABCS 2026 poster P5-10-15, Table 1; Varkaris et al., ESMO TAT 2026, slide 6.")
+          "Relay triplet deck, 27 Apr 2026, slide 14; Brunet et al., SABCS 2026 poster P5-10-15, Table 1; Varkaris et al., ESMO TAT 2026, slide 6.")
 plt.close(fig)
 
-# %% [markdown]
-# ## 5. Safety
-# ### 5a. Triplets: regimen-level tolerability
-# The rates both companies report for their triplets, all treatment-related.
+# ==============================================================================
+# ## Figure 6. Triplet tolerability
+#
+# Sources first: the tersolisib poster's safety page and Relay's triplet release (deck slide 18
+# cited by text).
+# ==============================================================================
 
-# %%
+plt.close("all")                                                     # start with no open pictures
+show_source("terso_sabcs26_p9_safety.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text: tersolisib triplet side effects by partner (60 mg, N = 109).", 8.0)
+show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet safety (per-event rates, deck slide 18, are cited from its text).", 5.5)
+
+# ==============================================================================
+# #### `Figure 6: triplet tolerability, Relay vs tersolisib (grouped bars)`
+# ==============================================================================
+
 # Chart: grouped horizontal bars of regimen-level tolerability (% of patients), 'n.r.' where Relay is silent.
-# Why: five rates on one scale; the per-event table for tersolisib is in the poster screenshot (S11).
+# Why: five rates on one scale; per-event rates follow in Figure 7.
 from matplotlib.patches import Patch                                 # legend swatches
-style()                                                              # project style
+plt.close("all"); style()                                            # project style
 # Methods: fig6_triplet_tolerability.png
-# 1. Relay triplet (zovegalisib + atirmociclib + fulvestrant, n = 62): treatment-related rates from the 27 Apr 2026 release (grade 3+ related AEs 40%, grade 3 hyperglycemia 0%, zovegalisib reduced 6/62, stopped 2/62).
-# 2. Tersolisib triplet at 60 mg (n = 109): treatment-related rates from the SABCS 2026 poster's safety text (grade 3+ 69/109, ALT increased grade 3+ 5/109, hyperglycemia none grade 3+, tersolisib reduced 7/109, stopped 1/109).
-# 3. 'n.r.' marks a rate Relay does not report for the triplet.
+# 1. Relay triplet (zovegalisib + atirmociclib + fulvestrant, n = 62): treatment-related rates from its deck (27 Apr 2026, slide 18): grade 3+ related AEs 40%, grade 3 hyperglycemia 0%, zovegalisib reduced 6/62, stopped 2/62.
+# 2. Tersolisib triplet at 60 mg (n = 109): treatment-related rates from the SABCS 2026 poster's safety text: grade 3+ 69/109, ALT increased grade 3+ 5/109, hyperglycemia none grade 3+, tersolisib reduced 7/109, stopped 1/109.
+# 3. 'n.r.' marks a rate Relay does not report for the triplet (ALT is not among its side effects in 15% or more).
 metrics = list(tol.index)                                            # the five rates
 names6 = {"Grade 3+ related AEs": "Grade 3+ related side effects", "Grade 3+ hyperglycemia": "Grade 3+ hyperglycemia",
           "Grade 3+ ALT increased": "Grade 3+ ALT increase", "Dose reduced (PI3Ki)": "PI3K inhibitor dose reduced",
@@ -539,7 +651,7 @@ for gi, (key, lab, ck) in enumerate(grp6):
         y = len(metrics) - 1 - ri + (0.5 - gi) * h                   # Relay above, tersolisib below in each row
         v = tol.loc[m, key]
         if pd.isna(v):
-            ax.text(0.8, y, "n.r.", fontsize=7, color=TXT[ck], va="center")       # not reported
+            ax.text(0.8, y, "n.r. (below 15% any grade)", fontsize=7, color=TXT[ck], va="center")   # not reported
         else:
             ax.barh(y, max(v, 0.4), height=h, color=COL[ck], edgecolor="white", linewidth=0.5)  # bar (stub if zero)
             ax.text(v + 1.2, y, f"{v:.0f}%" if v >= 1 or v == 0 else "<1%", fontsize=7, color=TXT[ck], va="center")
@@ -550,42 +662,49 @@ ax.set_xlabel("% of patients")
 ax.legend(handles=[Patch(color=COL[ck], label=lab) for _, lab, ck in grp6], loc="lower right", fontsize=7, handlelength=1, frameon=False)
 assert (tol.iloc[0, 0], tol.iloc[0, 1], tol.iloc[2, 1]) == (40, 63, 5)   # numbers quoted in the caption
 legend = ("**Figure 6. As triplets, the zovegalisib regimen has fewer grade 3+ side effects (40% vs 63%, mostly neutropenia in "
-          "both), neither causes grade 3+ hyperglycemia, and tersolisib has 5% grade 3+ ALT increases; Relay does not report liver "
-          "enzymes for its triplet.** Bars show the % of patients; all rates are for side effects the investigators judged "
-          "treatment-related; 'n.r.' = not reported. Dark plum: zovegalisib + atirmociclib + fulvestrant (n = 62, median "
-          "third line, follow-up 7.4 months). Gold: tersolisib 60 mg + endocrine therapy + palbociclib, ribociclib or "
-          "abemaciclib (n = 109, median second line; median exposure about 4 to 6 months). Neutropenia is mainly the CDK4/6 "
-          "partner's effect: grade 3+ in 53% on tersolisib's triplets; Relay says it is the majority of its 40%, with no "
-          "febrile neutropenia.")
+          "both), neither causes grade 3+ hyperglycemia, and tersolisib has 5% grade 3+ ALT increases.** Bars show the % of "
+          "patients; all rates are for side effects the investigators judged treatment-related. Dark plum: zovegalisib + atirmociclib "
+          "+ fulvestrant (n = 62, median third line, follow-up 7.4 months); ALT increase is not among its side effects in 15% or "
+          "more of patients, so its grade 3+ rate is not reported. Gold: tersolisib 60 mg + endocrine therapy + palbociclib, "
+          "ribociclib or abemaciclib (n = 109, median second line; median exposure about 4 to 6 months). Neutropenia is mainly the "
+          "CDK partner's effect: grade 3+ in 26% on the zovegalisib triplet (CDK4-selective atirmociclib) and 53% on tersolisib's.")
 show_plot(fig, "fig6_triplet_tolerability", legend,
-          "Relay press release, 27 Apr 2026; Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text.")
+          "Relay triplet deck, 27 Apr 2026, slide 18; Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text.")
 plt.close(fig)
 
-# %% [markdown]
-# ### 5b. PI3K class side effects
-# Relay has not published per-event rates for its triplet, so its Phase 3 doublet is the closest per-event comparison. Tersolisib's rates count all causes and include the CDK partner's effects, which biases the comparison against tersolisib.
+# ==============================================================================
+# ## Figure 7. Triplet side effects, event by event
+#
+# Source first: the tersolisib poster's Table 2 by CDK4/6 partner (Relay's slide 18 is cited by
+# text).
+# ==============================================================================
 
-# %%
-# Chart: grouped horizontal bars, any grade (light) with the grade 3+ part (dark) drawn over it.
-# Why: the PI3K-specific side effects are what separate the two drugs; per-event rates for Relay's triplet are not published,
-# so its doublet is the closest per-event data; a table would also work.
+plt.close("all")                                                     # start with no open pictures
+_t = Image.open(SHOTS / "terso_sabcs26_p9_safety.png"); _w, _h = _t.size   # poster page 9
+_t.crop((0, int(0.12 * _h), int(0.77 * _w), int(0.86 * _h))).save(SHOTS / "terso_sabcs26_p9_table.png")   # Table 2 only
+show_source("terso_sabcs26_p9_table.png", "Brunet et al., SABCS 2026 poster P5-10-15, Table 2: side effects of any cause by CDK4/6 inhibitor partner (60 mg columns summed for Figure 7). Relay's per-event triplet rates (deck slide 18) are cited from its text.", 7.5)
+
+# ==============================================================================
+# #### `Figure 7: triplet side effects per event, zovegalisib vs tersolisib (any grade with grade
+# 3+ part)`
+# ==============================================================================
+
+# Chart: grouped horizontal bars, any grade (light) with the grade 3+ part (dark) drawn over it, triplet against triplet.
+# Why: per-event rates show where each regimen's burden lies; a table would also work.
 from matplotlib.patches import Patch                                 # legend swatches
-style()                                                              # project style
-# Methods: fig7_class_effects.png
-# 1. Zovegalisib: treatment-related side effects at 400 mg BID fed + fulvestrant (n = 60; Varkaris, ESMO TAT 2026, slide 10, grade 1-3 segments summed). ALT/AST increase is not among its side effects in 15% or more of patients, so it is drawn as a hatched outline to 15%.
-# 2. Tersolisib: side effects of any cause at 60 mg + endocrine therapy + CDK4/6 inhibitor (n = 109), summed over the three partners from the SABCS 2026 poster, Table 2.
+plt.close("all"); style()                                            # project style
+# Methods: fig7_triplet_side_effects.png
+# 1. Zovegalisib triplet: treatment-related side effects in 15% or more of 62 patients (Relay triplet deck, 27 Apr 2026, slide 18); stomatitis and ALT/AST increase are not in that table, so they are drawn as hatched outlines to 15%.
+# 2. Tersolisib 60 mg triplet: side effects of any cause, summed over palbociclib, ribociclib and abemaciclib from the SABCS 2026 poster, Table 2 (n = 109).
 # 3. Light bars are any grade, dark bars grade 3 or higher.
-ev = ["Hyperglycemia", "Diarrhea", "Stomatitis", "Rash", "ALT/AST increased"]   # PI3K class effects plus liver enzymes
-grp7 = [("Zovega doublet, related (n=60)", "zov", "Zovegalisib + fulv, 400 mg BID fed (n = 60), drug-related"),
-        ("Tersolisib triplet 60 mg, all-cause (n=109)", "ter", "Tersolisib 60 mg + ET + CDK4/6i (n = 109), any cause")]
 shade = {"zov": (PLUM_LIGHT, PLUM, PLUM), "ter": (GOLD, GOLD_MID, GOLD_DARK)}   # any-grade fill, grade 3+ fill, text
-fig, ax = plt.subplots(figsize=(5.3, 4.0))                           # project width, room for the legend below
+fig, ax = plt.subplots(figsize=(5.3, 4.6))                           # eight events
 h = 0.36                                                             # bar thickness
-for gi, (key, k, lab) in enumerate(grp7):
+for gi, k in enumerate(["zov", "ter"]):
     light, dark, txt = shade[k]
     for ri, e in enumerate(ev):
         y = len(ev) - 1 - ri + (0.5 - gi) * h                        # zovegalisib above, tersolisib below
-        v, v3 = cls.loc[e, key], cls_g3.loc[e, key]
+        v, v3 = cls.loc[e, f"{k}_any"], cls.loc[e, f"{k}_g3"]
         if pd.isna(v):
             ax.barh(y, 15, height=h, facecolor="none", edgecolor=light, hatch="////", linewidth=0.8)   # < 15%, not listed
             ax.text(16, y, "<15% (not listed)", fontsize=7, color=txt, va="center")
@@ -595,30 +714,90 @@ for gi, (key, k, lab) in enumerate(grp7):
             ax.barh(y, v3, height=h, color=dark, edgecolor="white", linewidth=0.5)           # grade 3+
         ax.text(v + 1.2, y, f"{v:.0f}%" + (f"  (grade 3+ {v3:.0f}%)" if v3 >= 1 else ""), fontsize=7, color=txt, va="center")
 ax.set_yticks(range(len(ev))); ax.set_yticklabels(ev[::-1])
-ax.set_xlim(0, 80); ax.set_ylim(-0.6, len(ev) - 0.4)
+ax.set_xlim(0, 90); ax.set_ylim(-0.6, len(ev) - 0.4)
 ax.grid(axis="y", visible=False)                                     # vertical gridlines only
 ax.set_xlabel("% of patients")
-ax.legend(handles=[Patch(color=PLUM_LIGHT, label=grp7[0][2]), Patch(color=GOLD, label=grp7[1][2]),
+ax.legend(handles=[Patch(color=PLUM_LIGHT, label="Zovegalisib + atirmociclib + fulv (n = 62), drug-related"),
+                   Patch(color=GOLD, label="Tersolisib 60 mg + ET + CDK4/6i (n = 109), any cause"),
                    Patch(color=NOTE, label="darker part of a bar: grade 3 or higher")],
-          loc="upper center", bbox_to_anchor=(0.4, -0.14), fontsize=7, handlelength=1, frameon=False)
-assert (cls.loc["Hyperglycemia"].tolist(), cls_g3.loc["Hyperglycemia"].tolist()) == ([43.0, 19.3], [8.0, 0.0])  # quoted below
-legend = ("**Figure 7. On the PI3K class side effects, tersolisib shows less hyperglycemia than zovegalisib (19% vs 43%; grade 3+ "
-          "0% vs 8%), more stomatitis, similar rash, and liver-enzyme rises that zovegalisib's doublet does not list.** Light bars: "
-          "% of patients with the side effect at any grade; dark part: grade 3 or higher. Plum: zovegalisib + fulvestrant at the "
-          "Phase 3 dose (n = 60, median 33 weeks on drug), counting only side effects judged drug-related; its ALT/AST rate is below "
-          "15% (hatched outline), as it is not among the side effects seen in 15% or more. Gold: tersolisib 60 mg in triplets "
-          "(n = 109, median 4 to 6 months on drug), counting side effects of any cause, which raises its rates; abemaciclib drives "
-          "most of its diarrhea (83% with abemaciclib vs 30 to 32% with the others). Relay has not published per-event rates for "
-          "its triplet, which had 0% grade 3 hyperglycemia at the lower, atirmociclib-boosted zovegalisib dose.")
-show_plot(fig, "fig7_class_effects", legend,
-          "Varkaris et al., ESMO TAT 2026, slide 10; Brunet et al., SABCS 2026 poster P5-10-15, Table 2; Relay press release, 27 Apr 2026.")
+          loc="upper center", bbox_to_anchor=(0.4, -0.11), fontsize=7, handlelength=1, frameon=False)
+assert (cls.loc["Rash", "zov_any"], round(cls.loc["Rash", "ter_any"]), cls.loc["Hyperglycemia", "zov_g3"], cls.loc["Hyperglycemia", "ter_g3"]) == (34, 9, 0, 0)
+legend = ("**Figure 7. Triplet against triplet, the zovegalisib regimen has more rash (34% vs 9%), diarrhea and fatigue; the "
+          "tersolisib regimen has more neutropenia, nausea, stomatitis and liver-enzyme rises; hyperglycemia is similar (23% vs 19%) "
+          "and never grade 3+.** Light bars: % of patients with the side effect at any grade; dark part: grade 3 or higher. Plum: "
+          "zovegalisib (100 to 200 mg twice daily, exposure raised about 2.5-fold by atirmociclib) + atirmociclib + fulvestrant, "
+          "counting only side effects judged drug-related and listed only if seen in 15% or more (hatched outline: not listed, so "
+          "below 15%). Gold: tersolisib 60 mg with palbociclib, ribociclib or abemaciclib, counting side effects of any cause, which "
+          "raises its rates; abemaciclib drives much of its diarrhea (83% with abemaciclib vs 30% to 32% with the others), and the "
+          "CDK4/6 partners drive its neutropenia. Tersolisib's own drug-related rates, where given: diarrhea 46%, neutropenia 69%, "
+          "nausea 29%, fatigue 24%, hyperglycemia 18%.")
+show_plot(fig, "fig7_triplet_side_effects", legend,
+          "Relay triplet deck, 27 Apr 2026, slide 18; Brunet et al., SABCS 2026 poster P5-10-15, Table 2 and safety text.")
 plt.close(fig)
 
-# %% [markdown]
-# ## 6. Points for pushback
-# 1. **Not yet significant.** With 34 vs 70 patients, the triplet gap has p = 0.07 to 0.10, and p = 0.15 to 0.24 against all doses (Figure 1).
-# 2. **Follow-up is uneven.** The pooled 21% includes cohorts at 3 to 4 months. The most mature tersolisib cohort is within about 5 points of Relay (Figure 3), and 13 tersolisib responses at all doses were still awaiting confirmation (8 with abemaciclib).
-# 3. **The response rate didn't fall.** Counting all responses it was 24%, 27%, then 26% (60 mg) or 32% (all doses) (Figure 4).
-# 4. **The partner drug differs.** Atirmociclib is a new mechanism for CDK4/6-pretreated patients and boosts zovegalisib exposure about 2.5-fold. Some of Relay's edge may belong to atirmociclib, and the doublet gap is about 7 points (Figure 2).
-# 5. **But baseline favours Relay.** Its triplet patients were more pretreated (Figure 5), which strengthens Relay's efficacy read.
-# 6. **Safety cuts both ways.** Relay has fewer grade 3+ side effects in the triplet, and tersolisib has a liver-enzyme signal (5% grade 3+ ALT). Tersolisib has much less hyperglycemia than zovegalisib's Phase 3 doublet (Figures 6 and 7), and Relay's triplet liver data are unpublished.
+# ==============================================================================
+# ## Figure 8. Kinase vs non-kinase PIK3CA mutations
+#
+# With fulvestrant alone, zovegalisib's responses lean to kinase-domain mutations (10/15 vs 2/16
+# at 600 mg fasted, p = 0.003; 12/19 vs 3/12 at the Phase 3 dose, p = 0.066), though Relay reports
+# similar median PFS at the Phase 3 dose (11.2 vs 11.0 months). With atirmociclib the gap
+# disappears (8/18 vs 7/16, p = 1.0). Lilly's poster shows ctDNA falling in both mutation types
+# but gives no response rate or PFS by type.
+#
+# Sources first: ESMO TAT 2026 slide 8 per-patient rows, and Relay's triplet release (deck slide
+# 16 cited by text).
+# ==============================================================================
+
+plt.close("all")                                                     # start with no open pictures
+_s = Image.open(SHOTS / "relay_esmo_tat_slide8_orr.png"); _w, _h = _s.size   # slide 8 render
+_s.crop((int(0.03 * _w), int(0.70 * _h), int(0.80 * _w), int(0.87 * _h))).save(SHOTS / "relay_esmo_tat_slide8_rows.png")  # per-patient rows
+show_source("relay_esmo_tat_slide8_rows.png", "Varkaris et al., ESMO TAT 2026, slide 8 (detail): per-patient PIK3CA kinase (K) / non-kinase (NK) and best response (BOR); PRs: 12 of 19 K, 3 of 12 NK.", 8.0)
+show_source("relay_triplet_pr2.png", "Relay press release, 27 Apr 2026: triplet ORR 44% in both kinase and non-kinase patients (deck slide 16: 8/18 and 7/16).", 5.5)
+
+# ==============================================================================
+# #### `Figure 8: response by PIK3CA kinase vs non-kinase mutation (reported rates, 95% CI only)`
+# ==============================================================================
+
+# Chart: reported ORR with its 95% CI per regimen and mutation class; filled = kinase domain, open = non-kinase.
+# Why: the question is whether response depends on mutation class; paired rows per regimen make that direct.
+plt.close("all"); style()                                            # project style
+# Methods: fig8_kinase_vs_nonkinase.png
+# 1. Zovegalisib + fulvestrant 600 mg BID fasted: kinase 10/15 confirmed (Relay ASCO 2025 release); non-kinase 2/16 = 12/31 overall minus kinase.
+# 2. Zovegalisib + fulvestrant 400 mg BID fed: partial responses by kinase (K) / non-kinase (NK) counted from the per-patient rows of ESMO TAT 2026 slide 8 (31 of 35 evaluable patients are shown; 4 stopped before their first scan).
+# 3. Zovegalisib + atirmociclib + fulvestrant: 8/18 kinase and 7/16 non-kinase (Relay triplet deck, 27 Apr 2026, slide 16; 2 responses unconfirmed overall).
+# 4. Lines are exact (Clopper-Pearson) 95% confidence intervals; p-values are two-sided Fisher exact tests within each regimen.
+fig, ax = plt.subplots(figsize=(5.15, 3.9))                          # three regimens x two classes, plus tersolisib note
+ck_of = ["zov2", "zov2", "zov3"]                                     # colour per regimen
+y = 7.0                                                              # start at the top
+ticks, tlabels = [], []
+for (r, ck) in zip(kin.itertuples(), ck_of):
+    for cls_name, x, n, filled in [("kinase", r.k_x, r.k_n, True), ("non-kinase", r.nk_x, r.nk_n, False)]:
+        pct = 100 * x / n; lo95, hi95 = ci(x, n, 0.95)               # reported rate and its exact 95% CI
+        ax.plot([lo95, hi95], [y, y], color=COL[ck], lw=1.4, solid_capstyle="butt")   # 95% CI
+        ax.plot(pct, y, "o", ms=7, mec=COL[ck], mfc=COL[ck] if filled else "white", mew=1.6, zorder=3)
+        ax.text(hi95 + 1.2, y, f"{pct:.0f}% ({x}/{n})", fontsize=7, color=TXT[ck], va="center")
+        ticks.append(y); tlabels.append(f"{r.regimen}, {r.dose_cut.split(' (')[0]}\n{cls_name}" if filled else cls_name)
+        y -= 0.8
+    ax.text(101, y + 1.2, f"p = {r.fisher_p:.3f}" if r.fisher_p < 1 else "p = 1.0", fontsize=7, color=NOTE, va="center", ha="right")
+    y -= 0.6
+ax.text(1, y + 0.2, "Tersolisib (any regimen): no response rate or PFS by mutation type published\n(SABCS 2026 poster: ctDNA fell in both kinase- and helical-mutant tumours)",
+        fontsize=7, color=GOLD_DARK, va="center")
+ax.set_yticks(ticks); ax.set_yticklabels(tlabels)
+for t, k in zip(ax.get_yticklabels(), [c for c in ck_of for _ in (0, 1)]):
+    t.set_color(TXT[k])
+ax.set_xlim(0, 102); ax.set_ylim(y - 0.4, 7.5)
+ax.grid(axis="y", visible=False)                                     # vertical gridlines only
+ax.set_xlabel("Objective response rate, % (line: exact 95% CI)")
+assert kin.fisher_p.tolist() == [0.003, 0.066, 1.0] and f"{kin.nk_orr.iloc[0]:.0f}" == "12"   # values quoted in the caption
+legend = ("**Figure 8. Zovegalisib's responses with fulvestrant lean toward kinase-domain PIK3CA mutations (63% to 67% vs 12% to "
+          "25%), but with atirmociclib they are equal (44% vs 44%); tersolisib has published no split.** Filled dots: tumours with a "
+          "kinase-domain mutation (e.g. H1047R); open dots: non-kinase (helical such as E545K, and other domains). Lines: exact 95% "
+          "confidence intervals; responders/evaluable patients in brackets; p = Fisher exact test within each regimen. Light plum: "
+          "zovegalisib + fulvestrant at 600 mg twice daily fasted (confirmed responses) and at the Phase 3 dose of 400 mg twice daily "
+          "fed (best response counted from slide 8; Relay reports median PFS 11.2 months kinase vs 11.0 non-kinase at this dose). "
+          "Dark plum: the zovegalisib + atirmociclib + fulvestrant triplet. In ReDiscover-2, PFS is tested first in kinase-mutant "
+          "patients, then in all patients.")
+show_plot(fig, "fig8_kinase_vs_nonkinase", legend,
+          "Relay press release, ASCO 2025 (kinase 10/15; overall 12/31); Varkaris et al., ESMO TAT 2026, slide 8 and release (PFS by mutation type); Relay triplet deck, 27 Apr 2026, slide 16; Brunet et al., SABCS 2026 poster P5-10-15, Figure 3 (ctDNA).")
+plt.close(fig)
+
