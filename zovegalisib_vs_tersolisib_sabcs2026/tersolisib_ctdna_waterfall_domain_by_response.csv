@@ -1,0 +1,95 @@
+patient,partner,domain,bor,responder,confirmed
+1,palbociclib,Multiple,SD 24+ wk,False,False
+2,palbociclib,Kinase,SD,False,False
+3,palbociclib,Helical,SD 24+ wk,False,False
+4,palbociclib,Kinase,SD,False,False
+5,palbociclib,Kinase,SD,False,False
+6,palbociclib,Kinase,PR,True,True
+7,palbociclib,Multiple,PR,True,True
+8,palbociclib,Helical,SD,False,False
+9,palbociclib,Helical,PR,True,True
+10,palbociclib,Helical,PD,False,False
+11,palbociclib,Helical,PD,False,False
+12,palbociclib,Kinase,SD 24+ wk,False,False
+13,palbociclib,Multiple,PR,True,True
+14,palbociclib,Helical,PD,False,False
+15,palbociclib,Helical,PD,False,False
+16,palbociclib,Helical,SD,False,False
+17,palbociclib,Helical,SD 24+ wk,False,False
+18,palbociclib,Helical,PR,True,True
+19,palbociclib,Helical,PR,True,True
+20,palbociclib,Helical,SD 24+ wk,False,False
+21,palbociclib,Kinase,SD,False,False
+22,palbociclib,Kinase,PR,True,True
+23,palbociclib,Kinase,uPR,True,False
+24,palbociclib,Kinase,SD 24+ wk,False,False
+25,palbociclib,Multiple,PR,True,True
+26,palbociclib,Helical,PR,True,True
+27,palbociclib,Kinase,PR,True,True
+28,palbociclib,Kinase,uPR,True,False
+29,palbociclib,Kinase,SD,False,False
+30,palbociclib,Kinase,SD 24+ wk,False,False
+31,palbociclib,Helical,PD,False,False
+32,palbociclib,Kinase,SD 24+ wk,False,False
+33,palbociclib,Kinase,uPR,True,False
+34,palbociclib,Helical,PD,False,False
+35,palbociclib,Helical,uPR,True,False
+36,palbociclib,Kinase,PR,True,True
+37,palbociclib,Kinase,PR,True,True
+38,palbociclib,Kinase,SD 24+ wk,False,False
+39,palbociclib,Helical,SD,False,False
+40,palbociclib,Helical,SD 24+ wk,False,False
+41,palbociclib,Helical,SD,False,False
+42,palbociclib,Kinase,uPR,True,False
+43,palbociclib,Kinase,PR,True,True
+44,palbociclib,Kinase,PR,True,True
+45,palbociclib,Kinase,SD,False,False
+46,palbociclib,Kinase,PR,True,True
+47,palbociclib,Kinase,PR,True,True
+48,palbociclib,Kinase,PR,True,True
+49,palbociclib,Kinase,SD 24+ wk,False,False
+50,palbociclib,Kinase,SD 24+ wk,False,False
+51,palbociclib,Helical,SD 24+ wk,False,False
+52,ribociclib,Helical,PD,False,False
+53,ribociclib,Kinase,NE,False,False
+54,ribociclib,Kinase,SD,False,False
+55,ribociclib,Helical,NE,False,False
+56,ribociclib,Helical,SD,False,False
+57,ribociclib,Helical,PD,False,False
+58,ribociclib,Helical,PD,False,False
+59,ribociclib,Helical,SD 24+ wk,False,False
+60,ribociclib,Helical,PD,False,False
+61,ribociclib,Helical,SD 24+ wk,False,False
+62,ribociclib,Kinase,PR,True,True
+63,ribociclib,Kinase,PR,True,True
+64,ribociclib,Kinase,PR,True,True
+65,ribociclib,Kinase,uPR,True,False
+66,ribociclib,Helical,SD,False,False
+67,ribociclib,Kinase,PD,False,False
+68,ribociclib,Helical,PD,False,False
+69,ribociclib,Helical,SD,False,False
+70,ribociclib,Kinase,PR,True,True
+71,ribociclib,Kinase,PR,True,True
+72,abemaciclib,Helical,PR,True,True
+73,abemaciclib,Helical,PR,True,True
+74,abemaciclib,Helical,SD,False,False
+75,abemaciclib,Kinase,uPR,True,False
+76,abemaciclib,Kinase,uPR,True,False
+77,abemaciclib,Kinase,uPR,True,False
+78,abemaciclib,Kinase,CR,True,True
+79,abemaciclib,Kinase,SD,False,False
+80,abemaciclib,Kinase,SD 24+ wk,False,False
+81,abemaciclib,Helical,uPR,True,False
+82,abemaciclib,Helical,uPR,True,False
+83,abemaciclib,Helical,SD 24+ wk,False,False
+84,abemaciclib,Helical,PD,False,False
+85,abemaciclib,Kinase,SD,False,False
+86,abemaciclib,Kinase,NE,False,False
+87,abemaciclib,Kinase,uPR,True,False
+88,abemaciclib,Helical,PR,True,True
+89,abemaciclib,Helical,PR,True,True
+90,abemaciclib,Multiple,PR,True,True
+91,abemaciclib,Helical,SD,False,False
+92,abemaciclib,Kinase,PR,True,True
+93,abemaciclib,Helical,SD,False,False
+94,abemaciclib,Multiple,PR,True,True
