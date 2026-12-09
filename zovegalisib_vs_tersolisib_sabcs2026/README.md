@@ -47,7 +47,7 @@ Dots are reported rates; the line through a dot is the standard exact 95% confid
 
 - Eli Lilly press release, "Lilly to acquire Scorpion Therapeutics' mutant-selective PI3Kα inhibitor program", 13 January 2025 (up to $2.5 billion in cash, upfront plus regulatory and sales milestones; Scorpion's other assets spun out)
 - Eli Lilly Form 10-Q for the quarter ended 30 September 2025, Note 3, asset acquisitions (Scorpion, STX-478, acquired March 2025, Phase 1, acquired IPR&D $1,412.0 million)
-- Relay Therapeutics, triplet press release and investor deck, 27 April 2026 (slides 14, 16, 18, 20; the deck is cited by its text because its site blocks automated downloads)
+- Relay Therapeutics, investor deck "Zovegalisib Triplet Disclosure", 27 April 2026, as filed with the SEC (Form 8-K, Exhibit 99.2, accession 0001193125-26-179404); the screenshots of slides 14, 15, 16, 18 and 20 are of that SEC copy
 - Varkaris et al., ESMO Targeted Anticancer Therapies 2026, zovegalisib + fulvestrant (slides 6, 8, 10)
 - Relay Therapeutics press release, ASCO 2025
 - Brunet et al., SABCS 2026 poster P5-10-15, tersolisib (LY4064809) triplets (cutoff 25 September 2026)
